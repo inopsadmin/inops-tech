@@ -19,7 +19,7 @@ export default function ModuleTemplate({ data }: ModuleTemplateProps) {
   return (
     <main>
       <HeroSection data={data} />
-      <ContentSectionsSection data={data} />
+      {/* <ContentSectionsSection data={data} /> */}
       <ChallengeSection data={data} />
       <WorkflowSection data={data} />
       <FeaturesSection data={data} />
