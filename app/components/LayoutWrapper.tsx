@@ -12,7 +12,7 @@ const STANDALONE_ROUTES = ["/clms-pricing", "/glossary", "/research-insights"];
 
 /** Routes whose hero already includes its own top offset — skip the global main padding. */
 function routeHasOwnHeroOffset(path: string) {
-  return path.startsWith("/services/");
+  return path.startsWith("/services/") || path.startsWith("/industry/");
 }
 
 interface LayoutWrapperProps {

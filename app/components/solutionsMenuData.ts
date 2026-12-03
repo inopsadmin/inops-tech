@@ -18,6 +18,12 @@ export const solutionsMegaRows: SolutionsMegaCell[][] = [
     {
       type: "tile",
       accent: true,
+      title: "Contract Labour Management Solution",
+      description: "End-to-end platform for Contract Labour Management, time, and attendance.",
+      href: "/contract-labour-management",
+    },
+    {
+      type: "tile",
       title: "Iddion RegX – External",
       subtitle: "Contract Labour Management Solution",
       description: "Contract Labour Management with compliance, attendance & payroll.",
