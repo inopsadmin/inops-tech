@@ -390,7 +390,7 @@ const trustStripMetrics = [
 export default function TimeAndAttendancePage() {
   return (
     <>
-      <div className="solution-product-section-gap min-h-screen bg-white text-gray-900">
+<div className="solution-product-section-gap min-h-screen bg-white text-gray-900">
         <motion.section
           className="relative w-full border-b border-slate-200/80 bg-white pt-8 sm:pt-10 lg:pt-10"
           initial={{ opacity: 0 }}

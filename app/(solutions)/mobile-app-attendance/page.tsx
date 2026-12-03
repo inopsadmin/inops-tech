@@ -504,7 +504,8 @@ function IntegrationBenefitIcon({
 
 export default function MobileAppPage() {
   return (
-    <div className="solution-product-section-gap min-h-screen overflow-x-hidden bg-white text-gray-900">
+    <>
+<div className="solution-product-section-gap min-h-screen overflow-x-hidden bg-white text-gray-900">
       <motion.section
         className="relative w-full border-b border-slate-100 bg-white pt-8 sm:pt-10 lg:pt-10"
         initial={{ opacity: 0 }}
@@ -1497,5 +1498,6 @@ export default function MobileAppPage() {
         />
       </section>
     </div>
+    </>
   );
 }

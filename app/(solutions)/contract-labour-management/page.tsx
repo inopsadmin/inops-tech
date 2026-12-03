@@ -236,7 +236,7 @@ function WhyInopsMosaicPainCard({
         aria-hidden
       >
         <span
-          className={`inline-flex max-w-[9.5rem] items-center rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase leading-snug tracking-[0.14em] sm:max-w-[11rem] sm:text-[10px] sm:tracking-[0.16em] ${t.cornerBadge}`}
+          className={`inline-flex max-w-[9.5rem] items-center rounded-full px-2.5 py-1 text-xs font-semibold uppercase leading-snug tracking-[0.14em] sm:max-w-[11rem] sm:tracking-[0.16em] ${t.cornerBadge}`}
         >
           {card.cornerBadge}
         </span>
@@ -581,7 +581,7 @@ function OurModulesCarousel() {
         >
           <motion.span
             variants={ourModulesHeaderItem}
-            className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 bg-blue-50/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-800 shadow-sm ring-1 ring-blue-500/20 backdrop-blur-sm sm:px-3 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 bg-blue-50/95 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue-800 shadow-sm ring-1 ring-blue-500/20 backdrop-blur-sm sm:px-3 sm:py-1.5 sm:tracking-[0.2em]"
           >
             <motion.span
               className="relative flex h-1.5 w-1.5 shrink-0"
@@ -606,7 +606,7 @@ function OurModulesCarousel() {
           </motion.h2>
           <motion.p
             variants={ourModulesHeaderItem}
-            className="mx-auto mt-1.5 max-w-lg text-[10px] leading-snug text-slate-700 sm:text-[11px] sm:leading-relaxed"
+            className="mx-auto mt-1.5 max-w-lg text-xs leading-snug text-slate-700 sm:leading-relaxed"
           >
             End-to-end payroll and workforce capabilities, pick what you need, everything stays connected.
           </motion.p>
@@ -1016,7 +1016,7 @@ export default function PayrollSolutionsPage() {
                     duration={0.5}
                     className="mt-4 text-[2.75rem] leading-[1.15] font-bold tracking-tight text-slate-950 lg:mt-5"
                   >
-                    Contract Labour Management System (CLMS) Software for Indian Plants
+                    Contract Labour Management System<br className="hidden lg:block" /> (CLMS) Software for Indian Plants
                   </FlyInText>
 
                   <FlyInText
@@ -1048,15 +1048,6 @@ export default function PayrollSolutionsPage() {
                         Calculate ROI
                       </Link>
                     </motion.div>
-                    <Link href="/clms-pricing" className="text-sm font-medium text-slate-400 hover:text-blue-600 underline underline-offset-4 transition-colors">
-                      See how RegX is priced →
-                    </Link>
-                    <Link href="/research-insights" className="text-sm font-medium text-slate-400 hover:text-blue-600 underline underline-offset-4 transition-colors">
-                      Research & insights →
-                    </Link>
-                    <Link href="/glossary" className="text-sm font-medium text-slate-400 hover:text-blue-600 underline underline-offset-4 transition-colors">
-                      CLRA glossary →
-                    </Link>
                   </FlyInText>
                 </div>
               </div>
@@ -1626,7 +1617,7 @@ export default function PayrollSolutionsPage() {
                       </p>
                       <p className="mt-1 text-base font-semibold tracking-tight text-white">Typical Enterprise Scenario</p>
                     </div>
-                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70 ring-1 ring-white/10">
+                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white/70 ring-1 ring-white/10">
                       Illustrative model
                     </span>
                   </div>
@@ -1636,8 +1627,8 @@ export default function PayrollSolutionsPage() {
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] text-sky-200 ring-1 ring-white/10">
                           <LeakageSnapshotRowIcon name={row.icon} />
                         </div>
-                        <p className="min-w-0 flex-1 text-[11px] font-medium leading-snug text-white/88">{row.label}</p>
-                        <div className="shrink-0 rounded-md bg-gradient-to-br from-sky-400 to-sky-500 px-2 py-1 text-[11px] font-bold tabular-nums text-slate-950 shadow-md shadow-sky-900/30">
+                        <p className="min-w-0 flex-1 text-xs font-medium leading-snug text-white/88">{row.label}</p>
+                        <div className="shrink-0 rounded-md bg-gradient-to-br from-sky-400 to-sky-500 px-2 py-1 text-xs font-bold tabular-nums text-slate-950 shadow-md shadow-sky-900/30">
                           {row.value}
                         </div>
                       </div>
@@ -1652,7 +1643,7 @@ export default function PayrollSolutionsPage() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5 ring-1 ring-white/10">
-                      <span className="text-[10px] font-medium text-white/60">Recoverable with CLMS (est.)</span>
+                      <span className="text-xs font-medium text-white/60">Recoverable with CLMS (est.)</span>
                       <span className="text-xs font-bold tabular-nums text-emerald-300">₹1.4 Cr / year</span>
                     </div>
                   </div>

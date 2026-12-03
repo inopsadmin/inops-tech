@@ -1,5 +1,5 @@
 ﻿import type { MetadataRoute } from "next";
-import { blogPosts } from "@/app/lib/blogPosts";
+import { blogPosts, getTotalPages } from "@/app/lib/blogPosts";
 import { SCHEMA_SITE_NAV_PAGES, SITEMAP_LAST_MODIFIED, getSiteUrl } from "@/app/lib/site";
 
 const siteUrl = getSiteUrl();
@@ -14,6 +14,7 @@ const routes: { path: string; priority: number; changeFrequency: ChangeFreq }[] 
   { path: "/about", priority: 0.55, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.5, changeFrequency: "weekly" },
   { path: "/brochures", priority: 0.45, changeFrequency: "monthly" },
+  { path: "/identity-and-face-solution", priority: 0.75, changeFrequency: "monthly" },
   { path: "/face-recognition-attendance", priority: 0.8, changeFrequency: "monthly" },
   { path: "/biometric-devices", priority: 0.65, changeFrequency: "monthly" },
   { path: "/self-service-kiosk", priority: 0.65, changeFrequency: "monthly" },
@@ -144,5 +145,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  return [...staticEntries, ...moduleEntries, ...blogEntries];
+  const categoryEntries = ["ewa", "clra", "biometric", "clms"].map((cat) => ({
+    url: `${siteUrl}/blog/category/${cat}`,
+    lastModified: new Date("2026-01-15"),
+    changeFrequency: "weekly" as ChangeFreq,
+    priority: 0.5,
+  }));
+
+  const totalPages = getTotalPages();
+  const paginationEntries = Array.from({ length: totalPages - 1 }, (_, i) => ({
+    url: `${siteUrl}/blog/page/${i + 2}`,
+    lastModified: new Date("2026-01-15"),
+    changeFrequency: "weekly" as ChangeFreq,
+    priority: 0.4,
+  }));
+
+  return [...staticEntries, ...moduleEntries, ...blogEntries, ...categoryEntries, ...paginationEntries];
 }

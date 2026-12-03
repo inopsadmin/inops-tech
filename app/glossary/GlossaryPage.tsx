@@ -78,6 +78,9 @@ img{max-width:100%}
 @media (max-width:820px){.gl-layout{grid-template-columns:1fr;gap:1rem}.gl-rail{position:sticky;top:0;flex-direction:row;overflow-x:auto;background:var(--paper);padding:.5rem 0;z-index:5;border-bottom:1px solid var(--rule);margin:0 -1.25rem;padding-left:1.25rem;padding-right:1.25rem;top:env(safe-area-inset-top,0px)}.gl-rail a,.gl-rail span{min-width:30px;border-left:0;border-bottom:4px solid transparent;border-radius:6px 6px 0 0}.gl-rail a.on{border-bottom-color:var(--ink)}.gl-foot{grid-template-columns:1fr}.gl-term{padding:1.1rem 1rem}}
 @media (prefers-reduced-motion:no-preference){.gl-term:target{transition:box-shadow .3s}}
 .gl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gl-related{font-size:.875rem;color:var(--ink-2);margin:.25rem 0 .75rem}
+.gl-related a{color:var(--link)}
+.gl-related a+a::before{content:", ";color:var(--ink-2)}
 `;
 
 interface TermData {
@@ -117,6 +120,14 @@ function Term({ term, baseUrl }: TermProps) {
       </div>
       {term.alias && <div className="gl-alias">{term.alias}</div>}
       <p className="gl-answer">{term.answer}</p>
+      {(TERM_RELATED[term.id]?.length ?? 0) > 0 && (
+        <p className="gl-related">
+          Related:{" "}
+          {TERM_RELATED[term.id].map((r) => (
+            <Link key={r.href} href={r.href}>{r.label}</Link>
+          ))}
+        </p>
+      )}
       <div className="gl-term-actions">
         <button className="gl-more" type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           {open ? "Hide full definition" : "Show full definition"}
@@ -129,6 +140,40 @@ function Term({ term, baseUrl }: TermProps) {
     </article>
   );
 }
+
+const TERM_RELATED: Record<string, { label: string; href: string }[]> = {
+  "annual-return": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "appointment-letter": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "bgv": [{ label: "Background verification", href: "/services/background-verification" }],
+  "biometric-attendance": [{ label: "Biometric devices", href: "/biometric-devices" }, { label: "Biometric database audit", href: "/services/biometric-database-audit" }],
+  "buddy-punching-ghost-workers": [{ label: "Face reader", href: "/face-recognition-attendance" }, { label: "Biometric database audit", href: "/services/biometric-database-audit" }],
+  "clms": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "clra": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
+  "code-on-wages": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "contract-labour": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "contractor-invoice-reconciliation": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "contractor-licence": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "ecr": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "ewa": [{ label: "Earned wage access", href: "/earned-wage-access" }],
+  "establishment-registration": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
+  "face-recognition-attendance": [{ label: "Face reader", href: "/face-recognition-attendance" }, { label: "CCTV attendance", href: "/cctv-attendance" }],
+  "floor-wage": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "form-v": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "form-xiii": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "gate-pass": [{ label: "Gate access control", href: "/turnstiles-access" }],
+  "hrms": [{ label: "HRIS", href: "/hris" }],
+  "labour-codes": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
+  "muster-roll": [{ label: "Contract labour management", href: "/contract-labour-management" }, { label: "Biometric devices", href: "/biometric-devices" }],
+  "osh-code": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
+  "pf-and-esi": [{ label: "Contract labour management", href: "/contract-labour-management" }, { label: "HRIS", href: "/hris" }],
+  "principal-employer-vs-contractor": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "rd-service": [{ label: "Biometric devices", href: "/biometric-devices" }],
+  "shram-suvidha-portal": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "turnstile-access-control": [{ label: "Gate access control", href: "/turnstiles-access" }],
+  "uan": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "visitor-management": [{ label: "Canteen and visitor management", href: "/canteen-and-visitor" }],
+  "wages-definition": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+};
 
 const TERMS: TermData[] = [
   {

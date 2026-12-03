@@ -112,6 +112,8 @@ const nextConfig: NextConfig = {
       { source: "/index.php", destination: "/", permanent: true },
       { source: "/blog/access-control-trends-2024", destination: "/turnstiles-access", permanent: true },
       { source: "/blog/access-control-trends-2024/", destination: "/turnstiles-access", permanent: true },
+      // ── Case study PDF (PDF not yet uploaded — route to contact) ──────
+      { source: "/case-studies/downloads/:path*", destination: "/contact", permanent: false },
       // ── Missing pages / asset aliases ─────────────────────────────────
       { source: "/blog/clms-vs-hrms", destination: "/blog/clms-vs-hrms-difference", permanent: true },
       { source: "/blog/clms-vs-hrms/", destination: "/blog/clms-vs-hrms-difference", permanent: true },

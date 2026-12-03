@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { FlyInText } from "@/app/components/FlyInText";
-import { blogPosts, getBlogPostHref, type BlogTabId } from "@/app/lib/blogPosts";
+import { blogPosts, getBlogPostHref, getTotalPages, type BlogTabId } from "@/app/lib/blogPosts";
 import { inopsUi } from "@/app/lib/inopsUi";
 
 const smoothEase = [0.33, 1, 0.68, 1] as const;
@@ -42,10 +42,13 @@ function ArrowRightIcon({ className }: { className?: string }) {
   );
 }
 
+const totalPages = getTotalPages();
+
 export default function BlogPage() {
   const [activeTab, setActiveTab] = useState<TabId>("all");
   const posts = activeTab === "all" ? allPosts : allPosts.filter((p) => p.tab === activeTab);
-  const [featured, ...rest] = posts;
+  const [featured, ...allRest] = posts;
+  const rest = activeTab === "all" ? allRest.slice(0, 11) : allRest;
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#eef4f8] text-slate-950">
       <div
@@ -193,8 +196,8 @@ export default function BlogPage() {
                     href={getBlogPostHref(featured.slug)}
                     className="inline-flex items-center gap-2 self-start rounded-full bg-[var(--inops-navy)] px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-slate-900/20 transition hover:-translate-y-0.5 hover:bg-[var(--inops-blue)] hover:shadow-blue-600/25"
                   >
-                    Read article
-                    <ArrowRightIcon className="h-4 w-4" />
+                    Read article<span className="sr-only"> {featured.title}</span>
+                    <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
@@ -229,7 +232,8 @@ export default function BlogPage() {
                 <Link
                   href={getBlogPostHref(post.slug)}
                   className="relative block aspect-[16/10] overflow-hidden bg-slate-100"
-                  aria-label={post.title}
+                  aria-hidden="true"
+                  tabIndex={-1}
                 >
                   <Image
                     src={post.image}
@@ -261,14 +265,26 @@ export default function BlogPage() {
                       href={getBlogPostHref(post.slug)}
                       className="inline-flex items-center gap-2 self-start rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-[var(--inops-blue)] transition hover:gap-3 hover:border-[var(--inops-blue)] hover:bg-blue-50 hover:text-[var(--brand-hover)]"
                     >
-                      Continue reading
-                      <ArrowRightIcon className="h-4 w-4" />
+                      Continue reading<span className="sr-only"> {post.title}</span>
+                      <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
               </article>
             ))}
           </div>
+          {activeTab === "all" && totalPages > 1 && (
+            <nav aria-label="Blog pagination" className="mt-12 flex items-center justify-center gap-2">
+              <span className="text-sm text-slate-500">Page 1 of {totalPages}</span>
+              <Link
+                href="/blog/page/2"
+                className="ml-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-[var(--inops-blue)] shadow-sm transition hover:border-[var(--inops-blue)] hover:bg-blue-50"
+              >
+                Next page
+                <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </nav>
+          )}
         </div>
       </section>
 
