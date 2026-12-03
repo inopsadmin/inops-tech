@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 const PAGE_TITLE = "Contract Labour Management System (CLMS) India | Iddion RegX";
 
 const PAGE_DESCRIPTION =
-  "Contract labour management system for Indian plants: gate pass, biometric attendance, PF/ESI, wages and CLRA registers on one platform. Book a demo.";
+  "Contract labour management system for Indian plants: gate pass, biometric attendance, PF/ESI, wages and Labour Code registers on one platform. Book a demo.";
 
 export const metadata: Metadata = routeMetadata({
   title: PAGE_TITLE,

@@ -83,17 +83,21 @@ export default async function BlogArticlePage({ params }: PageProps) {
             ) : null}
             <span aria-hidden> · </span>
             {post.readMinutes} min read
-            {(post.author || post.personAuthor) ? (
-              <>
-                <span aria-hidden> · </span>
-                <span className="font-medium text-slate-700">
-                  {post.personAuthor ? (post.author || FOUNDER.name) : post.author}
-                </span>
-                {post.personAuthor ? (
-                  <span className="text-slate-400">, {FOUNDER.jobTitle}</span>
-                ) : null}
-              </>
-            ) : null}
+            {(() => {
+              const isPersonAuthor = post.personAuthor || !post.author || post.author === "InOps";
+              const displayName = isPersonAuthor
+                ? ((post.author && post.author !== "InOps") ? post.author : FOUNDER.name)
+                : post.author;
+              return displayName ? (
+                <>
+                  <span aria-hidden> · </span>
+                  <span className="font-medium text-slate-700">{displayName}</span>
+                  {isPersonAuthor ? (
+                    <span className="text-slate-400">, {FOUNDER.jobTitle}</span>
+                  ) : null}
+                </>
+              ) : null;
+            })()}
           </p>
           {post.type === "research" && post.dataSource ? (
             <p className="mt-4 rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-xs leading-relaxed text-blue-800">
@@ -206,8 +210,22 @@ export default async function BlogArticlePage({ params }: PageProps) {
           </section>
         ) : null}
 
+        {TAB_PRODUCT_HREF[post.tab] ? (
+          <div className="mt-10 rounded-xl border border-[color:var(--inops-blue)]/20 bg-blue-50 px-5 py-4">
+            <p className="text-sm text-slate-600">
+              Explore the product behind this topic:{" "}
+              <Link
+                href={TAB_PRODUCT_HREF[post.tab]}
+                className="font-semibold text-[color:var(--inops-blue)] underline-offset-2 hover:underline"
+              >
+                {post.category} →
+              </Link>
+            </p>
+          </div>
+        ) : null}
+
         {related.length > 0 ? (
-          <aside className="mt-14 border-t border-slate-200 pt-10">
+          <aside className="mt-10 border-t border-slate-200 pt-10">
             <h2 className="text-lg font-semibold text-slate-900">More from the journal</h2>
             <ul className="mt-6 space-y-4">
               {related.map((item) => (
@@ -226,19 +244,6 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 </li>
               ))}
             </ul>
-            {TAB_PRODUCT_HREF[post.tab] ? (
-              <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 px-5 py-4">
-                <p className="text-sm text-slate-600">
-                  Explore the product behind this topic:{" "}
-                  <Link
-                    href={TAB_PRODUCT_HREF[post.tab]}
-                    className="font-semibold text-[color:var(--inops-blue)] underline-offset-2 hover:underline"
-                  >
-                    {post.category} →
-                  </Link>
-                </p>
-              </div>
-            ) : null}
           </aside>
         ) : null}
       </div>

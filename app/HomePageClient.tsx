@@ -40,7 +40,7 @@ const dashboardCards: DashboardCard[] = [
   {
     title: "Manager Dashboard",
     badge: "Team view",
-    imageSrc: "/image-1024x692.webp",
+    imageSrc: "/images/manager-dashboard-workforce-overview.webp",
     videoSrc: mediaVideos.managerDashboardDemo,
     imageAlt: "Manager dashboard",
     description:
@@ -68,7 +68,7 @@ const dashboardCards: DashboardCard[] = [
   {
     title: "CXO Dashboard",
     badge: "Enterprise view",
-    imageSrc: "/1_r5bfwbn5H6UK8ZnAJ1kufA.webp",
+    imageSrc: "/images/cxo-dashboard-enterprise-kpis.webp",
     videoSrc: mediaVideos.cxoDashboardDemo,
     imageAlt: "CXO dashboard",
     description:
@@ -308,7 +308,7 @@ export default function Home() {
                         {card.footerChips.map((chip) => (
                           <span
                             key={chip}
-                            className="inline-flex min-w-0 max-md:max-w-[33%] max-md:flex-1 items-center justify-center rounded-full border border-slate-200/90 bg-slate-50/90 px-1.5 py-1 text-[9px] font-semibold uppercase leading-tight tracking-tight text-slate-600 shadow-sm ring-1 ring-slate-900/[0.03] md:flex-none md:px-2.5 md:text-[11px] md:leading-none md:tracking-wide"
+                            className="inline-flex min-w-0 max-md:max-w-[33%] max-md:flex-1 items-center justify-center rounded-full border border-slate-200/90 bg-slate-50/90 px-1.5 py-1 text-xs font-semibold uppercase leading-tight tracking-tight text-slate-600 shadow-sm ring-1 ring-slate-900/[0.03] md:flex-none md:px-2.5 md:leading-none md:tracking-wide"
                           >
                             <span className="block w-full text-center max-md:truncate md:inline md:w-auto md:whitespace-nowrap">
                               {chip}

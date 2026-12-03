@@ -3,7 +3,10 @@ const css = `
 .fa *{box-sizing:border-box;margin:0;padding:0}
 .fa .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .fa .ov{display:none}
-.fa .content{position:relative;z-index:2;padding:96px 64px 0}
+.fa .fa-hero{position:relative;z-index:2;display:flex;align-items:center;gap:48px;padding:96px 64px 0}
+.fa .content{flex:0 0 50%;min-width:0}
+.fa .visual{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center}
+.fa .visual img{width:100%;max-width:560px;height:auto;object-fit:contain;filter:drop-shadow(0 24px 48px rgba(0,0,0,.5))}
 .fa .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#fff;background:rgba(29,95,209,.18);border:1px solid rgba(56,189,248,.3);padding:6px 14px;border-radius:999px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:16px}
 .fa .eyebrow i{width:6px;height:6px;border-radius:50%;background:#38bdf8;flex:none;animation:fa-p 2s ease-in-out infinite}
 @keyframes fa-p{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
@@ -48,12 +51,15 @@ const css = `
 
 
 @media(max-width:1024px){
+ .fa .fa-hero{gap:32px;padding:96px 32px 0}
  .fa .strip{padding:14px 24px}
  .fa .trust{padding:10px 24px 16px}
  .fa .sg{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:768px){
- .fa .content{padding:96px 24px 0}
+ .fa .fa-hero{flex-direction:column;padding:96px 24px 0;gap:24px}
+ .fa .content{flex:none;width:100%}
+ .fa .visual{width:100%;max-width:360px;margin:0 auto}
  .fa h1{font-size:28px;letter-spacing:-.5px}
  .fa .sub{font-size:14px}
  .fa .stats{gap:16px}
@@ -75,7 +81,7 @@ export default function FaceAttendancePage() {
       <div className="fa">
         <Image
           className="bg"
-          src="/images/inops_face_attendance_hero_optimized.webp"
+          src="/images/hero-section.png"
           alt=""
           aria-hidden
           fill
@@ -85,35 +91,47 @@ export default function FaceAttendancePage() {
         />
         <div className="ov" aria-hidden />
 
-        {/* Hero copy */}
-        <div className="content">
-          <span className="eyebrow">
-            <i />
-            Identity &amp; Face Solutions for Factories
-          </span>
-          <h1>
-            Face Recognition Attendance on <em>Reader, Mobile and CCTV</em>
-          </h1>
-          <p className="sub">
-            Enrol a worker's face once. It then works on our own face reader, on the mobile app and on your existing CCTV cameras, and feeds CLMS, HRIS and payroll.
-          </p>
-          <div className="btns">
-            <Link href="/contact" className="b1">Get a Quote</Link>
-            <Link href="#how-it-works" className="b2">Compare the Three Options</Link>
+        {/* Hero — two columns */}
+        <div className="fa-hero">
+          <div className="content">
+            <span className="eyebrow">
+              <i />
+              Identity &amp; Face Solutions for Factories
+            </span>
+            <h1>
+              Face Recognition Attendance on <em>Reader, Mobile and CCTV</em>
+            </h1>
+            <p className="sub">
+              Enrol a worker's face once. It then works on our own face reader, on the mobile app and on your existing CCTV cameras, and feeds CLMS, HRIS and payroll.
+            </p>
+            <div className="btns">
+              <Link href="/contact" className="b1">Get a Quote</Link>
+              <Link href="#compare-options" className="b2">Compare the Three Options</Link>
+            </div>
+            <div className="stats">
+              <div className="stat">
+                <strong>3,000+</strong>
+                <span>devices live</span>
+              </div>
+              <div className="stat">
+                <strong>70+</strong>
+                <span>sites</span>
+              </div>
+              <div className="stat">
+                <strong>3</strong>
+                <span>ways to capture</span>
+              </div>
+            </div>
           </div>
-          <div className="stats">
-            <div className="stat">
-              <strong>3,000+</strong>
-              <span>devices live</span>
-            </div>
-            <div className="stat">
-              <strong>70+</strong>
-              <span>sites</span>
-            </div>
-            <div className="stat">
-              <strong>3</strong>
-              <span>ways to capture</span>
-            </div>
+          <div className="visual">
+            <Image
+              src="/images/gate_reader_mobile_cctv_transparent_panels.webp"
+              alt="Gate reader, mobile app and CCTV attendance panels"
+              width={560}
+              height={560}
+              priority
+              sizes="(max-width:768px) 80vw, 45vw"
+            />
           </div>
         </div>
 
@@ -159,6 +177,111 @@ export default function FaceAttendancePage() {
         </div>
 
       </div>
+
+      {/* Comparison table */}
+      <section id="compare-options" className="bg-white pt-[80px] px-[6vw] pb-[96px]">
+        <div className="max-w-[1240px] mx-auto">
+          <div className="text-[11px] tracking-[0.10em] uppercase text-[#1c7bb8] font-bold mb-4 pt-[50px]">Compare options</div>
+          <h2 className="text-[clamp(24px,3vw,32px)] leading-[1.25] font-bold text-[#0b1e2d] mb-3">Three Ways to Capture Attendance</h2>
+          <p className="text-[14.5px] leading-[1.65] text-[#667588] mb-10 max-w-[520px]">Every site is different. Pick the capture mode that fits your infrastructure and worker flow.</p>
+          <div className="overflow-x-auto rounded-[14px] border border-[#e6eaee] shadow-[0_4px_24px_rgba(11,30,45,0.06)]">
+            <table className="w-full border-collapse text-[14px]">
+              <thead>
+                <tr className="bg-[#f4f6f8]">
+                  <th className="text-left p-[14px_20px] text-[#94a3b8] font-bold tracking-[0.07em] uppercase text-[11px] border-b border-[#e6eaee] w-[20%]" />
+                  {[
+                    {
+                      label: "Gate Reader",
+                      icon: (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c7bb8" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="2" y="3" width="20" height="18" rx="2"/>
+                          <circle cx="12" cy="10" r="3"/>
+                          <path d="M7 21v-1a5 5 0 0 1 10 0v1"/>
+                          <line x1="8" y1="3" x2="8" y2="6"/>
+                          <line x1="16" y1="3" x2="16" y2="6"/>
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "Mobile App",
+                      icon: (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c7bb8" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="5" y="2" width="14" height="20" rx="2"/>
+                          <line x1="12" y1="18" x2="12.01" y2="18"/>
+                        </svg>
+                      ),
+                    },
+                    {
+                      label: "CCTV",
+                      icon: (
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1c7bb8" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M23 7l-7 5 7 5V7z"/>
+                          <rect x="1" y="5" width="15" height="14" rx="2"/>
+                        </svg>
+                      ),
+                    },
+                  ].map(({ label, icon }) => (
+                    <th key={label} className="text-left p-[14px_20px] font-bold tracking-[0.07em] uppercase text-[11px] border-b border-[#e6eaee] text-[#1c7bb8]">
+                      <span className="block mb-2">{icon}</span>
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Best for",        "High-volume plant gates",  "Field & distributed sites",   "Open areas, existing cameras"],
+                  ["Hardware needed", "Dedicated face terminal",  "Worker smartphone",            "IP cameras already on site"],
+                  ["Liveness check",  "Yes — IR + 3D sensing",   "Yes — selfie + GPS",           "AI-based, no extra device"],
+                  ["Works offline",   "Yes — local buffer",      "Yes — syncs on reconnect",     "Requires network for AI feed"],
+                  ["Typical sites",   "Factories, warehouses",   "Construction, roads, depots",  "Large campuses, open yards"],
+                ].map(([label, ...cols], i) => (
+                  <tr key={label} className={i % 2 === 0 ? "bg-white" : "bg-[#f9fafb]"}>
+                    <td className="p-[14px_20px] font-bold text-[#94a3b8] text-[11px] uppercase tracking-[0.07em] whitespace-nowrap border-b border-[#f1f5f9]">{label}</td>
+                    {cols.map((v, j) => (
+                      <td key={j} className="p-[14px_20px] text-[#0b1e2d] text-[14px] leading-[1.55] border-b border-[#f1f5f9]">{v}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ section */}
+      <section className="bg-[#f4f6f8] pt-[80px] px-[6vw] pb-[96px]">
+        <div className="max-w-[780px] mx-auto">
+          <div className="text-[11px] pt-[50px] tracking-[0.10em] uppercase text-[#1c7bb8] font-bold mb-4">FAQ</div>
+          <h2 className="text-[clamp(24px,3vw,32px)] leading-[1.25] font-bold text-[#0b1e2d] mb-10">Frequently Asked Questions</h2>
+          <div className="flex flex-col gap-3">
+            {[
+              { q: "Which face attendance option is best for a factory gate?",    a: "A dedicated face recognition reader handles high-volume shift changes with liveness detection, offline buffering, and turnstile integration. For dispersed field sites the mobile app needs only a smartphone; for open areas already covered by IP cameras, CCTV attendance avoids new hardware entirely." },
+              { q: "Can I use my existing CCTV cameras for attendance?",          a: "Yes. InOps CCTV attendance runs AI analytics on your existing IP camera feeds to identify enrolled workers as they enter. No new terminals are needed at CCTV-covered points, though a dedicated reader may still be preferred at a primary gate for liveness detection and high throughput." },
+              { q: "Do all three methods feed the same attendance record?",        a: "Yes. Gate reader, mobile, or CCTV — every event lands in the same InOps CLMS record, tagged to the worker, contractor agency, and shift. Payroll, CLRA compliance, and billing verification all draw from that unified record." },
+              { q: "Can a site run more than one capture method at the same time?",a: "Yes. Many plants combine a gate reader at the main entry, mobile for supervisors and field workers, and CCTV at secondary access points. InOps deduplicates events automatically so a worker is counted once per gate event regardless of how many cameras or devices saw them." },
+            ].map(({ q, a }) => (
+              <details key={q} className="group bg-white border border-[#e6eaee] rounded-[14px] px-[22px] py-[18px] shadow-[0_1px_4px_rgba(11,30,45,0.05)]">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-[15px] font-semibold text-[#0b1e2d] marker:hidden [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-[#eff6ff] border border-[#bfdbfe] flex items-center justify-center text-[#1c7bb8] text-[16px] leading-none transition-transform duration-200 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-[14px] text-[13.5px] leading-[1.75] text-[#6b7b8c] border-t border-[#f1f5f9] pt-[14px]">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Book a Demo band */}
+      <section style={{background:"linear-gradient(135deg,#1d4ed8 0%,#1e3a8a 100%)",padding:"80px 6vw 88px",fontFamily:"var(--font-inter),Inter,system-ui,sans-serif",textAlign:"center"}}>
+        <div className="pt-[50px]"></div>
+        <span style={{display:"inline-block",fontSize:"11px",fontWeight:700,letterSpacing:"0.1em",textTransform:"uppercase",color:"rgba(186,230,253,0.9)",background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",borderRadius:"999px",padding:"4px 14px",marginBottom:"16px"}}>Ready to deploy?</span>
+        <h2 style={{fontSize:"28px",fontWeight:800,color:"#fff",marginBottom:"12px",letterSpacing:"-0.5px"}}>Book a Demo — We&apos;ll Recommend the Right Fit</h2>
+        <p style={{fontSize:"15px",color:"rgba(186,230,253,0.85)",maxWidth:"520px",margin:"0 auto 32px",lineHeight:1.7}}>Tell us your gate count, worker headcount, and existing camera setup. We&apos;ll show you which combination of reader, mobile, and CCTV attendance gives you the fastest ROI.</p>
+        <Link href="/contact" style={{display:"inline-block",background:"#fff",color:"#1d4ed8",fontWeight:700,fontSize:"15px",padding:"14px 36px",borderRadius:"999px",textDecoration:"none",boxShadow:"0 8px 32px rgba(0,0,0,0.2)"}}>Book a Demo</Link>
+      </section>
+
     </div>
   );
 }

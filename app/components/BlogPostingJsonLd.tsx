@@ -11,10 +11,12 @@ export default function BlogPostingJsonLd({ post }: Props) {
   const siteUrl = getSiteUrl();
   const isResearch = post.type === "research";
 
-  const author = post.personAuthor
+  const isPersonAuthor = post.personAuthor || !post.author || post.author === "InOps";
+
+  const author = isPersonAuthor
     ? {
         "@type": "Person",
-        name: post.author || FOUNDER.name,
+        name: (post.author && post.author !== "InOps") ? post.author : FOUNDER.name,
         jobTitle: FOUNDER.jobTitle,
         url: FOUNDER.url,
         worksFor: { "@id": `${siteUrl}/#organization` },
