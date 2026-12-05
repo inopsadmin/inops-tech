@@ -1,19 +1,11 @@
 import type { NextConfig } from "next";
-import path from "path";
 
 const staticAssetCache = "public, max-age=31536000, immutable";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
-  webpack(config) {
-    config.resolve.alias = {
-      ...config.resolve.alias,
-      react: path.resolve("./node_modules/react"),
-      "react-dom": path.resolve("./node_modules/react-dom"),
-    };
-    return config;
-  },
+  turbopack: {},
   compiler: {
     removeConsole:
       process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,

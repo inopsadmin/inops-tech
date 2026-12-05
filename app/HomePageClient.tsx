@@ -14,8 +14,7 @@ const IndustriesSlider = dynamic(() => import("./components/IndustriesSlider"));
 const CollaborateCtaBand = dynamic(() => import("./components/CollaborateCtaBand"));
 const VideoLivePopups = dynamic(() => import("./components/VideoLivePopups"));
 import type { VideoLivePopupItem } from "./components/VideoLivePopups";
-import ClientMarqueeLogo from "@/app/components/ClientMarqueeLogo";
-import { industryLeaderClientLogos } from "@/app/lib/industryLeaderClientLogos";
+import ClientLogoMarquee from "@/app/components/ClientLogoMarquee";
 import { mediaVideos } from "@/app/lib/mediaAssets";
 import { TRUSTED_BY_HEADLINE } from "@/app/lib/trustedClients";
 import { inopsUi } from "@/app/lib/inopsUi";
@@ -146,17 +145,7 @@ export default function Home() {
             </FlyInText>
             <div className="mx-auto mt-5 h-1 w-12 rounded-full bg-blue-500/80" aria-hidden />
           </div>
-          <div className="mt-5 bg-white pt-3 pb-2 sm:pt-4 sm:pb-2">
-            <div
-              className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:gap-x-4"
-              role="list"
-              aria-label="Client logos"
-            >
-              {industryLeaderClientLogos.map((src, i) => (
-                <ClientMarqueeLogo key={`hero-logo-${i}`} src={src} />
-              ))}
-            </div>
-          </div>
+          <ClientLogoMarquee />
           <div className="mt-4 pb-3 text-center">
             <Link
               href="/case-studies"

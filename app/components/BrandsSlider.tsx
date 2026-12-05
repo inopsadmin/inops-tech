@@ -18,8 +18,11 @@ export default function BrandsSlider() {
           <div className="pointer-events-none absolute inset-y-0 left-0 w-12 bg-gradient-to-r from-white via-white/90 to-transparent" aria-hidden />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-12 bg-gradient-to-l from-white via-white/90 to-transparent" aria-hidden />
 
-          <div className={`relative ${CLIENT_LOGO_MARQUEE_TRACK}`}>
-            <div className={`${CLIENT_LOGO_MARQUEE_TRACK} animate-marquee motion-reduce:animate-none`}>
+          <div
+            className={`group relative ${CLIENT_LOGO_MARQUEE_TRACK}`}
+            title="Hover to pause"
+          >
+            <div className={`${CLIENT_LOGO_MARQUEE_TRACK} animate-marquee motion-reduce:animate-none group-hover:[animation-play-state:paused]`}>
               {industryLeaderClientLogos.map((src, i) => (
                 <ClientMarqueeLogo
                   key={`a-${i}`}
@@ -28,7 +31,7 @@ export default function BrandsSlider() {
                 />
               ))}
             </div>
-            <div className={`${CLIENT_LOGO_MARQUEE_TRACK} animate-marquee motion-reduce:animate-none`} aria-hidden>
+            <div className={`${CLIENT_LOGO_MARQUEE_TRACK} animate-marquee motion-reduce:animate-none group-hover:[animation-play-state:paused]`} aria-hidden>
               {industryLeaderClientLogos.map((src, i) => (
                 <ClientMarqueeLogo key={`b-${i}`} src={src} alt="" className="opacity-70 grayscale" />
               ))}
