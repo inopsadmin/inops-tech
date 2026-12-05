@@ -722,7 +722,7 @@ export default function LabourManagementPage() {
                     duration={0.62}
                     className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base"
                   >
-                    InOps HRIS is HR software for Indian manufacturers' permanent workforce. It covers onboarding, biometric attendance, statutory payroll (PF, ESI, PT, LWF), leave and employee records across multiple plants, and runs on the same engine as InOps CLMS, so permanent and contract workers appear on one dashboard.
+                    InOps HRIS is HR software for permanent workforce. It covers onboarding, biometric attendance, statutory payroll (PF, ESI, PT, LWF), leave and employee records across multiple locations, and runs on the same engine as InOps CLMS
                   </FlyInText>
 
                   <FlyInText
