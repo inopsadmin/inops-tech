@@ -126,7 +126,7 @@ export default function BusinessImpactSection() {
                     <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 shadow-sm">
                       <span className="h-2 w-2 rounded-full bg-emerald-500" />
 
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
                         Automated Workflows
                       </span>
                     </div>
@@ -172,7 +172,7 @@ export default function BusinessImpactSection() {
                     <div className="flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-3 py-1 shadow-sm">
                       <span className="h-2 w-2 rounded-full bg-sky-500" />
 
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-sky-700">
+                      <span className="text-xs font-semibold uppercase tracking-[0.12em] text-sky-700">
                         Workforce Analytics
                       </span>
                     </div>
@@ -208,7 +208,7 @@ export default function BusinessImpactSection() {
                       <div className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 shadow-sm">
                         <span className="h-2 w-2 rounded-full bg-blue-500" />
 
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-blue-700">
+                        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-700">
                           Savings
                         </span>
                       </div>
@@ -228,7 +228,7 @@ export default function BusinessImpactSection() {
                         </div>
                       </div>
 
-                      <span className="mt-2 text-[11px] font-medium text-slate-500">
+                      <span className="mt-2 text-xs font-medium text-slate-500">
                         Growth
                       </span>
                     </div>
@@ -262,7 +262,7 @@ export default function BusinessImpactSection() {
                       <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 shadow-sm">
                         <span className="h-2 w-2 rounded-full bg-emerald-500" />
 
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-700">
+                        <span className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">
                           Deployment
                         </span>
                       </div>
@@ -282,7 +282,7 @@ export default function BusinessImpactSection() {
                         </div>
                       </div>
 
-                      <span className="mt-2 text-[11px] font-medium text-slate-500">
+                      <span className="mt-2 text-xs font-medium text-slate-500">
                         Fast Setup
                       </span>
                     </div>

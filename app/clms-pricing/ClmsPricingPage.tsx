@@ -143,7 +143,7 @@ export default function ClmsPricingPage() {
           <nav className="cp-crumbs" aria-label="Breadcrumb">
             <ol>
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/contract-labour-management">Contract Labour Management</Link></li>
+              <li><Link href="/blog">Resources</Link></li>
               <li><span aria-current="page">CLMS Pricing</span></li>
             </ol>
           </nav>

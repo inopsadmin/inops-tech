@@ -1402,7 +1402,7 @@ faq: [
   {
     question: "How large are typical discrepancies?",
     answer:
-      "Industry experience puts contractor invoice discrepancy at 25–30% of line items before automated matching. The rate typically falls sharply within the first billing cycles, largely because contractors adjust once they know the gate data is being checked.",
+      "Discrepancies are common before automated matching — over-billed headcount, unapproved OT, and workers billed against shifts they did not work. The rate falls sharply within the first billing cycles, largely because contractors adjust once they know the gate data is being checked.",
   },
   {
     question: "Does this replace our AP process?",

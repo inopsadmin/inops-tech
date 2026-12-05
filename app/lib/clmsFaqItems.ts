@@ -26,9 +26,9 @@ export const clmsFaqItems: FAQItem[] = [
       "Untracked OT, wage gaps, and missing statutory records surface during CLRA inspections and labour disputes. Each violation can attract penalties under the Contract Labour (Regulation & Abolition) Act, with repeat findings compounding across establishments. Automated register and return management prevents gaps before filing deadlines.",
   },
   {
-    question: "Why do contractor invoices have a 25–30% discrepancy rate?",
+    question: "Why do contractor invoices have high discrepancy rates?",
     answer:
-      "Finance teams spend 80–120 hours per month manually matching contractor invoices to gate attendance and shift logs instead of closing books. Iddion RegX reconciles invoices against verified headcount and hours automatically, catching leakage before it reaches the finance close.",
+      "Finance teams spend 80–120 hours per month manually matching contractor invoices to gate attendance and shift logs instead of closing books. Discrepancies accumulate from overbilled headcount, unapproved overtime, and workers billed against shifts they did not work. Iddion RegX reconciles invoices against verified headcount and hours automatically, catching leakage before it reaches the finance close.",
   },
   {
     question: "How does InOps handle PF and ESI reconciliation for contract labour?",

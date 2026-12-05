@@ -708,9 +708,10 @@ export default function LabourManagementPage() {
                     duration={0.68}
                     className="home-display-heading inops-type-hero mt-4 flex flex-col gap-1 text-slate-900 sm:mt-5 sm:gap-1.5"
                   >
-                    <span className="text-slate-900 whitespace-nowrap">
-                      HRIS &amp; Payroll Software for <span className="text-[color:var(--inops-blue)]">Indian Manufacturing</span>
+                    <span className="text-slate-900">
+                      HRIS &amp; Payroll Software for
                     </span>
+                    <span className="text-[color:var(--inops-blue)]">Indian Manufacturing</span>
                   </FlyInText>
 
                   <FlyInText

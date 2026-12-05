@@ -539,7 +539,7 @@ function ReaderSpecColumnGlyph({ name }: { name: (typeof readerSpecificationColu
 export default function BiometricAccessControlPage() {
   return (
     <>
-      <div className="solution-product-section-gap min-h-screen bg-white text-gray-900">
+<div className="solution-product-section-gap min-h-screen bg-white text-gray-900">
         <motion.section
           className="relative w-full overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-slate-50/95 via-white to-sky-50/35 pt-8 sm:pt-10 lg:pt-10"
           initial={{ opacity: 0 }}
@@ -627,9 +627,9 @@ export default function BiometricAccessControlPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.55, ease: smoothEase, delay: 0.1 }}
                   >
-                    Face Recognition Attendance System{" "}
+                    Face Recognition Attendance Machine{" "}
                     <span className="font-semibold text-[color:var(--inops-blue)]">
-                      for Factories
+                      for Factory Gates
                     </span>
                   </motion.h1>
                   <motion.p

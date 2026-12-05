@@ -236,7 +236,7 @@ function WhyInopsMosaicPainCard({
         aria-hidden
       >
         <span
-          className={`inline-flex max-w-[9.5rem] items-center rounded-full px-2.5 py-1 text-[9px] font-semibold uppercase leading-snug tracking-[0.14em] sm:max-w-[11rem] sm:text-[10px] sm:tracking-[0.16em] ${t.cornerBadge}`}
+          className={`inline-flex max-w-[9.5rem] items-center rounded-full px-2.5 py-1 text-xs font-semibold uppercase leading-snug tracking-[0.14em] sm:max-w-[11rem] sm:tracking-[0.16em] ${t.cornerBadge}`}
         >
           {card.cornerBadge}
         </span>
@@ -556,7 +556,7 @@ function OurModuleCard({ slide, palette, slug }: { slide: OurModuleSlide; palett
 function OurModulesCarousel() {
   return (
     <section
-      className="relative overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-white via-slate-50/50 to-white !mt-0 pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pt-3 lg:pb-6"
+      className=" border-t border-slate-200/80 bg-gradient-to-b from-white via-slate-50/50 to-white !mt-0 pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pt-3 lg:pb-6"
       aria-labelledby="our-modules-heading"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" aria-hidden />
@@ -581,7 +581,7 @@ function OurModulesCarousel() {
         >
           <motion.span
             variants={ourModulesHeaderItem}
-            className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 bg-blue-50/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-800 shadow-sm ring-1 ring-blue-500/20 backdrop-blur-sm sm:px-3 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-blue-200/90 bg-blue-50/95 px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-blue-800 shadow-sm ring-1 ring-blue-500/20 backdrop-blur-sm sm:px-3 sm:py-1.5 sm:tracking-[0.2em]"
           >
             <motion.span
               className="relative flex h-1.5 w-1.5 shrink-0"
@@ -606,7 +606,7 @@ function OurModulesCarousel() {
           </motion.h2>
           <motion.p
             variants={ourModulesHeaderItem}
-            className="mx-auto mt-1.5 max-w-lg text-[10px] leading-snug text-slate-700 sm:text-[11px] sm:leading-relaxed"
+            className="mx-auto mt-1.5 max-w-lg text-xs leading-snug text-slate-700 sm:leading-relaxed"
           >
             End-to-end payroll and workforce capabilities, pick what you need, everything stays connected.
           </motion.p>
@@ -1016,7 +1016,7 @@ export default function PayrollSolutionsPage() {
                     duration={0.5}
                     className="mt-4 text-[2.75rem] leading-[1.15] font-bold tracking-tight text-slate-950 lg:mt-5"
                   >
-                    Contract Labour Management System (CLMS) Software for Indian Plants
+                    Contract Labour Management System<br className="hidden lg:block" /> (CLMS) Software for Indian Plants
                   </FlyInText>
 
                   <FlyInText
@@ -1376,37 +1376,81 @@ export default function PayrollSolutionsPage() {
         </section>
 
         {/* ====== SECURITY AND DATA PROTECTION ====== */}
-        <section aria-labelledby="security-heading" className="border-t border-slate-100 bg-slate-50/60 px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-          <div className="mx-auto max-w-7xl">
+        <section aria-labelledby="security-heading" className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/40 to-slate-100 px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pb-24 lg:pt-32">
+          {/* subtle grid pattern */}
+          <div className="pointer-events-none absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "linear-gradient(#1d4ed8 1px,transparent 1px),linear-gradient(90deg,#1d4ed8 1px,transparent 1px)", backgroundSize: "48px 48px" }} aria-hidden />
+          <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-200/50 blur-3xl" aria-hidden />
+          <div className="pointer-events-none absolute -bottom-16 left-1/3 h-48 w-48 rounded-full bg-indigo-200/40 blur-3xl" aria-hidden />
+
+          <div className="relative mx-auto max-w-7xl pt-[50px]">
             <motion.div
-              className="lg:flex lg:items-start lg:justify-between lg:gap-16"
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.5, ease: smoothEase }}
             >
-              <div className="lg:max-w-lg">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">Security</p>
-                <h2 id="security-heading" className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-                  Security and data protection
+              {/* Header */}
+              <div className="mx-auto max-w-2xl text-center">
+                <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-100 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-blue-700">
+                  <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Security
+                </span>
+                <h2 id="security-heading" className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
+                  Security &amp; Data Protection
                 </h2>
-                <p className="mt-3 text-base text-slate-600">
+                <p className="mt-4 text-sm leading-relaxed text-slate-500">
                   Iddion RegX is built to handle sensitive workforce data at Indian manufacturing plants, including defence and aerospace suppliers. Our controls are audited and certified.
                 </p>
               </div>
-              <ul className="mt-8 flex flex-col gap-4 lg:mt-0 lg:min-w-[22rem]">
+
+              {/* Cards grid */}
+              <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                 {[
-                  { icon: "🔒", label: "ISO/IEC 27001 certified", detail: "Annual third-party audit of our information security management system." },
-                  { icon: "🗄️", label: "Data residency in India", detail: "All workforce data stored on Indian servers; no cross-border transfer by default." },
-                  { icon: "🔐", label: "Role-based access control", detail: "Fine-grained permissions per site, contractor, module and report." },
-                  { icon: "📋", label: "Audit trail on every action", detail: "Every gate entry, wage edit and document upload is timestamped and attributed." },
-                  { icon: "🛡️", label: "Encrypted data at rest and in transit", detail: "AES-256 at rest; TLS 1.3 for all API traffic." },
-                ].map(({ icon, label, detail }) => (
-                  <li key={label} className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4">
-                    <span className="mt-0.5 text-lg" aria-hidden>{icon}</span>
+                  {
+                    svg: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4" strokeWidth="2"/></>,
+                    label: "ISO/IEC 27001 certified",
+                    detail: "Annual third-party audit of our information security management system.",
+                    iconBg: "bg-blue-100 text-blue-700",
+                    border: "border-blue-100",
+                  },
+                  {
+                    svg: <><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.7-4 3-9 3s-9-1.3-9-3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/></>,
+                    label: "Data residency in India",
+                    detail: "All workforce data stored on Indian servers; no cross-border transfer by default.",
+                    iconBg: "bg-indigo-100 text-indigo-700",
+                    border: "border-indigo-100",
+                  },
+                  {
+                    svg: <><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></>,
+                    label: "Role-based access control",
+                    detail: "Fine-grained permissions per site, contractor, module and report.",
+                    iconBg: "bg-violet-100 text-violet-700",
+                    border: "border-violet-100",
+                  },
+                  {
+                    svg: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></>,
+                    label: "Audit trail on every action",
+                    detail: "Every gate entry, wage edit and document upload is timestamped and attributed.",
+                    iconBg: "bg-sky-100 text-sky-700",
+                    border: "border-sky-100",
+                  },
+                  {
+                    svg: <><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><path d="M12 15v2"/></>,
+                    label: "Encrypted at rest & in transit",
+                    detail: "AES-256 at rest; TLS 1.3 for all API traffic.",
+                    iconBg: "bg-teal-100 text-teal-700",
+                    border: "border-teal-100",
+                  },
+                ].map(({ svg, label, detail, iconBg, border }) => (
+                  <li key={label} className={`group flex flex-col gap-4 rounded-2xl border ${border} bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md`}>
+                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${iconBg}`}>
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        {svg}
+                      </svg>
+                    </div>
                     <div>
-                      <p className="text-sm font-semibold text-slate-900">{label}</p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-slate-500">{detail}</p>
+                      <p className="text-sm font-semibold leading-snug text-slate-900">{label}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-slate-500">{detail}</p>
                     </div>
                   </li>
                 ))}
@@ -1416,45 +1460,72 @@ export default function PayrollSolutionsPage() {
         </section>
 
         {/* ====== CUSTOMER STORY ====== */}
-        <section aria-labelledby="customer-story-heading" className="border-t border-slate-100 bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <section aria-labelledby="customer-story-heading" className="bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="mx-auto max-w-7xl">
             <motion.div
-              className="lg:flex lg:items-center lg:gap-16"
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={viewport}
               transition={{ duration: 0.5, ease: smoothEase }}
             >
-              <div className="flex-1">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">Customer story</p>
-                <h2 id="customer-story-heading" className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
-                  Automotive OEM: multi-plant CLMS rollout
-                </h2>
-                <blockquote className="mt-5 border-l-4 border-blue-200 pl-5">
-                  <p className="text-base italic leading-relaxed text-slate-700">
-                    "We went from paper gate registers and manual wage reconciliation to a fully digital CLMS across four plants in under two months. PF/ESI discrepancies dropped to near zero in the first quarter."
-                  </p>
-                  <footer className="mt-3 text-sm font-semibold text-slate-600">— Head of HR Operations, Tier-1 Automotive OEM</footer>
-                </blockquote>
-                <div className="mt-6 flex flex-wrap gap-6">
-                  {[
-                    { stat: "4 plants", label: "live simultaneously" },
-                    { stat: "< 8 weeks", label: "to full go-live" },
-                    { stat: "~0", label: "PF/ESI discrepancies after Q1" },
-                  ].map(({ stat, label }) => (
-                    <div key={label}>
-                      <p className="text-2xl font-bold text-slate-950">{stat}</p>
-                      <p className="mt-0.5 text-xs text-slate-500">{label}</p>
+              {/* Card */}
+              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-8 py-12 shadow-sm sm:px-12 lg:px-16 lg:py-14">
+                {/* decorative circles */}
+                <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-blue-50/60" aria-hidden />
+                <div className="pointer-events-none absolute -bottom-20 right-1/4 h-56 w-56 rounded-full bg-indigo-50/40" aria-hidden />
+                {/* quote mark */}
+                <div className="pointer-events-none absolute right-10 top-6 text-[8rem] font-serif leading-none text-blue-100 select-none" aria-hidden>"</div>
+
+                <div className="relative lg:grid lg:grid-cols-12 lg:gap-14 lg:items-center">
+                  {/* Left — quote */}
+                  <div className="lg:col-span-7">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-widest text-blue-700">
+                      <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      Customer Story
+                    </span>
+                    <h2 id="customer-story-heading" className="mt-5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                      Automotive OEM: multi-plant CLMS rollout
+                    </h2>
+                    <blockquote className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/50 px-6 py-5">
+                      <p className="text-sm leading-relaxed text-slate-700 sm:text-base">
+                        "We went from paper gate registers and manual wage reconciliation to a fully digital CLMS across four plants in under two months. PF/ESI discrepancies dropped to near zero in the first quarter."
+                      </p>
+                      <footer className="mt-4 flex items-center gap-3">
+                        <div className="h-px flex-1 bg-slate-200" />
+                        <span className="text-xs font-semibold text-slate-500">Head of HR Operations, Tier-1 Automotive OEM</span>
+                      </footer>
+                    </blockquote>
+                    <div className="mt-8">
+                      <Link
+                        href="/case-studies/automotive-oem-multi-plant-clms"
+                        className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--inops-blue)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+                      >
+                        Read the full case study
+                        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                      </Link>
                     </div>
-                  ))}
-                </div>
-                <div className="mt-8">
-                  <Link
-                    href="/case-studies/automotive-oem-multi-plant-clms"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[color:var(--inops-blue)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-90"
-                  >
-                    Read the full case study →
-                  </Link>
+                  </div>
+
+                  {/* Right — stats */}
+                  <div className="mt-10 lg:col-span-5 lg:mt-0">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+                      {[
+                        { stat: "4 plants", label: "live simultaneously", icon: <><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>, color: "bg-blue-50 text-blue-600 border-blue-100" },
+                        { stat: "< 8 weeks", label: "to full go-live", icon: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>, color: "bg-indigo-50 text-indigo-600 border-indigo-100" },
+                        { stat: "~0", label: "PF/ESI discrepancies after Q1", icon: <><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></>, color: "bg-teal-50 text-teal-600 border-teal-100" },
+                      ].map(({ stat, label, icon, color }) => (
+                        <div key={label} className="flex items-center gap-4 rounded-2xl border border-slate-100 bg-slate-50 px-5 py-4">
+                          <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${color}`}>
+                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{icon}</svg>
+                          </div>
+                          <div>
+                            <p className="text-xl font-bold leading-none text-slate-900">{stat}</p>
+                            <p className="mt-1 text-xs text-slate-500">{label}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -1617,7 +1688,7 @@ export default function PayrollSolutionsPage() {
                       </p>
                       <p className="mt-1 text-base font-semibold tracking-tight text-white">Typical Enterprise Scenario</p>
                     </div>
-                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/70 ring-1 ring-white/10">
+                    <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-white/70 ring-1 ring-white/10">
                       Illustrative model
                     </span>
                   </div>
@@ -1627,8 +1698,8 @@ export default function PayrollSolutionsPage() {
                         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.08] text-sky-200 ring-1 ring-white/10">
                           <LeakageSnapshotRowIcon name={row.icon} />
                         </div>
-                        <p className="min-w-0 flex-1 text-[11px] font-medium leading-snug text-white/88">{row.label}</p>
-                        <div className="shrink-0 rounded-md bg-gradient-to-br from-sky-400 to-sky-500 px-2 py-1 text-[11px] font-bold tabular-nums text-slate-950 shadow-md shadow-sky-900/30">
+                        <p className="min-w-0 flex-1 text-xs font-medium leading-snug text-white/88">{row.label}</p>
+                        <div className="shrink-0 rounded-md bg-gradient-to-br from-sky-400 to-sky-500 px-2 py-1 text-xs font-bold tabular-nums text-slate-950 shadow-md shadow-sky-900/30">
                           {row.value}
                         </div>
                       </div>
@@ -1643,7 +1714,7 @@ export default function PayrollSolutionsPage() {
                       </span>
                     </div>
                     <div className="flex items-center justify-between rounded-lg bg-white/[0.06] px-2.5 py-1.5 ring-1 ring-white/10">
-                      <span className="text-[10px] font-medium text-white/60">Recoverable with CLMS (est.)</span>
+                      <span className="text-xs font-medium text-white/60">Recoverable with CLMS (est.)</span>
                       <span className="text-xs font-bold tabular-nums text-emerald-300">₹1.4 Cr / year</span>
                     </div>
                   </div>

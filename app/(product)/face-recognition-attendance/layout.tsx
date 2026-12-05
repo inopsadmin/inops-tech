@@ -4,16 +4,16 @@ import FAQPageJsonLd from "@/app/components/FAQPageJsonLd";
 import { routeMetadata } from "@/app/lib/seoMetadata";
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Face Recognition Attendance System for Factories | InOps";
+const PAGE_TITLE = "Face Recognition Attendance Machine for Factory Gates | InOps";
 const PAGE_DESCRIPTION =
-  "Face recognition attendance system for factory gates: biometric attendance machines with liveness detection, fingerprint readers, and RFID — supplied, installed and integrated with CLMS for Indian manufacturers.";
+  "Face recognition attendance machine for factory gates: industrial biometric terminals with liveness detection, fingerprint readers, and RFID — supplied, installed and integrated with CLMS for Indian manufacturers.";
 
 export const metadata: Metadata = routeMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/face-recognition-attendance",
   extraKeywords: [
-    "face recognition attendance system",
+    "face recognition attendance machine",
     "face attendance machine",
     "biometric device for attendance",
     "fingerprint attendance system",

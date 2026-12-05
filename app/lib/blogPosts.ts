@@ -3360,7 +3360,7 @@ export const blogPosts: BlogPost[] = [
 
   {
   "slug": "what-is-rd-service-registered-device-aadhaar",
-  "title": "RD Service Full Form & Meaning: Registered Device Explained",
+  "title": "RD Service: Registered Device for Aadhaar Biometrics",
   "h1": "What Is RD Service? Full Form, Meaning and When You Need It",
   "description": "RD Service means Registered Device Service: UIDAI's rule that Aadhaar biometric devices encrypt data at capture. When you need it, and when you don't.",
   "author": "Satish Sinha",
@@ -3475,7 +3475,8 @@ export const blogPosts: BlogPost[] = [
 },
 {
   "slug": "fingerprint-vs-face-recognition-attendance-factories",
-  "title": "Fingerprint vs Face Recognition Attendance: Which Works in Indian Factories?",
+  "title": "Fingerprint vs Face Recognition: Factories Guide",
+  "h1": "Fingerprint vs Face Recognition Attendance: Which Works in Indian Factories?",
   "description": "Fingerprint attendance systems fail on the hands of people who do manual work. Face recognition costs more per device and less per year. Here's the honest comparison for Indian manufacturing, with the conditions that decide it.",
   "author": "InOps Editorial",
   "date": "September 3, 2026",
@@ -3582,7 +3583,8 @@ export const blogPosts: BlogPost[] = [
 },
 {
   "slug": "essl-vs-zkteco-biometric-devices-india",
-  "title": "eSSL vs ZKTeco: Choosing Biometric Devices for Indian Factories",
+  "title": "eSSL vs ZKTeco Biometric Devices for India",
+  "h1": "eSSL vs ZKTeco: Choosing Biometric Devices for Indian Factories",
   "description": "eSSL and ZKTeco are the two most widely deployed biometric device brands in Indian industry. Here's how they compare on device range, software, support and total cost — and why the brand matters less than what you connect it to.",
   "author": "InOps Editorial",
   "date": "September 2, 2026",
@@ -3676,7 +3678,8 @@ export const blogPosts: BlogPost[] = [
 },
 {
   "slug": "biometric-attendance-machine-price-india",
-  "title": "Biometric Attendance Machine Price in India: What Actually Drives the Cost",
+  "title": "Biometric Attendance Machine Price in India",
+  "h1": "Biometric Attendance Machine Price in India: What Actually Drives the Cost",
   "description": "Biometric device pricing varies far more than it should, and most vendors won't say why. Here's what drives the cost — modality, environment rating, throughput, connectivity — plus the costs quotations routinely omit.",
   "author": "InOps Editorial",
   "date": "September 1, 2026",
@@ -3768,7 +3771,8 @@ export const blogPosts: BlogPost[] = [
   ]
 },{
   "slug": "attendance-management-software-guide-manufacturing",
-  "title": "Attendance Management Software for Manufacturing: A Buyer's Guide",
+  "title": "Attendance Management Software for Manufacturing",
+  "h1": "Attendance Management Software for Manufacturing: A Buyer's Guide",
   "description": "Attendance management software built for offices doesn't hold up in manufacturing — shifts, contractors, multi-site operations and statutory records need a different set of capabilities. Here's what to evaluate.",
   "author": "InOps Editorial",
   "date": "August 31, 2026",
@@ -3883,7 +3887,8 @@ export const blogPosts: BlogPost[] = [
   ]
 },{
   "slug": "visitor-management-system-factories-guide",
-  "title": "Visitor Management System for Factories: A Complete Guide",
+  "title": "Visitor Management System for Industrial Sites",
+  "h1": "Visitor Management System for Factories: A Complete Guide",
   "description": "A paper visitor register cannot survive an audit. Here's how a visitor management system works for industrial sites — pre-registration, watchlist screening, zone-limited passes, and contractor and driver visits.",
   "author": "InOps Editorial",
   "date": "August 30, 2026",
@@ -4074,7 +4079,8 @@ export const blogPosts: BlogPost[] = [
   ]
 },{
   "slug": "hr-dashboard-multi-plant-manufacturing",
-  "title": "HR Dashboard for Multi-Plant Manufacturing: What It Should Actually Show",
+  "title": "HR Dashboard for Multi-Plant Manufacturing",
+  "h1": "HR Dashboard for Multi-Plant Manufacturing: What It Should Actually Show",
   "description": "Most HR dashboards show the wrong things for a multi-plant HR head — vanity headcount totals instead of the exceptions that need attention. Here's what belongs on the dashboard, and why site comparison needs common definitions first.",
   "author": "InOps Editorial",
   "date": "August 28, 2026",
@@ -4159,7 +4165,8 @@ export const blogPosts: BlogPost[] = [
   ]
 },{
   "slug": "biometric-machine-not-working-troubleshooting",
-  "title": "Biometric Machine Not Working? Fixes for Attendance Devices",
+  "title": "Biometric Machine Not Working? Troubleshooting",
+  "h1": "Biometric Machine Not Working? Fixes for Attendance Devices",
   "description": "Fingerprint not detected, face not recognised, device offline or not syncing? Step-by-step fixes for ZKTeco and eSSL machines, and when to call AMC.",
   "author": "InOps Editorial",
   "date": "August 27, 2026",
@@ -6980,4 +6987,21 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 
 export function getBlogPostHref(slug: string): string {
   return `/blog/${slug}`;
+}
+
+export const POSTS_PER_PAGE = 12;
+
+export function getPublishedPosts(): BlogPost[] {
+  return [...blogPosts]
+    .filter((p) => !p.hideFromListing)
+    .sort((a, b) => b.dateIso.localeCompare(a.dateIso));
+}
+
+export function getTotalPages(): number {
+  return Math.ceil(getPublishedPosts().length / POSTS_PER_PAGE);
+}
+
+export function getPagePosts(page: number): BlogPost[] {
+  const start = (page - 1) * POSTS_PER_PAGE;
+  return getPublishedPosts().slice(start, start + POSTS_PER_PAGE);
 }

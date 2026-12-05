@@ -24,14 +24,14 @@ export const solutionsMegaRows: SolutionsMegaCell[][] = [
     },
     {
       type: "tile",
-      title: "Iddion RegX- External",
+      title: "Iddion RegX – External",
       subtitle: "Contract Labour Management Solution",
       description: "Contract Labour Management with compliance, attendance & payroll.",
       href: "/contract-labour-management",
     },
     {
       type: "tile",
-      title: "Iddion RegX- Core",
+      title: "Iddion RegX – Core",
       subtitle: "Human Resource Information System",
       description: "Central employee records and labour workflows for your organisation.",
       href: "/hris",

@@ -36,12 +36,12 @@ const FAQ_ITEMS = [
   {
     question: "How does EWA reduce worker attrition in manufacturing?",
     answer:
-      "Financial stress from fixed 30-day pay cycles is one of the top drivers of blue-collar attrition. Workers facing medical emergencies or urgent repairs turn to high-interest informal lenders. On-demand access to earned wages removes this pressure — InOps EWA customers report a 40% reduction in workforce churn.",
+      "Financial stress from fixed 30-day pay cycles is one of the top drivers of blue-collar attrition. Workers facing medical emergencies or urgent repairs turn to high-interest informal lenders. On-demand access to earned wages removes this pressure, reducing the financial gap between paydays that drives workers to seek informal credit.",
   },
   {
     question: "Is Earned Wage Access compliant with Indian labour law?",
     answer:
-      "Yes. InOps EWA is structured as an advance on earned wages — not a loan — and is disbursed through a regulated NBFC partner. Deductions are recovered at source through payroll, keeping the arrangement fully compliant with the Payment of Wages Act and applicable state labour rules.",
+      "Yes. InOps EWA is structured as an advance on already-earned wages, disbursed through a regulated NBFC partner and recovered at source through the employer's payroll cycle — no rollovers, no accruing interest. This keeps the arrangement fully compliant with the Payment of Wages Act and applicable state labour rules.",
   },
   {
     question: "How does InOps EWA integrate with existing payroll and CLMS?",

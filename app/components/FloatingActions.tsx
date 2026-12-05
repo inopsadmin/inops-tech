@@ -98,6 +98,9 @@ export default function FloatingActions() {
       ].join("\n");
       window.open(`https://wa.me/919986221151?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      gtag?.("event", "generate_lead", { lead_type: "contact", form_location: "floating-form" });
+
       setSubmitted(true);
     } catch (err) {
       setServerError(err instanceof Error ? err.message : "Something went wrong.");
@@ -133,7 +136,7 @@ export default function FloatingActions() {
         {/* Header */}
         <div className="flex items-center justify-between px-5 pt-5 pb-3 bg-[#0a1f3d]">
           <div>
-            <div className="text-[10px] tracking-[0.08em] uppercase text-white/45 font-semibold">InOps Solutions</div>
+            <div className="text-xs tracking-[0.08em] uppercase text-white/45 font-semibold">InOps Solutions</div>
             <div className="text-[15px] font-bold text-white mt-[2px]">Get in Touch</div>
           </div>
           <button onClick={closeAndReset} aria-label="Close form"
@@ -159,26 +162,26 @@ export default function FloatingActions() {
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-[10px]">
               <div>
-                <label className="block text-[11px] font-semibold text-[#4a5766] mb-[4px]">Full Name <span className="text-red-500">*</span></label>
+                <label className="block text-xs font-semibold text-[#4a5766] mb-[4px]">Full Name <span className="text-red-500">*</span></label>
                 <input type="text" name="fullName" value={fields.fullName} onChange={handleChange} onBlur={handleBlur} placeholder="Your full name" className={inputCls("fullName")} />
                 {touched.fullName && errors.fullName && <p className="mt-[3px] text-[10.5px] text-red-500">{errors.fullName}</p>}
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#4a5766] mb-[4px]">Email <span className="text-red-500">*</span></label>
+                  <label className="block text-xs font-semibold text-[#4a5766] mb-[4px]">Email <span className="text-red-500">*</span></label>
                   <input type="email" name="businessEmail" value={fields.businessEmail} onChange={handleChange} onBlur={handleBlur} placeholder="you@company.com" className={inputCls("businessEmail")} />
                   {touched.businessEmail && errors.businessEmail && <p className="mt-[3px] text-[10.5px] text-red-500">{errors.businessEmail}</p>}
                 </div>
                 <div>
-                  <label className="block text-[11px] font-semibold text-[#4a5766] mb-[4px]">Phone <span className="text-red-500">*</span></label>
+                  <label className="block text-xs font-semibold text-[#4a5766] mb-[4px]">Phone <span className="text-red-500">*</span></label>
                   <input type="tel" name="phone" value={fields.phone} onChange={handleChange} onBlur={handleBlur} placeholder="+91 98765" className={inputCls("phone")} />
                   {touched.phone && errors.phone && <p className="mt-[3px] text-[10.5px] text-red-500">{errors.phone}</p>}
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-[#4a5766] mb-[4px]">Message <span className="text-red-500">*</span></label>
+                <label className="block text-xs font-semibold text-[#4a5766] mb-[4px]">Message <span className="text-red-500">*</span></label>
                 <textarea name="message" value={fields.message} onChange={handleChange} onBlur={handleBlur} placeholder="Your requirements…" rows={3}
                   className={`${inputCls("message")} resize-none`} />
                 {touched.message && errors.message && (
@@ -193,7 +196,7 @@ export default function FloatingActions() {
               />
 
               {serverError && (
-                <p className="text-[11px] text-red-500 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{serverError}</p>
+                <p className="text-xs text-red-500 bg-red-50 border border-red-200 rounded-lg px-3 py-2">{serverError}</p>
               )}
 
               {/* Send + WhatsApp — 50/50 on one line */}
