@@ -556,7 +556,7 @@ function OurModuleCard({ slide, palette, slug }: { slide: OurModuleSlide; palett
 function OurModulesCarousel() {
   return (
     <section
-      className=" border-t border-slate-200/80 bg-gradient-to-b from-white via-slate-50/50 to-white !mt-0 pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pt-3 lg:pb-6"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-white via-slate-50/50 to-white !mt-0 pt-2 pb-5 sm:pt-3 sm:pb-6 lg:pt-3 lg:pb-6"
       aria-labelledby="our-modules-heading"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" aria-hidden />
