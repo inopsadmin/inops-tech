@@ -2,7 +2,7 @@
 
 > InOps is a B2B SaaS company headquartered in Bengaluru, India, founded in 2014.
 > We build Contract Labour Management Software (CLMS), Biometric Attendance Systems,
-> and Salary++ — an Earned Wage Access (EWA) platform for contract workers.
+> and Salary++ â€” an Earned Wage Access (EWA) platform for contract workers.
 > Our clients include Ashok Leyland, HAL, Foxconn, BMRCL, and other large industrial
 > enterprises across 163+ manufacturing sites in India.
 
@@ -19,7 +19,7 @@
   labour law and RBI digital lending guidelines. Zero financial liability for employers.
 
 - [HR Information System (HRIS)](https://inops.tech/hris):
-  Workforce management for permanent and contract employees — digital onboarding,
+  Workforce management for permanent and contract employees â€” digital onboarding,
   biometric attendance, leave management, shift scheduling, and statutory document
   tracking for Indian industrial HR teams.
 
@@ -35,7 +35,7 @@
   environments. Integrates directly with InOps CLMS.
 
 - [Turnstiles & Flap Barriers](https://inops.tech/turnstiles-access):
-  Factory gate access control hardware — tripod turnstiles, flap barriers, and
+  Factory gate access control hardware â€” tripod turnstiles, flap barriers, and
   full-height turnstiles integrated with InOps biometric attendance.
 
 - [CCTV & Video Surveillance](https://inops.tech/cctv-attendance):
@@ -71,39 +71,6 @@
   Worker self-service for attendance, leave, payslips, and supervisor workflows
   with GPS validation.
 
-## CLMS Modules (Deep-Dive)
-
-- [Attendance & Leave Module](https://inops.tech/contract-labour-management/iddion-regx-modules/attendance-leave):
-  Face recognition, CCTV attendance, geo-fencing, auto rostering, and leave
-  management for contract workforces.
-
-- [Wage & Payroll Module](https://inops.tech/contract-labour-management/iddion-regx-modules/wage-payroll):
-  Automated minimum wage, overtime, and statutory deduction calculations with
-  payroll-ready exports.
-
-- [CLRA Compliance Software](https://inops.tech/contract-labour-management/iddion-regx-modules/compliance-report):
-  Digital Form V/XIII registers, licence tracking, 9-day rule alerts, statutory returns from gate data.
-
-- [Contractor Management Module](https://inops.tech/contract-labour-management/iddion-regx-modules/contractor-management):
-  Contractor license tracking, renewals, performance signals, and multi-vendor
-  governance across sites.
-
-- [Background Verification Module](https://inops.tech/contract-labour-management/iddion-regx-modules/background-verification):
-  Aadhaar-linked contractor background verification integrated with CLMS onboarding.
-
-- [Challan Reconciliation Module](https://inops.tech/contract-labour-management/iddion-regx-modules/challan-reconciliation):
-  PF/ESI challan matching against payroll deductions with gap alerts.
-
-- [Gate Pass Management System](https://inops.tech/contract-labour-management/iddion-regx-modules/gate-compliance):
-  Biometric gate pass control with CLRA licence checks, headcount enforcement, and real-time statutory record updates.
-
-- [CXO Dashboard](https://inops.tech/contract-labour-management/iddion-regx-modules/cxo-dashboard):
-  Executive-level visibility into workforce strength, compliance status, and cost
-  metrics across all sites.
-
-- [AI Assistance](https://inops.tech/contract-labour-management/iddion-regx-modules/ai-assistance):
-  AI-driven insights, anomaly detection, and automation within the CLMS platform.
-
 ## Research & Proprietary Data
 
 - [State of Contract Labour Compliance in Indian Manufacturing 2026](https://inops.tech/blog/state-of-contract-labour-compliance-india-2026):
@@ -114,8 +81,8 @@
   Quantifies overtime leakage (unauthorised OT, ghost OT, unclaimed legitimate OT)
   across InOps-monitored sites and documents closure patterns.
 
-- [Biometric Attendance Accuracy Report — India 2026](https://inops.tech/blog/biometric-attendance-accuracy-report-india-2026):
-  Fleet data from 300+ biometric terminals across Indian factories — accuracy rates,
+- [Biometric Attendance Accuracy Report â€” India 2026](https://inops.tech/blog/biometric-attendance-accuracy-report-india-2026):
+  Fleet data from 300+ biometric terminals across Indian factories â€” accuracy rates,
   environmental failure modes, and the exception-governance gap that creates fraud risk.
 
 ## Company

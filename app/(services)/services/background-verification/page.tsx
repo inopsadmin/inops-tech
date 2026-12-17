@@ -178,7 +178,7 @@ export default function BGVPage() {
       n: "04", 
       label: "Deploy", 
       desc: "unverified workers get blocked at gate", 
-      route: "/contract-labour-management/iddion-regx-modules/gate-compliance",
+      route: "https://iddion.com/clms/iddion-regx-modules/gate-compliance",
       icon: <><circle cx="12" cy="12" r="9" /><path d="M8.5 12.5l2.3 2.3L16 9.5" /></> 
     },
   ].map(({ n, label, desc, icon, route }, i):any => {

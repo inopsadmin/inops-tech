@@ -1141,7 +1141,7 @@ export default function EnterpriseSolutionPage() {
                     Turnstile access control
                   </Link>{" "}
                   with compliance rule enforcement via{" "}
-                  <Link href="/contract-labour-management/iddion-regx-modules/gate-compliance" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
+                  <Link href="https://iddion.com/clms/iddion-regx-modules/gate-compliance" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
                     gate pass management
                   </Link>
                   — induction, medical, licence, and BGV checked at the barrier before the arm turns.
