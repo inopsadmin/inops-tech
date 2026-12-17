@@ -72,11 +72,11 @@ const MODULE_SLUGS = [
   "challan-reconciliation",
 ];
 
-const moduleRoutes = MODULE_SLUGS.map((slug) => ({
-  path: `/contract-labour-management/iddion-regx-modules/${slug}`,
-  priority: 0.65,
-  changeFrequency: "monthly" as ChangeFreq,
-}));
+// const moduleRoutes = MODULE_SLUGS.map((slug) => ({
+//   path: `/contract-labour-management/iddion-regx-modules/${slug}`,
+//   priority: 0.65,
+//   changeFrequency: "monthly" as ChangeFreq,
+// }));
 
 const RESEARCH_SLUGS = new Set([
   "state-of-contract-labour-compliance-india-2026",
@@ -131,12 +131,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: priorityFor(path, priority),
   }));
 
-  const moduleEntries = moduleRoutes.map(({ path, priority, changeFrequency }) => ({
-    url: `${siteUrl}${path}`,
-    lastModified: resolveLastModified(path),
-    changeFrequency,
-    priority,
-  }));
+  // const moduleEntries = moduleRoutes.map(({ path, priority, changeFrequency }) => ({
+  //   url: `${siteUrl}${path}`,
+  //   lastModified: resolveLastModified(path),
+  //   changeFrequency,
+  //   priority,
+  // }));
 
   const blogEntries = blogRoutes.map(({ path, priority, changeFrequency, lastModified }) => ({
     url: `${siteUrl}${path}`,
@@ -160,5 +160,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.4,
   }));
 
-  return [...staticEntries, ...moduleEntries, ...blogEntries, ...categoryEntries, ...paginationEntries];
+  return [...staticEntries, ...blogEntries, ...categoryEntries, ...paginationEntries];
 }
