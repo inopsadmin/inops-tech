@@ -162,9 +162,9 @@ export default function ModuleSwitcher({ activeSlug }: ModuleSwitcherProps) {
                 {MODULE_TABS.map((tab) => {
                   const isActive = tab.slug === activeSlug;
                   return (
-                    <Link
+                    <a
                       key={tab.slug}
-                      href={`/contract-labour-management/iddion-regx-modules/${tab.slug}`}
+                      href={`https://iddion.com/clms/iddion-regx-modules/${tab.slug}`}
                       className={[
                         "group relative rounded-xl border px-4 py-4 text-left",
                         "transition-all duration-200 ease-out hover:-translate-y-px",
@@ -199,7 +199,7 @@ export default function ModuleSwitcher({ activeSlug }: ModuleSwitcherProps) {
                       >
                         {tab.accent}
                       </span>
-                    </Link>
+                    </a>
                   );
                 })}
               </div>
@@ -315,9 +315,11 @@ export default function ModuleSwitcher({ activeSlug }: ModuleSwitcherProps) {
                 {MODULE_TABS.map((tab) => {
                   const isActive = tab.slug === activeSlug;
                   return (
-                    <Link
+                    <a
                       key={tab.slug}
-                      href={`/contract-labour-management/iddion-regx-modules/${tab.slug}`}
+                      href={`https://iddion.com/clms/iddion-regx-modules/${tab.slug}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       onClick={() => setIsOpen(false)}
                       className={[
                         "group relative rounded-xl border px-4 py-4 text-left",
@@ -349,7 +351,7 @@ export default function ModuleSwitcher({ activeSlug }: ModuleSwitcherProps) {
                       >
                         {tab.accent}
                       </span>
-                    </Link>
+                    </a>
                   );
                 })}
               </div>
