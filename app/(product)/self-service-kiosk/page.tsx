@@ -674,14 +674,14 @@ export default function SelfServiceKioskPage() {
                 num: "4",
                 title: "Safety induction kiosk",
                 body: "Induction content delivered and assessed at the kiosk, with completion written to the worker's compliance record. Gate access rules can block entry until induction is current — making induction a control rather than a document.",
-                link: { label: "Gate compliance", href: "/contract-labour-management/iddion-regx-modules/gate-compliance" },
+                link: { label: "Gate compliance", href: "https://iddion.com/clms/iddion-regx-modules/gate-compliance" },
                 accent: "amber",
               },
               {
                 num: "5",
                 title: "Contractor onboarding kiosk",
                 body: "Bulk intake at the gate during shutdowns and ramps: document capture, biometric enrolment, verification status check, and work-order assignment. Handles high-volume intake days without a separate onboarding room or manual queue.",
-                link: { label: "Contractor onboarding", href: "/contract-labour-management/iddion-regx-modules/onboarding-offboarding" },
+                link: { label: "Contractor onboarding", href: "https://iddion.com/clms/iddion-regx-modules/onboarding-offboarding" },
                 accent: "fuchsia",
               },
             ].map((item, i) => {
@@ -776,7 +776,7 @@ export default function SelfServiceKioskPage() {
             {[
               { label: "Visitor management system", href: "/visitor-management", desc: "Self check-in, watchlist screening, zone-limited passes, and host notification at the gate kiosk.", img: "/kiosk/Canteen-and-Visitor-Management.webp" },
               { label: "Canteen management", href: "/canteen-and-visitor", desc: "Kiosk-based meal issuance with entitlement validated against the shift the worker actually attended.", img: "/kiosk/Canteen-and-Visitor-Management.webp" },
-              { label: "Contractor onboarding", href: "/contract-labour-management/iddion-regx-modules/onboarding-offboarding", desc: "Bulk intake at the gate: document capture, biometric enrolment, and work-order assignment.", img: "/kiosk/Biometric-Devices.avif" },
+              { label: "Contractor onboarding", href: "https://iddion.com/clms/iddion-regx-modules/onboarding-offboarding", desc: "Bulk intake at the gate: document capture, biometric enrolment, and work-order assignment.", img: "/kiosk/Biometric-Devices.avif" },
               { label: "Contract labour management", href: "/contract-labour-management", desc: "The CLMS engine behind contractor attendance, CLRA registers, and invoice reconciliation.", img: "/kiosk/HR-Software-Built-for-India-Manufacturing.avif" },
             ].map((link, i) => (
               <motion.div

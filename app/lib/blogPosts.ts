@@ -4428,14 +4428,14 @@ export const blogPosts: BlogPost[] = [
       {
         subheading: "2. Gate compliance and entry control",
         paragraphs: [
-          'This is where a CLMS differs most visibly from an attendance system. Every entry is evaluated against rules before the barrier opens — is the contractor\'s licence valid, is the establishment within its permitted headcount, is this worker\'s induction current, is medical fitness on file, is background verification cleared. A worker failing any check is refused entry and the denial is logged with its reason. See our <a href="/contract-labour-management/iddion-regx-modules/gate-compliance" class="underline font-medium hover:opacity-75">gate pass management system</a> for how this works in practice.',
+          'This is where a CLMS differs most visibly from an attendance system. Every entry is evaluated against rules before the barrier opens — is the contractor\'s licence valid, is the establishment within its permitted headcount, is this worker\'s induction current, is medical fitness on file, is background verification cleared. A worker failing any check is refused entry and the denial is logged with its reason. See our <a href="https://iddion.com/clms/iddion-regx-modules/gate-compliance" class="underline font-medium hover:opacity-75">gate pass management system</a> for how this works in practice.',
           "Attendance systems count people. A CLMS decides whether they should be there.",
         ],
       },
       {
         subheading: "3. Attendance and overtime",
         paragraphs: [
-          'Biometric capture — face, fingerprint, camera or mobile — feeding verified hours per worker, per contractor, per site. Overtime is computed against registered shift ends rather than contractor declarations, and requires approval before becoming payable. The <a href="/contract-labour-management/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">attendance and leave module</a> handles this automatically across mixed hardware deployments.',
+          'Biometric capture — face, fingerprint, camera or mobile — feeding verified hours per worker, per contractor, per site. Overtime is computed against registered shift ends rather than contractor declarations, and requires approval before becoming payable. The <a href="https://iddion.com/clms/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">attendance and leave module</a> handles this automatically across mixed hardware deployments.',
         ],
       },
       {
@@ -4447,7 +4447,7 @@ export const blogPosts: BlogPost[] = [
       {
         subheading: "5. Payroll and invoice reconciliation",
         paragraphs: [
-          'Wages computed from verified attendance with PF, ESI and LWF deductions per worker. Then the part that pays for the system: contractor invoices matched line by line against gate-verified headcount and approved overtime, before payment rather than after audit. The <a href="/contract-labour-management/iddion-regx-modules/wage-payroll" class="underline font-medium hover:opacity-75">wage and payroll module</a> closes this loop automatically.',
+          'Wages computed from verified attendance with PF, ESI and LWF deductions per worker. Then the part that pays for the system: contractor invoices matched line by line against gate-verified headcount and approved overtime, before payment rather than after audit. The <a href="https://www.iddion.com/clms/iddion-regx-modules/wage-payroll" class="underline font-medium hover:opacity-75">wage and payroll module</a> closes this loop automatically.',
         ],
       },
       {
@@ -4558,7 +4558,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "What is the difference between CLMS and CLRA compliance software?",
         answer:
-          'CLRA compliance software is a component of a CLMS — the part that maintains statutory registers, tracks licences and generates returns. A full CLMS also covers onboarding, gate control, attendance, payroll and invoice reconciliation. See our <a href="/contract-labour-management/iddion-regx-modules/compliance-report" class="underline font-medium hover:opacity-75">CLRA compliance module</a>.',
+          'CLRA compliance software is a component of a CLMS — the part that maintains statutory registers, tracks licences and generates returns. A full CLMS also covers onboarding, gate control, attendance, payroll and invoice reconciliation. See our <a href="https://iddion.com/clms/iddion-regx-modules/compliance-report" class="underline font-medium hover:opacity-75">CLRA compliance module</a>.',
       },
     ],
   },
@@ -4623,7 +4623,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Statutory Checks (CLRA and Factories Act)",
         paragraphs: [
           "These protect against the compliance findings that carry penalties and, in serious cases, prosecution.",
-          '<strong>1. Contractor licence validity.</strong> Is the contractor\'s CLRA licence current on the date of entry? A lapsed licence means every worker they deploy is unlicensed labour on your premises. The <a href="/contract-labour-management/iddion-regx-modules/contractor-management" class="underline font-medium hover:opacity-75">contractor management module</a> tracks licence expiry and flags approaching renewals before they become a gate event.',
+          '<strong>1. Contractor licence validity.</strong> Is the contractor\'s CLRA licence current on the date of entry? A lapsed licence means every worker they deploy is unlicensed labour on your premises. The <a href="https://iddion.com/clms/iddion-regx-modules/contractor-management" class="underline font-medium hover:opacity-75">contractor management module</a> tracks licence expiry and flags approaching renewals before they become a gate event.',
           "<strong>2. Establishment headcount cap.</strong> The licence permits a maximum number of workers. Is this entry within it? Most plants discover a breach only when an inspector counts.",
           "<strong>3. Form V registration currency.</strong> Is the contractor properly registered against your establishment for the work being performed?",
           '<strong>4. Continuous attendance threshold.</strong> Has this worker attended continuously without a weekly off? See <a href="/blog/9-day-continuous-attendance-clra-risk-india" class="underline font-medium hover:opacity-75">the 9-day continuous attendance rule</a> for why this specific count creates liability.',
@@ -4657,7 +4657,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Identity and Integrity Checks",
         paragraphs: [
           "These protect against the fraud that quietly drains contractor spend.",
-          '<strong>16. Background verification status.</strong> Is BGV cleared, pending, or expired? At defence and PSU sites this is a precondition, not a preference. The <a href="/contract-labour-management/iddion-regx-modules/background-verification" class="underline font-medium hover:opacity-75">background verification module</a> holds this status per worker and surfaces it at the gate.',
+          '<strong>16. Background verification status.</strong> Is BGV cleared, pending, or expired? At defence and PSU sites this is a precondition, not a preference. The <a href="https://iddion.com/clms/iddion-regx-modules/background-verification" class="underline font-medium hover:opacity-75">background verification module</a> holds this status per worker and surfaces it at the gate.',
           "<strong>17. Blacklist status.</strong> Has this worker been blocked for a safety violation or security incident? Critically — does that block survive the worker being resubmitted by a different contractor next month?",
           "<strong>18. Duplicate identity detection.</strong> Is the same person enrolled twice under different worker IDs, drawing two sets of wages?",
           "<strong>19. Biometric match confidence.</strong> Did the reader actually match this worker, or accept a low-confidence read at a crowded shift change?",
@@ -5277,14 +5277,14 @@ export const blogPosts: BlogPost[] = [
         heading: "What CLRA Compliance Automation Looks Like in Practice",
         paragraphs: [
           "InOps CLMS tracks all 12 requirements continuously across every contractor at every site. Licence expiry alerts fire 30 days before renewal. The 9-day attendance risk counter triggers when a worker approaches the threshold. Minimum wage checks run on every payroll cycle against the current notified rate. Form XIII and Form XVII/XVIII are auto-generated from biometric attendance data — not reconstructed at month-end.",
-          "Most checklist failures are timing failures: registers compiled after the fact, licences renewed after workers have already been deployed, weekly offs missed because no one was tracking the counter. That is the gap <a href=\"/contract-labour-management/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA compliance software</a> closes — not at audit time, but continuously. For benchmark data on how frequently each of these failures occurs across 163+ Indian manufacturing sites, see the <a href=\"/blog/state-of-contract-labour-compliance-india-2026\" class=\"text-blue-600 underline\">State of Contract Labour Compliance in Indian Manufacturing 2026</a>.",
+          "Most checklist failures are timing failures: registers compiled after the fact, licences renewed after workers have already been deployed, weekly offs missed because no one was tracking the counter. That is the gap <a href=\"https://iddion.com/clms/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA compliance software</a> closes — not at audit time, but continuously. For benchmark data on how frequently each of these failures occurs across 163+ Indian manufacturing sites, see the <a href=\"/blog/state-of-contract-labour-compliance-india-2026\" class=\"text-blue-600 underline\">State of Contract Labour Compliance in Indian Manufacturing 2026</a>.",
         ],
       },
     ],
     faqs: [
       {
         question: "1. Do I need to register as a principal employer under CLRA (Form I)?",
-        answer: "Yes — any establishment engaging 20 or more contract workers must register under CLRA with the state licensing authority. Registration is site-specific: each plant location requires a separate Form I certificate. There is no 'first notice' grace period for failing to register; it is an absolute offence. See how a CLMS tracks registration status across sites: <a href=\"/contract-labour-management/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA Compliance Reporting &amp; Register Management</a>.",
+        answer: "Yes — any establishment engaging 20 or more contract workers must register under CLRA with the state licensing authority. Registration is site-specific: each plant location requires a separate Form I certificate. There is no 'first notice' grace period for failing to register; it is an absolute offence. See how a CLMS tracks registration status across sites: <a href=\"https://iddion.com/clms/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA Compliance Reporting &amp; Register Management</a>.",
       },
       {
         question: "2. How do I verify a contractor's CLRA licence before deploying workers (Form IV)?",
@@ -5304,11 +5304,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: "6. Who is liable if a contractor underpays minimum wages?",
-        answer: "Both the contractor and the principal employer are liable, but the principal employer carries residual liability if the contractor underpays. Contract workers are entitled to the minimum wage notified under the Minimum Wages Act for their category of work — not the rate in the commercial contract between employer and contractor. State minimum wages are revised every 6 months (April and October for most states). See automated wage compliance in <a href=\"/contract-labour-management/iddion-regx-modules/wage-payroll\" class=\"text-blue-600 underline\">Contract Labour Wage &amp; Payroll Compliance</a>.",
+        answer: "Both the contractor and the principal employer are liable, but the principal employer carries residual liability if the contractor underpays. Contract workers are entitled to the minimum wage notified under the Minimum Wages Act for their category of work — not the rate in the commercial contract between employer and contractor. State minimum wages are revised every 6 months (April and October for most states). See automated wage compliance in <a href=\"https://www.iddion.com/clms/iddion-regx-modules/wage-payroll\" class=\"text-blue-600 underline\">Contract Labour Wage &amp; Payroll Compliance</a>.",
       },
       {
         question: "7. Which contract workers require PF and ESI coverage?",
-        answer: "PF applies when the establishment has 20 or more employees, including contractor headcount. ESI applies when the establishment has 10 or more employees and workers earn below ₹21,000 per month. The contractor remits the contributions, but the principal employer is jointly liable if remittance fails. Monthly challan copies from each contractor should be reconciled against your headcount records every cycle. See <a href=\"/contract-labour-management/iddion-regx-modules/challan-reconciliation\" class=\"text-blue-600 underline\">Challan Reconciliation for PF &amp; ESI</a>.",
+        answer: "PF applies when the establishment has 20 or more employees, including contractor headcount. ESI applies when the establishment has 10 or more employees and workers earn below ₹21,000 per month. The contractor remits the contributions, but the principal employer is jointly liable if remittance fails. Monthly challan copies from each contractor should be reconciled against your headcount records every cycle. See <a href=\"https://iddion.com/clms/iddion-regx-modules/challan-reconciliation\" class=\"text-blue-600 underline\">Challan Reconciliation for PF &amp; ESI</a>.",
       },
       {
         question: "8. What wage registers must a principal employer maintain for contract workers?",
@@ -5328,7 +5328,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: "12. What documentation must a principal employer produce within 24 hours of a labour inspection notice?",
-        answer: "A labour inspector may request: Form I certificate (principal employer registration), contractor licences (Form IV), Form V for each active contractor, Form XII (Register of Contractors), Form XIII (Register of Workmen) for each contractor, Form XVII/XVIII (wage and OT registers), PF/ESI challan copies for the last 3–6 months, biometric attendance records, and the muster roll (Form XVI). Organisations that maintain these in a CLMS can generate audit-ready exports in minutes. Paper-register operations typically take 3–5 working days — and often discover gaps during compilation. See <a href=\"/contract-labour-management/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA Compliance Reporting &amp; Register Management</a> for how exports work.",
+        answer: "A labour inspector may request: Form I certificate (principal employer registration), contractor licences (Form IV), Form V for each active contractor, Form XII (Register of Contractors), Form XIII (Register of Workmen) for each contractor, Form XVII/XVIII (wage and OT registers), PF/ESI challan copies for the last 3–6 months, biometric attendance records, and the muster roll (Form XVI). Organisations that maintain these in a CLMS can generate audit-ready exports in minutes. Paper-register operations typically take 3–5 working days — and often discover gaps during compilation. See <a href=\"https://iddion.com/clms/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA Compliance Reporting &amp; Register Management</a> for how exports work.",
       },
     ],
     howTo: {
@@ -5474,7 +5474,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "This post is the explainer: it covers what overtime leakage is, the three mechanisms that cause it, and why Indian manufacturing is specifically exposed. For the operational workflow that stops it — OT approval gates, pre-invoice reconciliation, and minimum wage cross-checks — see <a href=\"/contract-labour-management/iddion-regx-modules/wage-payroll\" class=\"text-blue-600 underline\">Contract Labour Wage &amp; Payroll Compliance</a>.",
+          "This post is the explainer: it covers what overtime leakage is, the three mechanisms that cause it, and why Indian manufacturing is specifically exposed. For the operational workflow that stops it — OT approval gates, pre-invoice reconciliation, and minimum wage cross-checks — see <a href=\"https://www.iddion.com/clms/iddion-regx-modules/wage-payroll\" class=\"text-blue-600 underline\">Contract Labour Wage &amp; Payroll Compliance</a>.",
           "Overtime cost leakage in Indian manufacturing refers to the gap between overtime hours actually worked and overtime hours correctly compensated. It runs in both directions: workers underpaid on legitimate OT (a compliance liability) and factories overbilled for OT that did not occur (a financial drain). InOps platform data shows that manual OT reconciliation produces material discrepancies on every payroll cycle for plants that rely on spreadsheets and paper registers.",
         ],
       },
@@ -5503,7 +5503,7 @@ export const blogPosts: BlogPost[] = [
         heading: "The financial model: what OT leakage costs at scale",
         paragraphs: [
           "For a manufacturing plant with 500 contract workers at an average wage of ₹15,000/month, the OT budget typically runs at 8–12% of gross contractor spend. A 20% discrepancy in OT tracking — easily achievable with manual processes — represents ₹12–18 lakhs of annual leakage for that plant alone.",
-          "At 1,000 contractors across multiple sites, the figure scales proportionally. The ROI on a CLMS that closes OT leakage is almost always measured in months, not years, because the savings start from the first payroll cycle. For how the OT approval workflow and pre-invoice reconciliation operate in practice, see <a href=\"/contract-labour-management/iddion-regx-modules/wage-payroll\" class=\"text-blue-600 underline\">Contract Labour Wage &amp; Payroll Compliance</a>. For sector-wide OT leakage benchmarks across 163+ Indian manufacturing sites, see the <a href=\"/blog/state-of-contract-labour-compliance-india-2026\" class=\"text-blue-600 underline\">State of Contract Labour Compliance in Indian Manufacturing 2026</a>.",
+          "At 1,000 contractors across multiple sites, the figure scales proportionally. The ROI on a CLMS that closes OT leakage is almost always measured in months, not years, because the savings start from the first payroll cycle. For how the OT approval workflow and pre-invoice reconciliation operate in practice, see <a href=\"https://www.iddion.com/clms/iddion-regx-modules/wage-payroll\" class=\"text-blue-600 underline\">Contract Labour Wage &amp; Payroll Compliance</a>. For sector-wide OT leakage benchmarks across 163+ Indian manufacturing sites, see the <a href=\"/blog/state-of-contract-labour-compliance-india-2026\" class=\"text-blue-600 underline\">State of Contract Labour Compliance in Indian Manufacturing 2026</a>.",
         ],
       },
     ],
@@ -5571,7 +5571,7 @@ export const blogPosts: BlogPost[] = [
         heading: "How to prevent the 9-day attendance liability",
         paragraphs: [
           "The prevention mechanism is straightforward: monitor continuous attendance in real time and enforce the weekly off before it is missed. The challenge is doing this across hundreds of contractors and thousands of workers manually.",
-          "Continuous attendance is tracked automatically by <a href=\"/contract-labour-management/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA compliance software</a> that alerts at day 7 — giving HR and the contractor two days to schedule the mandatory off before the threshold is crossed. The system also maintains a log of weekly offs granted, which is the documentary evidence needed if a dispute arises.",
+          "Continuous attendance is tracked automatically by <a href=\"https://iddion.com/clms/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA compliance software</a> that alerts at day 7 — giving HR and the contractor two days to schedule the mandatory off before the threshold is crossed. The system also maintains a log of weekly offs granted, which is the documentary evidence needed if a dispute arises.",
           "For plants running continuous shifts with rotating contractor workers, automated attendance monitoring is the only reliable solution. Paper-based weekly off registers are almost always incomplete, especially for short-tenure contract workers who leave before the register is updated.",
         ],
       },
@@ -5594,7 +5594,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: "How do you prevent the 9-day attendance liability?",
-        answer: "Monitor continuous attendance in real time and enforce the weekly off before the threshold is reached. A CLMS alerts at day 7 — giving HR and the contractor two days to schedule the mandatory off before the threshold is crossed. The system maintains a log of weekly offs granted, which is the documentary evidence needed if a dispute arises. Paper-based weekly off registers are almost always incomplete for multi-contractor environments: automated monitoring via <a href=\"/contract-labour-management/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA compliance software</a> is the only reliable control at scale.",
+        answer: "Monitor continuous attendance in real time and enforce the weekly off before the threshold is reached. A CLMS alerts at day 7 — giving HR and the contractor two days to schedule the mandatory off before the threshold is crossed. The system maintains a log of weekly offs granted, which is the documentary evidence needed if a dispute arises. Paper-based weekly off registers are almost always incomplete for multi-contractor environments: automated monitoring via <a href=\"https://iddion.com/clms/iddion-regx-modules/compliance-report\" class=\"text-blue-600 underline\">CLRA compliance software</a> is the only reliable control at scale.",
       },
       {
         question: "What should you do if a contractor worker has already crossed 9 continuous days?",
@@ -5931,7 +5931,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "What the Invoice Reconciliation Workflow Looks Like",
         paragraphs: [
-          "In <a href=\"/contract-labour-management/iddion-regx-modules/challan-reconciliation\" class=\"text-blue-600 underline\">Iddion RegX invoice reconciliation</a>, the contractor submits their invoice (or it is generated automatically from the attendance data). The CLMS compares the invoice line items against the biometric attendance record, the approved OT log, and the registered worker category for each worker. Every line is verified — not sampled.",
+          "In <a href=\"https://iddion.com/clms/iddion-regx-modules/challan-reconciliation\" class=\"text-blue-600 underline\">Iddion RegX invoice reconciliation</a>, the contractor submits their invoice (or it is generated automatically from the attendance data). The CLMS compares the invoice line items against the biometric attendance record, the approved OT log, and the registered worker category for each worker. Every line is verified — not sampled.",
           "Discrepancies are surfaced as line-item exceptions before the invoice is approved. Finance can see exactly which workers have a mismatch, what the CLMS-calculated amount is versus the invoice amount, and approve, reject, or query each line independently. The days of approving a bulk invoice on trust are replaced by automated reconciliation. For the full platform capability, see <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX — Contract Labour Management System</a>.",
         ],
       },
@@ -6795,7 +6795,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "When this information has to be collected from attendance sheets, gate records, contractor calls or multiple Excel files, there is no single source of truth.",
           'A modern <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contract labour management system</a> can connect attendance and workforce data to provide real-time visibility across contractors, shifts and sites.',
-          '<strong>How InOps helps:</strong> <a href="/contract-labour-management/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">Contract Worker Attendance &amp; Leave Management</a> provides real-time workforce visibility, attendance tracking, shift validation and headcount information.',
+          '<strong>How InOps helps:</strong> <a href="https://iddion.com/clms/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">Contract Worker Attendance &amp; Leave Management</a> provides real-time workforce visibility, attendance tracking, shift validation and headcount information.',
         ],
       },
       {
@@ -6804,7 +6804,7 @@ export const blogPosts: BlogPost[] = [
           "Contractors typically have multiple documents and compliance requirements to maintain — licences, registrations, insurance, work orders and other supporting documents.",
           "If your team maintains these through individual spreadsheets or folders, an expiry date can easily be missed. The bigger problem is that a document may expire before anyone realises it has become a problem.",
           "A contractor management system should continuously track contractor documents, validity dates and compliance status.",
-          '<strong>How InOps helps:</strong> <a href="/contract-labour-management/iddion-regx-modules/contractor-management" class="underline font-medium hover:opacity-75">Contractor Compliance &amp; Lifecycle Management</a> centralises contractor records, licences, work orders, workforce mapping, compliance monitoring and document expiry alerts.',
+          '<strong>How InOps helps:</strong> <a href="https://iddion.com/clms/iddion-regx-modules/contractor-management" class="underline font-medium hover:opacity-75">Contractor Compliance &amp; Lifecycle Management</a> centralises contractor records, licences, work orders, workforce mapping, compliance monitoring and document expiry alerts.',
         ],
       },
       {
@@ -6825,7 +6825,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           "When attendance corrections happen every payroll cycle, it usually indicates that the underlying process is too manual.",
           "With automated contract worker attendance management, attendance can be captured through biometric devices, mobile applications, CCTV-based attendance and other connected systems, while exceptions can be flagged for review. This creates a cleaner flow: attendance → approval → payroll.",
-          '<strong>How InOps helps:</strong> <a href="/contract-labour-management/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">Iddion RegX Attendance &amp; Leave Management</a> connects attendance capture, shift validation, exception processing and workforce visibility.',
+          '<strong>How InOps helps:</strong> <a href="https://iddion.com/clms/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">Iddion RegX Attendance &amp; Leave Management</a> connects attendance capture, shift validation, exception processing and workforce visibility.',
         ],
       },
       {
@@ -6834,7 +6834,7 @@ export const blogPosts: BlogPost[] = [
           "A basic attendance system answers: <em>Who entered the factory?</em>",
           "Contract workforce governance needs to answer a more important question: <em>Was this worker authorised and compliant to enter?</em>",
           "Before allowing entry, factories may need to consider contractor validity, worker documentation, shift allocation, safety requirements and other site-specific rules. If these checks happen manually, the gate becomes dependent on spreadsheets and human verification.",
-          '<strong>How InOps helps:</strong> <a href="/contract-labour-management/iddion-regx-modules/gate-compliance" class="underline font-medium hover:opacity-75">Gate Compliance &amp; Access Control</a> enables digital gate pass management, worker verification, licence validity checks, headcount controls and access-related compliance checks.',
+          '<strong>How InOps helps:</strong> <a href="https://iddion.com/clms/iddion-regx-modules/gate-compliance" class="underline font-medium hover:opacity-75">Gate Compliance &amp; Access Control</a> enables digital gate pass management, worker verification, licence validity checks, headcount controls and access-related compliance checks.',
         ],
       },
       {
@@ -6843,7 +6843,7 @@ export const blogPosts: BlogPost[] = [
           "Contractor billing can become complicated when finance teams need to compare:",
           "<em>Contractor invoice → Attendance → Overtime → Manpower deployed → Wage calculations</em>",
           "When these numbers exist in separate spreadsheets, mismatches can take significant time to identify. This can lead to delayed invoice approvals, repeated reconciliation and disputes with contractors.",
-          '<strong>How InOps helps:</strong> <a href="/contract-labour-management/iddion-regx-modules/wage-payroll" class="underline font-medium hover:opacity-75">Contract Labour Wage &amp; Invoice Reconciliation</a> connects attendance consolidation, wage computation, overtime, deductions and invoice reconciliation before finance approval.',
+          '<strong>How InOps helps:</strong> <a href="https://www.iddion.com/clms/iddion-regx-modules/wage-payroll" class="underline font-medium hover:opacity-75">Contract Labour Wage &amp; Invoice Reconciliation</a> connects attendance consolidation, wage computation, overtime, deductions and invoice reconciliation before finance approval.',
         ],
       },
       {

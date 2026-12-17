@@ -5,7 +5,7 @@ const services = [
     n: "01",
     label: "Background Verification",
     href: "/services/background-verification",
-    productLink: { href: "/contract-labour-management/iddion-regx-modules/background-verification", label: "BGV enforcement module in InOps CLMS →" },
+    productLink: { href: "https://iddion.com/clms/iddion-regx-modules/background-verification", label: "BGV enforcement module in InOps CLMS →" },
     tag: "Identity & Screening",
     desc: "Aadhaar-linked identity, criminal records, employment history, and address checks for contract and industrial workers — verified before they reach your gate.",
     outcomes: ["Ghost employee detection", "Gate-enforced BGV status", "Audit-ready reports"],

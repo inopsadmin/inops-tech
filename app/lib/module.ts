@@ -629,7 +629,7 @@ faq: [
       },
       {
         h2: "CLRA Licences, Headcount Caps, and Renewal Alerts",
-        body: 'CLRA licence validity and permitted headcount limits are tracked per establishment, with alerts before expiry and flags when deployment approaches the licensed cap. Licence data syncs with the registers maintained in <a href="/contract-labour-management/iddion-regx-modules/compliance-report" class="text-blue-600 underline">CLRA compliance reporting</a>, so Form V headcount always reflects the current licensed limit. A lapsed licence triggers auto-blocking at the gate.',
+        body: 'CLRA licence validity and permitted headcount limits are tracked per establishment, with alerts before expiry and flags when deployment approaches the licensed cap. Licence data syncs with the registers maintained in <a href="https://iddion.com/clms/iddion-regx-modules/compliance-report" class="text-blue-600 underline">CLRA compliance reporting</a>, so Form V headcount always reflects the current licensed limit. A lapsed licence triggers auto-blocking at the gate.',
       },
       {
         h2: "What a Principal Employer Should Track Per Contractor",
@@ -821,7 +821,7 @@ faq: [
       },
       {
         h2: "State-Wise Minimum Wage & PF/ESI Compliance",
-        body: 'Minimum-wage schedules are maintained per state and worker category, applied automatically by site — which matters for multi-state operations where the same trade carries different statutory rates across plants, and where a missed revision becomes an arrears liability. PF, ESI, and LWF are computed per worker each payroll cycle, with challan-ready outputs for filing and mismatches surfacing in real time rather than at filing deadlines. The same deduction records feed <a href="/contract-labour-management/iddion-regx-modules/challan-reconciliation" class="text-blue-600 underline">challan reconciliation</a> and CLRA compliance registers.',
+        body: 'Minimum-wage schedules are maintained per state and worker category, applied automatically by site — which matters for multi-state operations where the same trade carries different statutory rates across plants, and where a missed revision becomes an arrears liability. PF, ESI, and LWF are computed per worker each payroll cycle, with challan-ready outputs for filing and mismatches surfacing in real time rather than at filing deadlines. The same deduction records feed <a href="https://iddion.com/clms/iddion-regx-modules/challan-reconciliation" class="text-blue-600 underline">challan reconciliation</a> and CLRA compliance registers.',
       },
       {
         h2: "Why Compute Contractor Payroll from Gate Data?",
@@ -1372,11 +1372,11 @@ faq: [
     contentSections: [
       {
         h2: "Invoices vs Gates, Line by Line",
-        body: 'Contractor invoices are matched against gate-verified headcount, hours, and approved OT before payment — not after. Three mismatch sources dominate: headcount (workers billed who never presented at the gate), hours (rounded or fabricated shift lengths), and OT (claimed at rates or volumes that never received supervisor approval). Each is structural and repeating, not a one-time error. Discrepancies carry the underlying gate evidence: the specific worker, the specific punch or absence, and the approved versus billed amount — so resolution is a records conversation, not a negotiation. The wage computation side is handled in <a href="/contract-labour-management/iddion-regx-modules/wage-payroll" class="text-blue-600 underline">contract labour payroll software</a>.',
+        body: 'Contractor invoices are matched against gate-verified headcount, hours, and approved OT before payment — not after. Three mismatch sources dominate: headcount (workers billed who never presented at the gate), hours (rounded or fabricated shift lengths), and OT (claimed at rates or volumes that never received supervisor approval). Each is structural and repeating, not a one-time error. Discrepancies carry the underlying gate evidence: the specific worker, the specific punch or absence, and the approved versus billed amount — so resolution is a records conversation, not a negotiation. The wage computation side is handled in <a href="https://www.iddion.com/clms/iddion-regx-modules/wage-payroll" class="text-blue-600 underline">contract labour payroll software</a>.',
       },
       {
         h2: "PF & ESI Challan Matching",
-        body: 'PF and ESI challans — including ECR files — are matched against computed deductions per worker, per cycle. Gaps between what was deducted and what was remitted surface before the statutory deadline, not after. State-wise ESI thresholds and applicable rules are configured per site, so multi-state operations reconcile against the correct parameters for each establishment. The same deduction records feed the registers maintained in <a href="/contract-labour-management/iddion-regx-modules/compliance-report" class="text-blue-600 underline">CLRA compliance reporting</a>.',
+        body: 'PF and ESI challans — including ECR files — are matched against computed deductions per worker, per cycle. Gaps between what was deducted and what was remitted surface before the statutory deadline, not after. State-wise ESI thresholds and applicable rules are configured per site, so multi-state operations reconcile against the correct parameters for each establishment. The same deduction records feed the registers maintained in <a href="https://iddion.com/clms/iddion-regx-modules/compliance-report" class="text-blue-600 underline">CLRA compliance reporting</a>.',
       },
       {
         h2: "Principal Employer Liability",

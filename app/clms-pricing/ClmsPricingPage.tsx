@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -95,7 +95,7 @@ section.cp-soft .cp-card{background:var(--bg)}
 .cp-faq summary{list-style:none;cursor:pointer;padding:1.1rem 2.5rem 1.1rem 0;font-weight:650;font-size:1.05rem;position:relative}
 .cp-faq summary::-webkit-details-marker{display:none}
 .cp-faq summary::after{content:"+";position:absolute;right:.25rem;top:50%;transform:translateY(-50%);font-size:1.5rem;font-weight:400;color:var(--brand)}
-.cp-faq details[open] summary::after{content:"–"}
+.cp-faq details[open] summary::after{content:"â€“"}
 .cp-faq details p{margin:0 0 1.2rem;color:var(--ink-2);max-width:72ch}
 .cp-cta{background:var(--bg-deep);color:var(--ink-on-deep);padding:3.5rem 0}
 .cp-cta h2{color:var(--ink-on-deep)}
@@ -143,12 +143,12 @@ export default function ClmsPricingPage() {
           <nav className="cp-crumbs" aria-label="Breadcrumb">
             <ol>
               <li><Link href="/">Home</Link></li>
-              <li><Link href="/blog">Resources</Link></li>
+              <li><a href="/blog">Resources</a></li>
               <li><span aria-current="page">CLMS Pricing</span></li>
             </ol>
           </nav>
           <section className="cp-hero" aria-labelledby="cp-h1">
-            <span className="cp-eyebrow">Iddion RegX · Pricing</span>
+            <span className="cp-eyebrow">Iddion RegX Â· Pricing</span>
             <h1 id="cp-h1">CLMS Software Pricing in India</h1>
             <p className="cp-lede">Iddion RegX, InOps&apos;s contract labour management system, is quoted for each deployment rather than sold from a public price list. What you pay depends on how many contract workers and sites you manage, the modules you choose, where the system is hosted, what it connects to, and whether you need gate or biometric hardware.</p>
             <div className="cp-hero-actions">
@@ -199,16 +199,16 @@ export default function ClmsPricingPage() {
               <h3>Modules you choose</h3>
               <p>Iddion RegX is modular, so you can start with the modules you need and add others later. Available modules:</p>
               <ul className="cp-modules">
-                <li><Link href="/contract-labour-management/iddion-regx-modules/attendance-leave">Attendance management</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/wage-payroll">Contractor payroll</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/contractor-management">Vendor and contractor management</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/cxo-dashboard">HR dashboard and workforce analytics</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/background-verification">Worker verification and BGV</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/ai-assistance">AI assistance</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/compliance-report">Compliance management and registers</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/challan-reconciliation">Challan reconciliation</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/gate-compliance">Gate compliance and auto-blocking</Link></li>
-                <li><Link href="/contract-labour-management/iddion-regx-modules/onboarding-offboarding">Contractor onboarding and offboarding</Link></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/attendance-leave">Attendance management</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/wage-payroll" target="_blank" rel="noopener noreferrer">Contractor payroll</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/contractor-management">Vendor and contractor management</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/cxo-dashboard">HR dashboard and workforce analytics</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/background-verification">Worker verification and BGV</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/ai-assistance">AI assistance</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/compliance-report">Compliance management and registers</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/challan-reconciliation">Challan reconciliation</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/gate-compliance">Gate compliance and auto-blocking</a></li>
+                <li><a href="https://iddion.com/clms/iddion-regx-modules/onboarding-offboarding">Contractor onboarding and offboarding</a></li>
               </ul>
             </div>
           </div>
@@ -246,7 +246,7 @@ export default function ClmsPricingPage() {
               <div className="cp-card"><h3>Phasing across sites</h3><p>Multi-plant organisations can roll out site by site, so each plant moves when it is ready. The order and timing of each phase are agreed in the project plan, and the timeline depends on your sites, modules, integrations and data readiness.</p></div>
               <div className="cp-card"><h3>On-premises prerequisites</h3><ul><li>Servers sized to your workforce and sites, provided by your IT team</li><li>Network, operating system, database and backup ownership agreed</li><li>Secure remote access for application support, such as a VPN</li><li>Time for your security and infrastructure review</li></ul></div>
               <div className="cp-card"><h3>Data readiness</h3><ul><li>Contractor master list, with licence and work-order details</li><li>Worker records and identity documents</li><li>Shift, overtime and wage rules for each site</li><li>Historical attendance, if it needs to carry over</li></ul></div>
-              <div className="cp-card"><h3>Systems to connect</h3><p>List the ERP, payroll, HR and access-control systems Iddion RegX must exchange data with, and which system is the source of truth for each record. Each integration is scoped separately in the quote.</p><p>See how RegX and an HR system fit together: <Link href="/blog/clms-vs-hrms-difference">CLMS vs HRMS</Link> and <Link href="/hris">Iddion HRIS</Link>.</p></div>
+              <div className="cp-card"><h3>Systems to connect</h3><p>List the ERP, payroll, HR and access-control systems Iddion RegX must exchange data with, and which system is the source of truth for each record. Each integration is scoped separately in the quote.</p><p>See how RegX and an HR system fit together: <a href="/blog/clms-vs-hrms-difference">CLMS vs HRMS</a> and <a href="/hris">Iddion HRIS</a>.</p></div>
             </div>
           </div>
         </section>
@@ -257,12 +257,12 @@ export default function ClmsPricingPage() {
             <h2 id="cp-h-hw">Biometric and gate hardware is priced separately</h2>
             <p className="cp-intro">You may not need new hardware at all. Iddion RegX works with ZKTeco face and fingerprint terminals, CCTV-based attendance, QR code readers and card systems, so compatible devices you already own can often stay. Where new hardware is needed, InOps supplies and installs it, and each item appears on your quote as its own line.</p>
             <div className="cp-grid cp-g3">
-              <div className="cp-card"><h3>Attendance terminals</h3><p><Link href="/face-recognition-attendance">Face readers</Link> and <Link href="/biometric-devices">biometric devices</Link>, sized to gate throughput and shift changes.</p></div>
-              <div className="cp-card"><h3>Gate barriers</h3><p><Link href="/turnstiles-access">Turnstiles and gate access control</Link> where entry needs to be physically controlled.</p></div>
-              <div className="cp-card"><h3>Kiosks and accessories</h3><p><Link href="/self-service-kiosk">Self-service kiosks</Link> and <Link href="/accessories">accessories</Link> such as mounts and enclosures.</p></div>
-              <div className="cp-card"><h3>Camera and mobile options</h3><p><Link href="/cctv-attendance">CCTV attendance</Link> and the <Link href="/mobile-app-attendance">mobile app</Link> can reduce the number of dedicated terminals at some sites.</p></div>
+              <div className="cp-card"><h3>Attendance terminals</h3><p><a href="/face-recognition-attendance">Face readers</a> and <a href="/biometric-devices">biometric devices</a>, sized to gate throughput and shift changes.</p></div>
+              <div className="cp-card"><h3>Gate barriers</h3><p><a href="/turnstiles-access">Turnstiles and gate access control</a> where entry needs to be physically controlled.</p></div>
+              <div className="cp-card"><h3>Kiosks and accessories</h3><p><a href="/self-service-kiosk">Self-service kiosks</a> and <a href="/accessories">accessories</a> such as mounts and enclosures.</p></div>
+              <div className="cp-card"><h3>Camera and mobile options</h3><p><a href="/cctv-attendance">CCTV attendance</a> and the <a href="/mobile-app-attendance">mobile app</a> can reduce the number of dedicated terminals at some sites.</p></div>
               <div className="cp-card"><h3>Installation</h3><p>Site survey, cabling, mounting and commissioning, which vary with each gate&apos;s layout.</p></div>
-              <div className="cp-card"><h3>Device maintenance</h3><p>Ongoing upkeep through a <Link href="/services/biometric-amc">biometric AMC</Link>, quoted separately from software support.</p></div>
+              <div className="cp-card"><h3>Device maintenance</h3><p>Ongoing upkeep through a <a href="/services/biometric-amc">biometric AMC</a>, quoted separately from software support.</p></div>
             </div>
             <p className="cp-note"><strong>Tip:</strong> include the make, model and number of your current devices when you ask for a quote, so compatibility can be checked before any new hardware is priced.</p>
           </div>
@@ -291,7 +291,7 @@ export default function ClmsPricingPage() {
             <p className="cp-kicker">Getting a quote</p>
             <h2 id="cp-h-steps">How to get an Iddion RegX quote</h2>
             <ol className="cp-steps">
-              <li><h3>Contact us</h3><p><Link href="/contact">Fill in the contact form</Link> with the details below and we&apos;ll follow up within one business day.</p></li>
+              <li><h3>Contact us</h3><p><a href="/contact">Fill in the contact form</a> with the details below and we&apos;ll follow up within one business day.</p></li>
               <li><h3>Scoping call</h3><p>The InOps team follows up to understand your sites, contractors and compliance needs.</p></li>
               <li><h3>Demo</h3><p>See the modules you&apos;re considering, mapped to your own workflow.</p></li>
               <li><h3>Written quote</h3><p>You receive a quote with each line item set out.</p></li>
@@ -366,32 +366,32 @@ export default function ClmsPricingPage() {
             <nav aria-labelledby="cp-f-services">
               <h2 id="cp-f-services">Services</h2>
               <ul>
-                <li><Link href="/services/background-verification">Background Verification</Link></li>
-                <li><Link href="/services/biometric-amc">Biometric AMC</Link></li>
-                <li><Link href="/services/biometric-database-audit">Biometric Database Audit</Link></li>
-                <li><Link href="/services/clra-compliance-audit">CLRA Compliance Audit</Link></li>
-                <li><Link href="/services/industrial-manpower-supply">Industrial Manpower Supply</Link></li>
+                <li><a href="/services/background-verification">Background Verification</a></li>
+                <li><a href="/services/biometric-amc">Biometric AMC</a></li>
+                <li><a href="/services/biometric-database-audit">Biometric Database Audit</a></li>
+                <li><a href="/services/clra-compliance-audit">CLRA Compliance Audit</a></li>
+                <li><a href="/services/industrial-manpower-supply">Industrial Manpower Supply</a></li>
               </ul>
             </nav>
             <nav aria-labelledby="cp-f-products">
               <h2 id="cp-f-products">Products</h2>
               <ul>
-                <li><Link href="/face-recognition-attendance">Face Reader</Link></li>
-                <li><Link href="/biometric-devices">Biometric Devices</Link></li>
-                <li><Link href="/accessories">Accessories</Link></li>
-                <li><Link href="/turnstiles-access">Gate Access Control</Link></li>
-                <li><Link href="/self-service-kiosk">Self-Service Kiosk</Link></li>
+                <li><a href="/face-recognition-attendance">Face Reader</a></li>
+                <li><a href="/biometric-devices">Biometric Devices</a></li>
+                <li><a href="/accessories">Accessories</a></li>
+                <li><a href="/turnstiles-access">Gate Access Control</a></li>
+                <li><a href="/self-service-kiosk">Self-Service Kiosk</a></li>
               </ul>
             </nav>
             <nav aria-labelledby="cp-f-solutions">
               <h2 id="cp-f-solutions">Solutions</h2>
               <ul>
-                <li><Link href="/contract-labour-management">Contract Labour Management</Link></li>
-                <li><Link href="/hris">HR Information System</Link></li>
-                <li><Link href="/canteen-and-visitor">Canteen &amp; Visitor Management</Link></li>
-                <li><Link href="/mobile-app-attendance">Mobile App</Link></li>
-                <li><Link href="/cctv-attendance">CCTV Attendance</Link></li>
-                <li><Link href="/earned-wage-access">EWA (Earned Wage Access)</Link></li>
+                <li><a href="/contract-labour-management">Contract Labour Management</a></li>
+                <li><a href="/hris">HR Information System</a></li>
+                <li><a href="/canteen-and-visitor">Canteen &amp; Visitor Management</a></li>
+                <li><a href="/mobile-app-attendance">Mobile App</a></li>
+                <li><a href="/cctv-attendance">CCTV Attendance</a></li>
+                <li><a href="/earned-wage-access">EWA (Earned Wage Access)</a></li>
               </ul>
             </nav>
             <div>
@@ -399,15 +399,15 @@ export default function ClmsPricingPage() {
               <address>60A, Bommasandra Link Road,<br />Bommasandra Industrial Area,<br />Bengaluru, Karnataka 560099<br /><a href="mailto:contact@inops.tech">contact@inops.tech</a><br /><a href="tel:+918027745220">+91 80277 45220</a></address>
               <h2 style={{ marginTop: "1.25rem" }}>Company</h2>
               <ul>
-                <li><Link href="/about">About</Link></li>
-                <li><Link href="/blog">Blog</Link></li>
-                <li><Link href="/brochures">Brochures</Link></li>
-                <li><Link href="/contact">Contact</Link></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/blog">Blog</a></li>
+                <li><a href="/brochures">Brochures</a></li>
+                <li><a href="/contact">Contact</a></li>
               </ul>
             </div>
           </div>
           <div className="cp-f-bottom">
-            <span>© 2026 InOps Solutions. All rights reserved.</span>
+            <span>Â© 2026 InOps Solutions. All rights reserved.</span>
             <span>Prices are quoted per deployment and apply only when issued in writing by InOps.</span>
           </div>
         </div>
