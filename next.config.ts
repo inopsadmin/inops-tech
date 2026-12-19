@@ -31,6 +31,12 @@ const nextConfig: NextConfig = {
   experimental: {},
   async redirects() {
     return [
+      // ── CLMS sub-pages → iddion.com (301) ──────────────────────────────
+      // ":path+" needs at least one segment, so /contract-labour-management itself stays here.
+      // Kept first so www and legacy /clms URLs reach iddion.com in a single hop.
+      { source: "/contract-labour-management/:path+", destination: "https://www.iddion.com/clms/:path+", statusCode: 301 },
+      { source: "/clms/modules/:slug", destination: "https://www.iddion.com/clms/iddion-regx-modules/:slug", statusCode: 301 },
+      { source: "/clms/:path+", destination: "https://www.iddion.com/clms/:path+", statusCode: 301 },
       // ── Canonical host: www → non-www ──────────────────────────────────
       {
         source: "/:path*",
@@ -51,8 +57,6 @@ const nextConfig: NextConfig = {
       { source: "/solutions/labourmanagement", destination: "/hris", permanent: true },
       { source: "/solutions/labourmanagement/:path*", destination: "/hris", permanent: true },
       { source: "/clms", destination: "/contract-labour-management", permanent: true },
-      { source: "/clms/modules/:slug", destination: "/contract-labour-management/iddion-regx-modules/:slug", permanent: true },
-      { source: "/clms/:path*", destination: "/contract-labour-management/:path*", permanent: true },
       { source: "/solutions/payroll-solutions", destination: "/contract-labour-management", permanent: true },
       { source: "/solutions/payroll-solutions/:path*", destination: "/contract-labour-management", permanent: true },
       { source: "/cctv", destination: "/cctv-attendance", permanent: true },
