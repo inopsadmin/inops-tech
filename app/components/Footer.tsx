@@ -2,7 +2,6 @@
 
 import { pageUrl } from "@/app/lib/pageMigration";
 import { BGV_URL } from "@/app/lib/bgvRouting";
-import Image from "next/image";
 import BrandLogoImage from "@/app/components/BrandLogoImage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -164,16 +163,13 @@ export default function Footer() {
                   </a>
                 ))}
               </div>
-              <div className="w-full max-w-[220px] shrink-0 sm:max-w-[260px] xl:max-w-[290px] 2xl:max-w-[320px]">
-                <Image
-                  src="/images/162d25e8-2734-49f7-a567-df2fc8f37e3d.webp"
-                  alt="Certifications: ISO 27001, SOC 2 Type 2, GDPR & DPDP, India data privacy, and Make in India"
-                  width={1536}
-                  height={1024}
-                  sizes="(max-width: 640px) 220px, 260px"
-                  className="h-auto w-full max-h-14 object-contain object-left sm:max-h-16 md:max-h-[4.25rem] xl:max-h-[4.6rem] 2xl:max-h-[5rem]"
-                />
-              </div>
+              <ul className="flex flex-wrap gap-2" aria-label="Certifications and compliance">
+                {["ISO 27001", "GDPR & DPDP", "Make in India"].map((item) => (
+                  <li key={item} className="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-slate-300">
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
