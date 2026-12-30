@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { routeMetadata } from "@/app/lib/seoMetadata";
 import SecondaryPageJsonLd from "@/app/components/SecondaryPageJsonLd";
 
-const PAGE_TITLE = "Workforce Compliance Services | BGV, AMC, CLRA Audit | InOps";
+const PAGE_TITLE = "Workforce Compliance Services | AMC, CLRA Audit | InOps";
 const PAGE_DESCRIPTION =
-  "Background verification, biometric AMC, CLRA compliance audits and biometric database audits for multi-site, contractor-heavy plants in India.";
+  "Biometric AMC, CLRA compliance audits and biometric database audits for multi-site, contractor-heavy plants in India.";
 
 export const metadata: Metadata = routeMetadata({
   title: PAGE_TITLE,
@@ -13,7 +13,6 @@ export const metadata: Metadata = routeMetadata({
   extraKeywords: [
     "workforce compliance services India",
     "industrial workforce solutions",
-    "background verification services",
     "biometric AMC services",
     "CLRA compliance audit",
     "biometric database audit",
