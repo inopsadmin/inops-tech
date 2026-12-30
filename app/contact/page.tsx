@@ -117,7 +117,7 @@ export default function ContactPage() {
               </FlyInText>
             </div>
             <FlyInText as="p" direction="up" delay={0.08} className={`max-w-lg ${inopsUi.lead}`}>
-              Reach InOps IT Solutions at +91 80277 45220 or contact@inops.tech, or visit our office in Bommasandra Industrial Area, Bengaluru. Use the form below to book a <Link href="/contract-labour-management" className="underline font-medium hover:opacity-75">CLMS</Link> or biometric demo, ask about implementation, or raise an AMC support request.
+              Reach InOps IT Solutions at +91 80277 45220 or contact@inops.tech, or visit our office in Bommasandra Industrial Area, Bengaluru. Use the form below to book a <Link href="https://www.iddion.com/clms" className="underline font-medium hover:opacity-75">CLMS</Link> or biometric demo, ask about implementation, or raise an AMC support request.
             </FlyInText>
           </div>
 

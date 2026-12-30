@@ -1,5 +1,8 @@
-﻿import type { MetadataRoute } from "next";
+import { BGV_ON_SAMBAL } from "@/app/lib/bgvRouting";
+import type { MetadataRoute } from "next";
 import { blogPosts, getTotalPages } from "@/app/lib/blogPosts";
+import { EWA_REDIRECTS_ON, MOVED_BLOG_SLUGS } from "@/app/lib/blogMigration";
+import { isMoved } from "@/app/lib/pageMigration";
 import { SCHEMA_SITE_NAV_PAGES, SITEMAP_LAST_MODIFIED, getSiteUrl } from "@/app/lib/site";
 
 const siteUrl = getSiteUrl();
@@ -19,14 +22,11 @@ const routes: { path: string; priority: number; changeFrequency: ChangeFreq }[] 
   { path: "/biometric-devices", priority: 0.65, changeFrequency: "monthly" },
   { path: "/self-service-kiosk", priority: 0.65, changeFrequency: "monthly" },
   { path: "/turnstiles-access", priority: 0.65, changeFrequency: "monthly" },
+  { path: "/boom-barrier", priority: 0.65, changeFrequency: "monthly" },
   { path: "/accessories", priority: 0.6, changeFrequency: "monthly" },
   { path: "/cctv-attendance", priority: 0.6, changeFrequency: "monthly" },
   { path: "/canteen-and-visitor", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/contract-labour-management", priority: 0.85, changeFrequency: "monthly" },
-  { path: "/hris", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/mobile-app-attendance", priority: 0.6, changeFrequency: "monthly" },
   { path: "/enterprise-solution", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/earned-wage-access", priority: 0.85, changeFrequency: "monthly" },
   { path: "/visitor-management", priority: 0.6, changeFrequency: "monthly" },
   { path: "/fixed-asset-management", priority: 0.55, changeFrequency: "monthly" },
   { path: "/delivery-management", priority: 0.6, changeFrequency: "monthly" },
@@ -35,13 +35,10 @@ const routes: { path: string; priority: number; changeFrequency: ChangeFreq }[] 
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   // Services hub + sub-pages (were absent — confirmed missing 2026-09-11)
   { path: "/services", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/services/background-verification", priority: 0.6, changeFrequency: "monthly" },
+  ...(BGV_ON_SAMBAL ? [] : [{ path: "/services/background-verification", priority: 0.6, changeFrequency: "monthly" as const }]),
   { path: "/services/biometric-amc", priority: 0.6, changeFrequency: "monthly" },
   { path: "/services/biometric-database-audit", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/services/clra-compliance-audit", priority: 0.65, changeFrequency: "monthly" },
-  { path: "/services/industrial-manpower-supply", priority: 0.6, changeFrequency: "monthly" },
   { path: "/glossary", priority: 0.55, changeFrequency: "monthly" },
-  { path: "/clms-pricing", priority: 0.6, changeFrequency: "monthly" },
   { path: "/research-insights", priority: 0.6, changeFrequency: "monthly" },
   { path: "/case-studies", priority: 0.65, changeFrequency: "monthly" },
   { path: "/case-studies/automotive-oem-multi-plant-clms", priority: 0.7, changeFrequency: "monthly" },
@@ -101,7 +98,7 @@ const CLUSTER_SLUGS = new Set([
   "10-signs-factory-outgrown-spreadsheet-contractor-management",
 ]);
 
-const blogRoutes = blogPosts.filter((post) => !post.hideFromListing).map((post) => ({
+const blogRoutes = blogPosts.filter((post) => !post.hideFromListing && !MOVED_BLOG_SLUGS.includes(post.slug)).map((post) => ({
   path: `/blog/${post.slug}`,
   priority: PILLAR_SLUGS.has(post.slug) ? 0.8
     : RESEARCH_SLUGS.has(post.slug) ? 0.75
@@ -124,7 +121,7 @@ function resolveLastModified(path: string, blogDateIso?: string): Date {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticEntries = routes.map(({ path, priority, changeFrequency }) => ({
+  const staticEntries = routes.filter(({ path }) => !isMoved(path)).map(({ path, priority, changeFrequency }) => ({
     url: `${siteUrl}${path}`,
     lastModified: resolveLastModified(path),
     changeFrequency,
@@ -145,7 +142,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority,
   }));
 
-  const categoryEntries = ["ewa", "clra", "biometric", "clms"].map((cat) => ({
+  const categoryEntries = ["ewa", "clra", "biometric", "clms"].filter((cat) => !(EWA_REDIRECTS_ON && cat === "ewa")).map((cat) => ({
     url: `${siteUrl}/blog/category/${cat}`,
     lastModified: new Date("2026-01-15"),
     changeFrequency: "weekly" as ChangeFreq,

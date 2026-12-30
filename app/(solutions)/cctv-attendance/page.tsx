@@ -151,7 +151,7 @@ const cctvSurveillanceFaqItems = [
       <>
         Yes — this is its main industrial use. Camera-captured attendance carries contractor mapping, so verified headcount and hours reconcile against contractor invoices in{" "}
         <Link 
-          href="/contract-labour-management" 
+          href="https://www.iddion.com/clms" 
           className="text-[#1c7bb8] font-medium underline underline-offset-2 hover:text-[#1362a8] transition-colors duration-200"
         >
           contract labour management

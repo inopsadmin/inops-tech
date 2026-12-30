@@ -22,7 +22,7 @@ const css = `
 .ih .b2{border:1.5px solid rgba(255,255,255,.3);color:#e2e8f0;padding:11px 22px;border-radius:999px;font-weight:600;font-size:13px;text-decoration:none;cursor:pointer;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);transition:background .2s}
 .ih .b2:hover{background:rgba(255,255,255,.12)}
 @media(max-width:900px){
- .ih .inner{flex-direction:column;padding:72px 24px 140px;gap:24px}
+ .ih .inner{flex-direction:column;padding:calc(var(--home-nav-offset) + 12px) 24px 140px;gap:24px}
  .ih .content{flex:none;width:100%}
  .ih .visual{width:100%;max-width:380px;margin:0 auto}
  .ih h1{font-size:34px;letter-spacing:-1px}
@@ -37,7 +37,7 @@ import Link from "next/link";
 
 export default function HeroSection() {
   return (
-    <div style={{ marginTop: "-72px" }}>
+    <div style={{ marginTop: "calc(16px - var(--home-nav-offset))" }}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
       <div className="ih">
         <Image
@@ -54,18 +54,17 @@ export default function HeroSection() {
           <div className="content">
             <span className="eyebrow">
               <i />
-              Hardware + Software + Wages, From One Company
+              Hardware + Software + Wages, From One Group
             </span>
             <h1>
-              Contract Labour Compliance That <em>Starts at the Gate</em>
+              Biometric Attendance &amp; Access Control <em>for Factories &amp; Warehouses</em>
             </h1>
             <p className="sub">
-              We build the face readers, the CLMS and the wage layer, and support all three on site.{" "}
-              Unverified workers stay out. Wages run on gate-verified attendance.
+              Industrial face readers, turnstiles, boom barriers, and OptiCam CCTV, with pan-India installation and AMC.
             </p>
             <div className="btns">
-              <Link href="/contact" className="b1">Book a Demo</Link>
-              <Link href="/contract-labour-management" className="b2">See Iddion RegX CLMS →</Link>
+              <Link href="/contact" className="b1">Book a Site Audit</Link>
+              <Link href="https://www.iddion.com/clms" className="b2">Explore IDDION RegX CLMS</Link>
             </div>
           </div>
           <div className="visual">
@@ -83,9 +82,9 @@ export default function HeroSection() {
           <Link href="/face-recognition-attendance" className="tab">Verify</Link>
           <Link href="/biometric-devices"           className="tab">Gate Hardware</Link>
           <Link href="/cctv-attendance"             className="tab">Attendance</Link>
-          <Link href="/contract-labour-management"  className="tab">Compliance</Link>
-          <Link href="/hris"                        className="tab">Wages</Link>
-          <Link href="/earned-wage-access"          className="tab">Earned Wages</Link>
+          <Link href="https://www.iddion.com/clms"  className="tab">Compliance</Link>
+          <Link href="https://www.iddion.com/hris"                        className="tab">Wages</Link>
+          <Link href="https://www.sambal.work/salary-plus-plus"          className="tab">Earned Wages</Link>
         </div>
       </div>
 

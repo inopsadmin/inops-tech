@@ -8,17 +8,17 @@
 
 ## Core Software
 
-- [Contract Labour Management System (CLMS)](https://inops.tech/contract-labour-management):
+- [Contract Labour Management System (CLMS)](https://www.iddion.com/clms):
   End-to-end CLRA compliance platform covering contractor attendance, Form V/XIII registers,
   PF/ESI statutory deductions, minimum wage compliance, OT cost control, and biometric
   integration for Indian manufacturing enterprises.
 
-- [Earned Wage Access / Salary++](https://inops.tech/earned-wage-access):
+- [Earned Wage Access / Salary++](https://www.sambal.work/salary-plus-plus):
   EWA platform enabling contract workers to draw earned wages before payday.
   Disbursement is validated against CLMS attendance data and compliant with Indian
   labour law and RBI digital lending guidelines. Zero financial liability for employers.
 
-- [HR Information System (HRIS)](https://inops.tech/hris):
+- [HR Information System (HRIS)](https://www.iddion.com/hris):
   Workforce management for permanent and contract employees â€” digital onboarding,
   biometric attendance, leave management, shift scheduling, and statutory document
   tracking for Indian industrial HR teams.
@@ -67,7 +67,7 @@
   Visitor pre-registration, lobby check-in, and campus access aligned with
   contractor and employee identity records.
 
-- [Mobile Workforce App](https://inops.tech/mobile-app-attendance):
+- [Mobile Workforce App](https://www.iddion.com/worker-app):
   Worker self-service for attendance, leave, payslips, and supervisor workflows
   with GPS validation.
 

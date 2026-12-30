@@ -3,7 +3,7 @@ const css = `
 .fa *{box-sizing:border-box;margin:0;padding:0}
 .fa .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .fa .ov{display:none}
-.fa .fa-hero{position:relative;z-index:2;display:flex;align-items:center;gap:48px;padding:96px 64px 0}
+.fa .fa-hero{position:relative;z-index:2;display:flex;align-items:center;gap:48px;padding:calc(var(--home-nav-offset) + 16px) 64px 0}
 .fa .content{flex:0 0 50%;min-width:0}
 .fa .visual{flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center}
 .fa .visual img{width:100%;max-width:560px;height:auto;object-fit:contain;filter:drop-shadow(0 24px 48px rgba(0,0,0,.5))}
@@ -51,13 +51,13 @@ const css = `
 
 
 @media(max-width:1024px){
- .fa .fa-hero{gap:32px;padding:96px 32px 0}
+ .fa .fa-hero{gap:32px;padding:calc(var(--home-nav-offset) + 16px) 32px 0}
  .fa .strip{padding:14px 24px}
  .fa .trust{padding:10px 24px 16px}
  .fa .sg{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:768px){
- .fa .fa-hero{flex-direction:column;padding:96px 24px 0;gap:24px}
+ .fa .fa-hero{flex-direction:column;padding:calc(var(--home-nav-offset) + 16px) 24px 0;gap:24px}
  .fa .content{flex:none;width:100%}
  .fa .visual{width:100%;max-width:360px;margin:0 auto}
  .fa h1{font-size:28px;letter-spacing:-.5px}
@@ -75,7 +75,7 @@ import Link from "next/link";
 
 export default function FaceAttendancePage() {
   return (
-    <div style={{ marginTop: "-72px" }}>
+    <div style={{ marginTop: "calc(16px - var(--home-nav-offset))" }}>
       <style dangerouslySetInnerHTML={{ __html: css }} />
 
       <div className="fa">
@@ -144,7 +144,7 @@ export default function FaceAttendancePage() {
               <h3>Gate reader</h3>
               <p>High-volume shift changes, with turnstiles</p>
             </Link>
-            <Link href="/mobile-app-attendance" className="step hi">
+            <Link href="https://www.iddion.com/worker-app" className="step hi">
               <span className="stag">Best for field sites</span>
               <h3>Mobile app</h3>
               <p>Only a phone needed, GPS-checked</p>
@@ -154,7 +154,7 @@ export default function FaceAttendancePage() {
               <h3>CCTV</h3>
               <p>Uses the IP cameras you already have</p>
             </Link>
-            <Link href="/contract-labour-management" className="step hi">
+            <Link href="https://www.iddion.com/clms" className="step hi">
               <span className="stag">All three feed</span>
               <h3>Iddion RegX</h3>
               <p>One record for CLMS, HRIS and payroll</p>

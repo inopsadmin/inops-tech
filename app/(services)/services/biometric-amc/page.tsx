@@ -1,3 +1,4 @@
+import { pageUrl } from "@/app/lib/pageMigration";
 import Link from "next/link";
 import { biometricAmcFaqItems } from "@/app/lib/biometricAmcFaqItems";
 import AmcContactForm from "./AmcContactForm";
@@ -208,25 +209,25 @@ export default function BiometricPage() {
                   title: "Remote Diagnostics",
                   desc: "Device health monitored centrally before failures occur.",
                   icon: <><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><line x1="12" y1="20" x2="12.01" y2="20" /></>,
-                 route: "/industry/manufacturing"
+                 route: pageUrl("/industry/manufacturing")
                 },
                 {
                   title: "On-site Engineer Support",
                   desc: "Field engineers dispatched against defined SLA windows.",
                   icon: <><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /><path d="M16 11l1.5 1.5L20 10" /></>,
-                  route: "/industry/automotive"
+                  route: pageUrl("/industry/automotive")
                 },
                 {
                   title: "Biometric Device Maintenance",
                   desc: "Devices kept current, secure and vendor-supported.",
                   icon: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" /></>,
-                  route: "/industry/electronics"
+                  route: pageUrl("/industry/electronics")
                 },
                 {
                   title: "Device Health Monitoring",
                   desc: "Live fleet dashboard across every registered site.",
                   icon: <><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></>,
-                  route: "/industry/logistics"
+                  route: pageUrl("/industry/logistics")
                 },
               ].map(({ title, desc, icon }) => (
                 <div key={title} className="border border-[#e6eaee] rounded-xl p-6 bg-white transition-all duration-200 hover:shadow-[0_16px_32px_rgba(11,30,45,0.08)] hover:-translate-y-[2px] hover:border-[#d7e2ea]">
@@ -252,6 +253,14 @@ export default function BiometricPage() {
           </div>
         </div>
       </section>
+
+      <p className="m-0 bg-white px-[6vw] py-6 text-[15px] text-[#0b1e2d]">
+        Vehicle gates can be maintained too: see{" "}
+        <Link href="/boom-barrier" className="font-semibold text-[#1c7bb8] underline">
+          boom barriers for factory and warehouse gates
+        </Link>
+        .
+      </p>
 
       {/* ========== OUTCOMES ========== */}
       <section className="relative bg-[linear-gradient(120deg,#14588c_0%,#1c7bb8_100%)] pt-16 px-[6vw] pb-[72px] overflow-hidden">
@@ -306,42 +315,42 @@ export default function BiometricPage() {
           desc: "High-volume gate control across shift-based factory workforces.",
           icon: <><path d="M2 21h20" /><path d="M4 21V9l6-4v16" /><path d="M14 21V4l6 3v14" /></>,
           offset: false,
-          route: "/industry/manufacturing"
+          route: pageUrl("/industry/manufacturing")
         },
         {
           title: "Automotive",
           desc: "Tier-1 and 2 plant access aligned to OEM standards.",
           icon: <><path d="M5 17h14M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /><path d="M5 17V8l3-4h8l3 4v9" /></>,
           offset: true,
-          route: "/industry/automotive"
+          route: pageUrl("/industry/automotive")
         },
         {
           title: "Electronics",
           desc: "Cleanroom and assembly sites with tight identity checks.",
           icon: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h6v6H9z" /></>,
           offset: false,
-          route: "/industry/electronics"
+          route: pageUrl("/industry/electronics")
         },
         {
           title: "Warehousing",
           desc: "Contractor and shift-worker rotation verified in real time.",
           icon: <><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z" /><circle cx="7.5" cy="18.5" r="1.5" /><circle cx="17.5" cy="18.5" r="1.5" /></>,
           offset: true,
-          route: "/industry/logistics"
+          route: pageUrl("/industry/logistics")
         },
         {
           title: "Engineering",
           desc: "Project-site staffing verified before contractor mobilisation.",
           icon: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" /></>,
           offset: false,
-          route: "/industry/manufacturing"
+          route: pageUrl("/industry/manufacturing")
         },
         {
           title: "Industrial Parks",
           desc: "Multi-tenant campus access managed under one gate policy.",
           icon: <><path d="M3 21V8l9-5 9 5v13" /><path d="M9 21v-6h6v6" /></>,
           offset: true,
-          route: "/industry/logistics"
+          route: pageUrl("/industry/logistics")
         },
       ].map(({ title, desc, icon, offset, route }) => (
         <Link

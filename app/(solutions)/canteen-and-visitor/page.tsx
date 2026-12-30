@@ -219,7 +219,7 @@ const smartCanteenFaqItems = [
       <>
         Yes. Subsidy rules are configured per employee category, contractor, shift type, and even meal type — a permanent employee might receive a full subsidy, a contract worker a partial subsidy, and a visitor-category worker the caterer rate with no subsidy applied. The rule engine reads the worker&apos;s category and contractor mapping from the{" "}
         <Link
-          href="/contract-labour-management"
+          href="https://www.iddion.com/clms"
           className="text-[#1c7bb8] font-medium underline underline-offset-2 hover:text-[#1362a8] transition-colors duration-200"
         >
           contract labour management system
@@ -239,7 +239,7 @@ const smartCanteenFaqItems = [
       <>
         Contractor workers are mapped to their principal employer and contractor in the{" "}
         <Link
-          href="/contract-labour-management"
+          href="https://www.iddion.com/clms"
           className="text-[#1c7bb8] font-medium underline underline-offset-2 hover:text-[#1362a8] transition-colors duration-200"
         >
           CLMS
@@ -259,7 +259,7 @@ const smartCanteenFaqItems = [
       <>
         Verified meal counts by contractor, category, and date form the basis of the invoice check. Over-counted meals are flagged before approval rather than surfacing in a later audit — the same reconciliation logic used for contractor attendance in{" "}
         <Link 
-          href="/contract-labour-management" 
+          href="https://www.iddion.com/clms" 
           className="text-[#1c7bb8] font-medium underline underline-offset-2 hover:text-[#1362a8] transition-colors duration-200"
         >
           contract labour management
@@ -368,7 +368,7 @@ const smartCanteenFaqItems = [
       <>
         Yes — either can be deployed independently, and either can be added later to an existing InOps attendance or{" "}
         <Link
-          href="/contract-labour-management"
+          href="https://www.iddion.com/clms"
           className="text-[#1c7bb8] font-medium underline underline-offset-2 hover:text-[#1362a8] transition-colors duration-200"
         >
           CLMS
@@ -1118,7 +1118,7 @@ export default function CanteenManagementPage() {
               </p>
               <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
                 Contractor-wise meal counts roll up to a canteen invoice report. The same contractor mapping your{" "}
-                <a href="/contract-labour-management" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
+                <a href="https://www.iddion.com/clms" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
                   contract labour management system
                 </a>{" "}
                 maintains for attendance and payroll closes the billing gap — over-counted meals are flagged before the invoice is approved, not discovered in next month's audit.

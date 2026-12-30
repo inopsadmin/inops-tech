@@ -1,5 +1,6 @@
 "use client";
 
+import { leadContext, trackLead } from "@/app/lib/leadTracking";
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { inopsUi } from "@/app/lib/inopsUi";
@@ -48,7 +49,7 @@ export default function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, captchaToken }),
+        body: JSON.stringify({ ...data, ...leadContext(), captchaToken }),
       });
 
       if (!res.ok) {
@@ -63,8 +64,7 @@ export default function ContactForm() {
       setStatus("success");
       form.reset();
       captcha.reset();
-      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-      gtag?.("event", "generate_lead", { lead_type: "contact", form_location: data.source });
+      trackLead(String(data.source || "contact-page"), true);
     } catch (err) {
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Something went wrong.");

@@ -1,3 +1,4 @@
+import { pageUrl } from "@/app/lib/pageMigration";
 import Link from "next/link";
 import { clraComplianceAuditFaqItems } from "@/app/lib/clraComplianceAuditFaqItems";
 
@@ -322,7 +323,7 @@ export default function CLRAComplianceAuditPage() {
       desc: "High-volume plants running multi-shift contract workforces.", 
       icon: <><path d="M2 21h20" /><path d="M4 21V9l6-4v16" /><path d="M14 21V4l6 3v14" /></>, 
       offset: false, 
-      route: "/industry/manufacturing" 
+      route: pageUrl("/industry/manufacturing") 
     },
     { 
       n: "02", 
@@ -330,7 +331,7 @@ export default function CLRAComplianceAuditPage() {
       desc: "Tier-1 and OEM plants with strict access and safety controls.", 
       icon: <><path d="M5 17h14M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /><path d="M5 17V8l3-4h8l3 4v9" /></>, 
       offset: true,
-      route: "/industry/automotive" 
+      route: pageUrl("/industry/automotive") 
     },
     { 
       n: "03", 
@@ -338,7 +339,7 @@ export default function CLRAComplianceAuditPage() {
       desc: "Cleanroom and assembly sites with tight identity controls.", 
       icon: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h6v6H9z" /></>, 
       offset: false,
-      route: "/industry/electronics" 
+      route: pageUrl("/industry/electronics") 
     },
     { 
       n: "04", 
@@ -346,7 +347,7 @@ export default function CLRAComplianceAuditPage() {
       desc: "Distributed logistics hubs with high workforce turnover.", 
       icon: <><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z" /><circle cx="7.5" cy="18.5" r="1.5" /><circle cx="17.5" cy="18.5" r="1.5" /></>, 
       offset: true,
-      route: "/industry/logistics" 
+      route: pageUrl("/industry/logistics") 
     },
     { 
       n: "05", 
@@ -354,7 +355,7 @@ export default function CLRAComplianceAuditPage() {
       desc: "Project sites with rotating, multi-vendor contractor pools.", 
       icon: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" /></>, 
       offset: false,
-      route: "/industry/manufacturing" 
+      route: pageUrl("/industry/manufacturing") 
     },
     { 
       n: "06", 
@@ -362,7 +363,7 @@ export default function CLRAComplianceAuditPage() {
       desc: "Multi-tenant campuses needing shared access governance.", 
       icon: <><path d="M3 21V8l9-5 9 5v13" /><path d="M9 21v-6h6v6" /></>, 
       offset: true,
-      route: "/industry/logistics" 
+      route: pageUrl("/industry/logistics") 
     },
   ].map(({ n, title, desc, offset, route }) => (
     <Link
@@ -540,7 +541,7 @@ export default function CLRAComplianceAuditPage() {
       <span className="text-[10.5px] tracking-[0.10em] uppercase text-[#9aa8b6] font-bold mr-[6px]">Related</span>
       {[
         { label: "Labour Compliance Audit",    href: "/blog/clra-compliance-checklist-india-2026" },
-        { label: "Labour Law Compliance",      href: "/contract-labour-management" },
+        { label: "Labour Law Compliance",      href: "https://www.iddion.com/clms" },
         { label: "Compliance Assessment",      href: "/services" },
         { label: "Factory Labour Compliance",  href: "/blog/camera-attendance-clra-compliance-manufacturing" },
         { label: "Contractor Compliance Audit",href: "/blog/form-v-form-xiii-clra-guide-india" },

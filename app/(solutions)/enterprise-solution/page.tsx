@@ -312,9 +312,9 @@ export default function EnterpriseSolutionPage() {
               Asset intelligence, fleet routing, and warehouse execution — three connected surfaces that
               share data so enterprise ops stay aligned from yard to shelf. All three modules feed into
               the same operational layer as{" "}
-              <Link href="/contract-labour-management" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors duration-200">InOps CLMS</Link>{" "}
+              <Link href="https://www.iddion.com/clms" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors duration-200">InOps CLMS</Link>{" "}
               and{" "}
-              <Link href="/hris" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors duration-200">HRIS</Link>,
+              <Link href="https://www.iddion.com/hris" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors duration-200">HRIS</Link>,
               so contractor headcount, labour costs, and physical throughput appear on one consolidated dashboard.
             </p>
           </motion.div>
@@ -1106,7 +1106,7 @@ export default function EnterpriseSolutionPage() {
                 <h3 className="text-lg font-semibold text-slate-900">Contract Labour Management</h3>
                 <p className="mt-2 text-base leading-relaxed text-slate-600">
                   Digital onboarding, gate compliance, CLRA registers, and payroll for every contractor workforce on every site — with licence tracking, BGV, and statutory deductions built in.{" "}
-                  <Link href="/contract-labour-management" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
+                  <Link href="https://www.iddion.com/clms" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
                     Contract labour management system
                   </Link>
                 </p>
@@ -1115,7 +1115,7 @@ export default function EnterpriseSolutionPage() {
                 <h3 className="text-lg font-semibold text-slate-900">Permanent workforce HR</h3>
                 <p className="mt-2 text-base leading-relaxed text-slate-600">
                   Employee records, leave, and statutory payroll (PF, ESI, PT, LWF) on the same identity engine as your contract workforce — one device estate, one dashboard, no duplicate systems.{" "}
-                  <Link href="/hris" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
+                  <Link href="https://www.iddion.com/hris" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
                     HRIS software for manufacturing
                   </Link>
                 </p>
@@ -1160,7 +1160,7 @@ export default function EnterpriseSolutionPage() {
                 <h3 className="text-lg font-semibold text-slate-900">Worker financial wellness</h3>
                 <p className="mt-2 text-base leading-relaxed text-slate-600">
                   Contract and factory workers withdraw wages they have already earned — validated against biometric attendance, settled at the next payroll cycle, zero employer liability.{" "}
-                  <Link href="/earned-wage-access" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
+                  <Link href="https://www.sambal.work/salary-plus-plus" className="font-medium text-[color:var(--inops-blue)] underline underline-offset-2">
                     Earned wage access
                   </Link>
                 </p>

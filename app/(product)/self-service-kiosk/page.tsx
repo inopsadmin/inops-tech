@@ -72,7 +72,7 @@ const workerActions: { title: string; detail: string; icon: "calendar" | "doc" |
   { title: "Submit claims", detail: "Reimbursements with document capture, routed through the approval chain to payroll settlement.", icon: "claim", accent: "violet" },
   { title: "View documents", detail: "Induction status, medical validity, gate pass, certification expiry — own records, on demand.", icon: "badge", accent: "fuchsia" },
   { title: "Update personal details", detail: "Bank, address, contact — with approval workflow so changes are verified before they reach payroll.", icon: "user", accent: "cyan" },
-  { title: "Access earned wages", detail: "Where earned wage access is enabled, withdraw wages already earned before payday.", icon: "wallet", accent: "emerald", link: "/earned-wage-access" },
+  { title: "Access earned wages", detail: "Where earned wage access is enabled, withdraw wages already earned before payday.", icon: "wallet", accent: "emerald", link: "https://www.sambal.work/salary-plus-plus" },
 ];
 
 type WorkerIcon = (typeof workerActions)[number]["icon"];
@@ -122,7 +122,7 @@ function WhyGlyph({ name, accent }: { name: WhyIcon; accent: FeatureAccent }) {
 /* ─── Delivery channels table ─── */
 const channels = [
   { name: "Kiosk", bestFor: "Shop-floor and contract workers without smartphones", notes: "Biometric identification, multilingual, no login to remember" },
-  { name: "Mobile app", bestFor: "Supervisors, staff, workers with smartphones", notes: "Same data, plus GPS attendance for field roles", link: "/mobile-app-attendance" },
+  { name: "Mobile app", bestFor: "Supervisors, staff, workers with smartphones", notes: "Same data, plus GPS attendance for field roles", link: "https://www.iddion.com/worker-app" },
   { name: "Web portal", bestFor: "Office and admin staff", notes: "Full functionality on desktop" },
 ] as const;
 
@@ -150,7 +150,7 @@ const faqItems: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Yes. Contract workers see their own attendance and wage records mapped to the correct contractor, drawn from the same{" "}
-        <Link href="/contract-labour-management" className="font-medium text-blue-600 underline-offset-2 hover:underline">
+        <Link href="https://www.iddion.com/clms" className="font-medium text-blue-600 underline-offset-2 hover:underline">
           contract labour management
         </Link>
         {" "}engine that produces contractor invoices. That transparency removes a significant share of contractor payroll disputes, because the worker and the contractor are reading the same record.
@@ -162,7 +162,7 @@ const faqItems: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Yes. For contract workers, the kiosk surfaces the same records the{" "}
-        <Link href="/contract-labour-management" className="font-medium text-blue-600 underline-offset-2 hover:underline">
+        <Link href="https://www.iddion.com/clms" className="font-medium text-blue-600 underline-offset-2 hover:underline">
           contract labour management system
         </Link>
         {" "}uses to generate CLRA statutory registers and contractor invoices — daily attendance log, shift-wise hours, approved overtime, and computed wages per pay period. A worker can see exactly what the contractor's invoice will be based on, which removes the most common source of end-of-month payroll disputes at the gate. They cannot edit the underlying record; they can raise a query against a specific day, which routes for supervisor review with both records retained.
@@ -182,7 +182,7 @@ const faqItems: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         No — that is the point of the kiosk. Workers with smartphones can use the{" "}
-        <Link href="/mobile-app-attendance" className="font-medium text-blue-600 underline-offset-2 hover:underline">
+        <Link href="https://www.iddion.com/worker-app" className="font-medium text-blue-600 underline-offset-2 hover:underline">
           mobile app
         </Link>
         {" "}for the same functions; workers without one use the kiosk. Both read from the same record, so a workforce with mixed phone ownership gets consistent access.
@@ -307,7 +307,7 @@ export default function SelfServiceKioskPage() {
                     Get a Quote
                   </Link>
                   <Link
-                    href="/hris"
+                    href="https://www.iddion.com/hris"
                     className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-blue-600 bg-white px-8 py-3.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                   >
                     See HRIS
@@ -653,7 +653,7 @@ export default function SelfServiceKioskPage() {
                 num: "1",
                 title: "Employee self-service kiosk",
                 body: "Workers without a company laptop or smartphone check attendance history, download payslips, apply for leave, raise attendance queries, submit claims, and view document status — biometric login, no password. The primary use case for shop-floor permanent staff and contract workers.",
-                link: { label: "Employee self-service", href: "/hris" },
+                link: { label: "Employee self-service", href: "https://www.iddion.com/hris" },
                 accent: "blue",
               },
               {
@@ -777,7 +777,7 @@ export default function SelfServiceKioskPage() {
               { label: "Visitor management system", href: "/visitor-management", desc: "Self check-in, watchlist screening, zone-limited passes, and host notification at the gate kiosk.", img: "/kiosk/Canteen-and-Visitor-Management.webp" },
               { label: "Canteen management", href: "/canteen-and-visitor", desc: "Kiosk-based meal issuance with entitlement validated against the shift the worker actually attended.", img: "/kiosk/Canteen-and-Visitor-Management.webp" },
               { label: "Contractor onboarding", href: "https://iddion.com/clms/iddion-regx-modules/onboarding-offboarding", desc: "Bulk intake at the gate: document capture, biometric enrolment, and work-order assignment.", img: "/kiosk/Biometric-Devices.avif" },
-              { label: "Contract labour management", href: "/contract-labour-management", desc: "The CLMS engine behind contractor attendance, CLRA registers, and invoice reconciliation.", img: "/kiosk/HR-Software-Built-for-India-Manufacturing.avif" },
+              { label: "Contract labour management", href: "https://www.iddion.com/clms", desc: "The CLMS engine behind contractor attendance, CLRA registers, and invoice reconciliation.", img: "/kiosk/HR-Software-Built-for-India-Manufacturing.avif" },
             ].map((link, i) => (
               <motion.div
                 key={link.label}

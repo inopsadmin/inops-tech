@@ -20,21 +20,21 @@ export const solutionsMegaRows: SolutionsMegaCell[][] = [
       accent: true,
       title: "Contract Labour Management Solution",
       description: "End-to-end platform for Contract Labour Management, time, and attendance.",
-      href: "/contract-labour-management",
+      href: "https://www.iddion.com/clms",
     },
     {
       type: "tile",
       title: "Iddion RegX – External",
       subtitle: "Contract Labour Management Solution",
       description: "Contract Labour Management with compliance, attendance & payroll.",
-      href: "/contract-labour-management",
+      href: "https://www.iddion.com/clms",
     },
     {
       type: "tile",
       title: "Iddion RegX – Core",
       subtitle: "Human Resource Information System",
       description: "Central employee records and labour workflows for your organisation.",
-      href: "/hris",
+      href: "https://www.iddion.com/hris",
     },
     {
       type: "tile",
@@ -56,7 +56,7 @@ export const solutionsMegaRows: SolutionsMegaCell[][] = [
       type: "tile",
       title: "Mobile App",
       description: "Employee self-service and identity on the go.",
-      href: "/mobile-app-attendance",
+      href: "https://www.iddion.com/worker-app",
     },
     {
       type: "tile",
@@ -131,7 +131,7 @@ export const solutionsMegaRows: SolutionsMegaCell[][] = [
       accent: true,
       title: "EWA (Earned Wage Access)",
       description: "Early access to earned wages when employees need financial flexibility.",
-      href: "/earned-wage-access",
+      href: "https://www.sambal.work/salary-plus-plus",
     },
     // {
     //   type: "tile",

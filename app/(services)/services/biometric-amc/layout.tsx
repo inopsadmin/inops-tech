@@ -9,6 +9,8 @@
 import SolutionSchemaInjector from "@/app/components/SolutionSchemaInjector";
 import { routeMetadata } from "@/app/lib/seoMetadata";
 import { biometricAmcFaqItems } from "@/app/lib/biometricAmcFaqItems";
+import { jsonLdScriptProps } from "@/app/lib/jsonLd";
+import { getSiteUrl } from "@/app/lib/site";
 import type { Metadata } from "next";
 
 const PAGE_TITLE = "Biometric AMC & Repair Services | ZKTeco, eSSL | InOps";
@@ -21,6 +23,18 @@ export const metadata: Metadata = routeMetadata({
   path: "/services/biometric-amc",
 });
 
+/* Name and description match the page's visible hero text. */
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Biometric Device AMC Services Across India",
+  description:
+    "SLA-backed biometric AMC across every site — preventive maintenance, remote monitoring, and on-site engineers under one contract.",
+  url: `${getSiteUrl()}/services/biometric-amc`,
+  areaServed: { "@type": "Country", name: "India" },
+  provider: { "@id": `${getSiteUrl()}/#organization` },
+};
+
 export default function BiometricAmcLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -30,6 +44,7 @@ export default function BiometricAmcLayout({ children }: { children: React.React
         pageDescription={PAGE_DESCRIPTION}
         faqItems={biometricAmcFaqItems}
       />
+      <script {...jsonLdScriptProps(serviceSchema)} />
       {children}
     </>
   );

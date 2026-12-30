@@ -1,5 +1,6 @@
 "use client";
 
+import { BGV_URL } from "@/app/lib/bgvRouting";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
@@ -64,7 +65,7 @@ const industryItems = [
 const serviceItems = [
   {
     label: "Background Verification",
-    href: "/services/background-verification",
+    href: BGV_URL,
     icon: (
       <>
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -96,22 +97,10 @@ const serviceItems = [
   },
   {
     label: "CLRA Compliance Audit",
-    href: "/services/clra-compliance-audit",
+    href: "https://www.iddion.com/risk-check",
     icon: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </>
-    ),
-  },
-  {
-    label: "Industrial Manpower Supply",
-    href: "/services/industrial-manpower-supply",
-    icon: (
-      <>
-        <circle cx="9" cy="7" r="2.6" />
-        <path d="M3.5 19c0-3 2.5-5.4 5.5-5.4s5.5 2.4 5.5 5.4" />
-        <circle cx="17" cy="8" r="2.1" />
-        <path d="M14.7 13.8c2.6.2 4.8 2.4 4.8 5.2" />
       </>
     ),
   },

@@ -6,7 +6,11 @@
 export const SITE_NAME = "InOps";
 
 /** Default `<title>` for the homepage (matches brand + high-intent queries + geo). */
-export const HOME_PAGE_TITLE = `InOps | CLMS, Biometric Attendance & HRIS for Indian Plants`;
+export const HOME_PAGE_TITLE = `InOps | Biometric Attendance & Access Control Systems`;
+
+/** Homepage meta description (also the root default, which the homepage inherits). */
+export const HOME_PAGE_DESCRIPTION =
+  "Industrial face readers, turnstiles, OptiCam CCTV attendance, and pan-India biometric AMC for factories, warehouses, and plants—home of IDDION RegX & Sambal.";
 
 export const SITE_TAGLINE =
   "Enterprise contract labour management, biometric attendance, PF/ESI compliance, payroll automation, and earned wage access for Indian manufacturers.";
@@ -124,16 +128,6 @@ export const KEYWORDS_CLMS = [
  */
 export const SCHEMA_SITE_NAV_PAGES = [
   {
-    path: "/contract-labour-management",
-    name: "Contract Labour Management",
-    description: "Automate payroll, PF/ESI & biometric attendance",
-  },
-  {
-    path: "/earned-wage-access",
-    name: "Earned Wage Access (EWA)",
-    description: "On-demand wages for factory workers",
-  },
-  {
     path: "/face-recognition-attendance",
     name: "Face Recognition Attendance",
     description: "Face readers, turnstiles & attendance hardware",
@@ -146,12 +140,14 @@ export const SCHEMA_SITE_NAV_PAGES = [
 ] as const;
 
 export function getSiteUrl(): string {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  /* A comma-separated value would corrupt every canonical and schema URL, so only the first is used. */
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.split(",")[0].trim().replace(/\/+$/, "");
   if (raw) return raw;
   return "https://inops.tech";
 }
 
 export function absoluteUrl(path: string): string {
+  if (/^https?:\/\//.test(path)) return path;
   const base = getSiteUrl();
   if (!path || path === "/") return base;
   const p = path.startsWith("/") ? path : `/${path}`;
@@ -184,9 +180,6 @@ export function siteIconUrl(): string {
 export const SITEMAP_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-05-01",
   "/contact": "2026-05-01",
-  "/contract-labour-management": "2026-04-15",
-  "/hris": "2026-04-15",
-  "/earned-wage-access": "2026-09-02",
   "/face-recognition-attendance": "2026-09-02",
   "/cctv-attendance": "2026-04-15",
   "/canteen-and-visitor": "2026-04-15",

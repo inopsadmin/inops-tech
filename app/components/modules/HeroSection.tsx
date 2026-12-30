@@ -192,7 +192,7 @@ export default function HeroSection({ data }: Props) {
             <Link href="/contact" className="group rounded-xl bg-[var(--inops-blue)] px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg hover:to-blue-500">
               Book a Demo
             </Link>
-            <Link href="/contract-labour-management" className="group flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 backdrop-blur-sm px-5 py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:-translate-y-0.5 hover:border-blue-200">
+            <Link href="https://www.iddion.com/clms" className="group flex items-center gap-2 rounded-xl border border-gray-200 bg-white/80 backdrop-blur-sm px-5 py-3 text-sm font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:-translate-y-0.5 hover:border-blue-200">
               All CLMS Modules
               <span className="opacity-0 -translate-x-2 transition-all group-hover:opacity-100 group-hover:translate-x-0 text-blue-600">→</span>
             </Link>

@@ -28,7 +28,7 @@ const brochures = [
     title: "Contract Labour Management System (CLMS)",
     description: "Gate compliance, CLRA statutory registers, contractor invoice reconciliation, and multi-site visibility — the full lifecycle for contract workforces at Indian manufacturing plants.",
     category: "Solutions",
-    productHref: "/contract-labour-management",
+    productHref: "https://www.iddion.com/clms",
     pdfSlug: "contract-labour-management-clms",
     // TODO: replace with actual brochure cover thumbnail, e.g. "/images/brochures/clms-cover.jpg"
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=85",
@@ -59,7 +59,7 @@ const brochures = [
     title: "HRIS & Payroll Compliance for Manufacturing",
     description: "Permanent-employee HRIS with PF, ESI, and LWF statutory outputs, leave management, and payslip generation — designed to run alongside CLMS for a unified workforce view.",
     category: "Solutions",
-    productHref: "/hris",
+    productHref: "https://www.iddion.com/hris",
     pdfSlug: "hris-payroll-compliance-manufacturing",
     // TODO: replace with actual brochure cover thumbnail, e.g. "/images/brochures/hris-cover.jpg"
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=85",

@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { NextRequest, NextResponse } from "next/server";
+import { cleanContext, pushLeadToZoho } from "@/app/lib/zohoLead";
 import { verifyCaptcha } from "@/app/lib/verifyCaptcha";
 
 // ─── Gmail SMTP ───────────────────────────────────────────────────────
@@ -172,7 +173,13 @@ export async function POST(req: NextRequest) {
       </div>
     `;
 
-    await transporter.sendMail({ from: FROM, to: TO_LIST, replyTo: email, subject: subjectLine, html });
+    const tracked = Object.entries(cleanContext(body))
+      .map(([key, value]) => `${key}: ${value}`)
+      .join("\n")
+      .replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string);
+
+    await transporter.sendMail({ from: FROM, to: TO_LIST, replyTo: email, subject: subjectLine, html: `${html}<pre style="font-size:12px;color:#8696a7">${tracked}</pre>` });
+    await pushLeadToZoho({ name, email, phone, message, form: source || "contact", context: body });
 
     console.log(`[contact] ✅ Email sent — ${name} <${email}>`);
     return NextResponse.json({ success: true }, { headers: corsHeaders(origin) });

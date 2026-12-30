@@ -17,7 +17,7 @@ export const platformShowcaseSlides = [
   {
     id: "payroll-clms",
     tabLabel: "Contract & payroll",
-    href: "/contract-labour-management",
+    href: "https://www.iddion.com/clms",
     title: "Redefining contract workforce ,  Management system",
     badge: "CLMS",
     text: "One Unified Platform for Complete Control",
@@ -27,7 +27,7 @@ export const platformShowcaseSlides = [
   {
     id: "hris",
     tabLabel: "HRIS",
-    href: "/hris",
+    href: "https://www.iddion.com/hris",
     title: "Total workforce management ,  simplified",
     badge: "HR Information System",
     text:
@@ -49,7 +49,7 @@ export const platformShowcaseSlides = [
   {
     id: "mobile-app",
     tabLabel: "Mobile app",
-    href: "/mobile-app-attendance",
+    href: "https://www.iddion.com/worker-app",
     title: "Attendance in every pocket",
     badge: "Mobile attendance",
     text:
@@ -83,7 +83,7 @@ export const platformShowcaseSlides = [
   {
     id: "ewa",
     tabLabel: "EWA",
-    href: "/earned-wage-access",
+    href: "https://www.sambal.work/salary-plus-plus",
     title: "Instant access to earned wages",
     badge: "Early wage access",
     text:

@@ -428,6 +428,14 @@ export default function TurnstilesPage() {
           </div>
         </section>
 
+        <p className="mx-auto max-w-[1240px] px-6 py-4 text-sm text-slate-600">
+          Need to control vehicles as well as people? See our{" "}
+          <Link href="/boom-barrier" className="font-semibold text-blue-700 underline underline-offset-2">
+            boom barriers for factory and warehouse gates
+          </Link>
+          .
+        </p>
+
         {/* Why Choose Us */}
         <WhyChooseUsSection />
 

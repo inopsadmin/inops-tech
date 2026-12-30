@@ -348,7 +348,7 @@ const faceRecognitionAttendanceFaqItems = [
     answer: (
       <>
         Yes. The{" "}
-        <Link href="/mobile-app-attendance" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
+        <Link href="https://www.iddion.com/worker-app" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
           mobile attendance app
         </Link>{" "}
         captures face-based attendance with GPS validation for distributed or moving worksites. All three capture modes — terminal, CCTV, and mobile — feed one identity engine, so a worker enrolled once is recognised across every method.
@@ -360,11 +360,11 @@ const faceRecognitionAttendanceFaqItems = [
     answer: (
       <>
         Yes. Recognition events flow directly into{" "}
-        <Link href="/contract-labour-management" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
+        <Link href="https://www.iddion.com/clms" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
           contract labour management
         </Link>{" "}
         and{" "}
-        <Link href="/hris" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
+        <Link href="https://www.iddion.com/hris" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
           HRIS
         </Link>{" "}
         for attendance, payroll, and statutory records, and into{" "}
@@ -432,7 +432,7 @@ const faceRecognitionAttendanceFaqItems = [
           CCTV-based attendance
         </Link>{" "}
         reads installed cameras without extra hardware. For distributed or moving worksites,{" "}
-        <Link href="/mobile-app-attendance" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
+        <Link href="https://www.iddion.com/worker-app" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
           mobile app attendance
         </Link>{" "}
         captures face verification with GPS. All three modes feed one identity engine, so the choice can be made gate by gate rather than site-wide.
@@ -1340,7 +1340,7 @@ export default function BiometricAccessControlPage() {
                     <line x1="9" y1="6" x2="15" y2="6" strokeWidth="1.75" />
                   </svg>
                 ),
-                route: "/mobile-app-attendance"
+                route: "https://www.iddion.com/worker-app"
               },
               {
                 label: "ATTENDANCE",
@@ -1362,7 +1362,7 @@ export default function BiometricAccessControlPage() {
                     <path d="M3 10h18" />
                   </>
                 ),
-                route: "/hris"
+                route: "https://www.iddion.com/hris"
               },
               {
                 label: "REPORTS",
@@ -1665,7 +1665,7 @@ export default function BiometricAccessControlPage() {
                   CCTV-based attendance
                 </Link>{" "}
                 reads your existing camera feeds — the same face identity, without additional hardware at every gate. For distributed worksites, remote construction zones, or workforce that moves between locations,{" "}
-                <Link href="/mobile-app-attendance" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
+                <Link href="https://www.iddion.com/worker-app" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
                   mobile app attendance
                 </Link>{" "}
                 captures face verification with GPS validation and no fixed infrastructure at all.
@@ -1676,6 +1676,21 @@ export default function BiometricAccessControlPage() {
             </motion.div>
           </div>
         </section> */}
+
+        <section className="border-t border-slate-100 bg-white py-12 lg:py-16" aria-labelledby="capture-modes-heading">
+          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+            <h2 id="capture-modes-heading" className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+              Hardware + Mobile Capture Modes
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
+              Alongside fixed face terminals and CCTV, the{" "}
+              <Link href="https://www.iddion.com/worker-app" className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800">
+                mobile attendance app
+              </Link>{" "}
+              captures face-based attendance with GPS validation for distributed or moving worksites. All three capture modes — terminal, CCTV, and mobile — feed one identity engine, so a worker enrolled once is recognised across every method.
+            </p>
+          </div>
+        </section>
 
         <section aria-labelledby="face-recognition-attendance-faq-heading" className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
           <div className="mx-auto max-w-7xl">

@@ -1,5 +1,7 @@
 "use client";
 
+import { leadContext, trackLead } from "@/app/lib/leadTracking";
+import { BGV_URL } from "@/app/lib/bgvRouting";
 import React from "react";
 import Link from "next/link";
 
@@ -143,9 +145,15 @@ const jsonLd = `{
   ]
 }`;
 
-function fireResearchLead(name: string, company: string, email: string) {
-  const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-  gtag?.("event", "generate_lead", { lead_type: "research", name, company, email });
+/** Sends the registration to the team and the CRM. */
+async function sendResearchLead(name: string, company: string, email: string) {
+  const res = await fetch("/api/brochure-lead", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, company, kind: "research", brochureTitle: "Research interest", ...leadContext() }),
+  });
+  if (!res.ok) throw new Error("Not sent");
+  trackLead("research");
 }
 
 function RegisterInterestForm() {
@@ -153,6 +161,7 @@ function RegisterInterestForm() {
   const [company, setCompany] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [submitted, setSubmitted] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
 
   if (submitted) {
     return (
@@ -169,8 +178,8 @@ function RegisterInterestForm() {
       style={{ display: "flex", flexDirection: "column", gap: "0.75rem", maxWidth: "480px" }}
       onSubmit={(e) => {
         e.preventDefault();
-        fireResearchLead(name, company, email);
-        setSubmitted(true);
+        setFailed(false);
+        sendResearchLead(name, company, email).then(() => setSubmitted(true), () => setFailed(true));
       }}
     >
       <style>{`.ri-field{font:inherit;font-size:1rem;padding:.65rem .9rem;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}.ri-field:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}`}</style>
@@ -192,6 +201,7 @@ function RegisterInterestForm() {
       <p style={{ margin: 0, fontSize: "0.8rem", color: "var(--ink-2)" }}>
         We&apos;ll only use this to notify you about the study. No spam.
       </p>
+      {failed ? <p role="alert">That did not send. Please try again or email contact@inops.tech.</p> : null}
     </form>
   );
 }
@@ -368,7 +378,7 @@ export default function ResearchInsightsPage() {
               <li><h3>Reconcile before paying</h3><p>Match contractor invoices with verified attendance and approved overtime.</p></li>
               <li><h3>Control the gate</h3><p>Run identity, induction and licence checks before entry, not after.</p></li>
             </ol>
-            <p className="ri-note">To review your own plant now, see the <Link href="/services/clra-compliance-audit">compliance audit service</Link> and <Link href="/contract-labour-management">Iddion RegX contract labour management</Link>.</p>
+            <p className="ri-note">To review your own plant now, see the <Link href="/services/clra-compliance-audit">compliance audit service</Link> and <Link href="https://www.iddion.com/clms">Iddion RegX contract labour management</Link>.</p>
           </div>
         </section>
 
@@ -397,7 +407,7 @@ export default function ResearchInsightsPage() {
               <Link className="ri-card ri-link-card" href="/blog/vendor-management-contractors-manufacturing"><span className="ri-tag">Contractors</span><h3>Vendor management for contractors in manufacturing</h3><p>Licences, renewals, headcount caps and performance.</p></Link>
               <Link className="ri-card ri-link-card" href="/blog/what-is-contract-labour-management-system"><span className="ri-tag">CLMS</span><h3>Contract labour management system (CLMS) explained</h3><p>What a CLMS does and how it differs from an HRMS.</p></Link>
               <Link className="ri-card ri-link-card" href="/blog/clms-vs-hrms-difference"><span className="ri-tag">CLMS</span><h3>CLMS vs HRMS</h3><p>Why manufacturers usually need both, and where each fits.</p></Link>
-              <Link className="ri-card ri-link-card" href="/contract-labour-management"><span className="ri-tag">Buyer&apos;s guide</span><h3>Contract labour management system (CLMS) software</h3><p>What to look for across permanent and contract workforces.</p></Link>
+              <Link className="ri-card ri-link-card" href="https://www.iddion.com/clms"><span className="ri-tag">Buyer&apos;s guide</span><h3>Contract labour management system (CLMS) software</h3><p>What to look for across permanent and contract workforces.</p></Link>
               <Link className="ri-card ri-link-card" href="/blog/10-signs-factory-outgrown-spreadsheet-contractor-management"><span className="ri-tag">Operations</span><h3>10 signs you&apos;ve outgrown spreadsheets</h3><p>When contractor management needs a system.</p></Link>
             </div>
             <p className="ri-note">More articles on the <Link href="/blog">InOps blog</Link>.</p>
@@ -450,11 +460,10 @@ export default function ResearchInsightsPage() {
             <nav aria-labelledby="ri-f-services">
               <h2 id="ri-f-services">Services</h2>
               <ul>
-                <li><Link href="/services/background-verification">Background Verification</Link></li>
+                <li><Link href={BGV_URL}>Background Verification</Link></li>
                 <li><Link href="/services/biometric-amc">Biometric AMC</Link></li>
                 <li><Link href="/services/biometric-database-audit">Biometric Database Audit</Link></li>
                 <li><Link href="/services/clra-compliance-audit">CLRA Compliance Audit</Link></li>
-                <li><Link href="/services/industrial-manpower-supply">Industrial Manpower Supply</Link></li>
               </ul>
             </nav>
             <nav aria-labelledby="ri-f-products">
@@ -470,12 +479,12 @@ export default function ResearchInsightsPage() {
             <nav aria-labelledby="ri-f-solutions">
               <h2 id="ri-f-solutions">Solutions</h2>
               <ul>
-                <li><Link href="/contract-labour-management">Contract Labour Management</Link></li>
-                <li><Link href="/hris">HR Information System</Link></li>
+                <li><Link href="https://www.iddion.com/clms">Contract Labour Management</Link></li>
+                <li><Link href="https://www.iddion.com/hris">HR Information System</Link></li>
                 <li><Link href="/canteen-and-visitor">Canteen &amp; Visitor Management</Link></li>
-                <li><Link href="/mobile-app-attendance">Mobile App</Link></li>
+                <li><Link href="https://www.iddion.com/worker-app">Mobile App</Link></li>
                 <li><Link href="/cctv-attendance">CCTV Attendance</Link></li>
-                <li><Link href="/earned-wage-access">EWA (Earned Wage Access)</Link></li>
+                <li><Link href="https://www.sambal.work/salary-plus-plus">EWA (Earned Wage Access)</Link></li>
               </ul>
             </nav>
             <div>

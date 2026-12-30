@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { pushLeadToZoho } from "@/app/lib/zohoLead";
 import { NextRequest, NextResponse } from "next/server";
 
 const ALLOWED_ORIGINS = new Set<string>([
@@ -107,6 +108,15 @@ export async function POST(req: NextRequest) {
     `;
 
     await transporter.sendMail({ from: FROM, to: TO_LIST, replyTo: email, subject, html });
+    const { company, kind } = body as { company?: string; kind?: string };
+    await pushLeadToZoho({
+      name,
+      email,
+      company,
+      message: brochureTitle,
+      form: kind === "research" ? "research-interest" : "brochure",
+      context: body,
+    });
 
     console.log(`[brochure-lead] ✅ Lead saved — ${name} <${email}> → ${brochureTitle}`);
     return NextResponse.json({ success: true }, { headers: corsHeaders(origin) });

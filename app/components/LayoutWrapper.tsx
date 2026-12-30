@@ -40,7 +40,7 @@ export default function LayoutWrapper({ children }: LayoutWrapperProps) {
 
         <Navbar />
 
-        <main className="inops-template relative z-[1] min-w-0 flex-1 font-sans" style={{ paddingTop: routeHasOwnHeroOffset(pathname) ? 0 : "calc(var(--home-nav-offset, 72px) - 16px)" }}>
+        <main className="inops-template relative z-[1] min-w-0 flex-1 font-sans" style={{ paddingTop: routeHasOwnHeroOffset(pathname) ? "2rem" : "calc(var(--home-nav-offset, 72px) - 16px)" }}>
           {children}
           <ScrollRevealEnhancer />
         </main>

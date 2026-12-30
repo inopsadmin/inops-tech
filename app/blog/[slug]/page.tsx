@@ -41,9 +41,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
     .slice(0, 3);
 
   const TAB_PRODUCT_HREF: Record<string, string> = {
-    ewa: "/earned-wage-access",
-    clms: "/contract-labour-management",
-    clra: "/contract-labour-management",
+    ewa: "https://www.sambal.work/salary-plus-plus",
+    clms: "https://www.iddion.com/clms",
+    clra: "https://www.iddion.com/clms",
     biometric: "/face-recognition-attendance",
   };
 

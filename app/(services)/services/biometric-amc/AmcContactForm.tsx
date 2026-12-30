@@ -1,5 +1,6 @@
 "use client";
 
+import { leadContext, trackLead } from "@/app/lib/leadTracking";
 import React, { useState, ChangeEvent } from "react";
 import { useImageCaptcha, ImageCaptchaField } from "@/app/components/ImageCaptcha";
 
@@ -87,6 +88,7 @@ export default function AmcContactForm() {
           phone: fields.phone,
           message: fields.message,
           source: "biometric-amc",
+          ...leadContext(),
           captchaToken,
         }),
       });
@@ -111,8 +113,7 @@ export default function AmcContactForm() {
       window.open(`https://wa.me/919986221151?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 
       setSubmitted(true);
-      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-      gtag?.("event", "generate_lead", { lead_type: "contact", form_location: "biometric-amc" });
+      trackLead("biometric-amc");
     } catch (err) {
       console.error("[AmcContactForm]", err);
       // Still open WhatsApp as fallback so the lead is never lost

@@ -624,7 +624,7 @@ export default function BiometricDevicesPage() {
                           why: (
                             <>
                               No fixed hardware →{" "}
-                              <Link href="/mobile-app-attendance" className="font-medium text-blue-600 hover:underline">mobile attendance</Link>
+                              <Link href="https://www.iddion.com/worker-app" className="font-medium text-blue-600 hover:underline">mobile attendance</Link>
                             </>
                           ),
                         },
@@ -898,7 +898,7 @@ export default function BiometricDevicesPage() {
                 </h2>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
                   A device that recognises a worker but doesn&apos;t feed anything is a turnstile with a screen. Every InOps device writes to one attendance and identity engine, so a single enrolment covers every gate, canteen counter and site — and the resulting data feeds{" "}
-                  <Link href="/contract-labour-management" className="font-medium text-blue-600 underline-offset-2 hover:underline">labour management system software</Link>
+                  <Link href="https://www.iddion.com/clms" className="font-medium text-blue-600 underline-offset-2 hover:underline">labour management system software</Link>
                   , payroll, and statutory registers.
                 </p>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
@@ -937,10 +937,10 @@ export default function BiometricDevicesPage() {
                 <div className="relative mt-7 grid grid-cols-2 gap-3">
                   {(
                     [
-                      { label: "Mobile App", accent: "cyan" as const, route: "/mobile-app-attendance", icon: (<><rect x="5" y="2" width="14" height="20" rx="2" strokeWidth="1.75" /><path d="M12 18h.01" strokeWidth="2" strokeLinecap="round" /><line x1="9" y1="6" x2="15" y2="6" strokeWidth="1.75" /></>) },
+                      { label: "Mobile App", accent: "cyan" as const, route: "https://www.iddion.com/worker-app", icon: (<><rect x="5" y="2" width="14" height="20" rx="2" strokeWidth="1.75" /><path d="M12 18h.01" strokeWidth="2" strokeLinecap="round" /><line x1="9" y1="6" x2="15" y2="6" strokeWidth="1.75" /></>) },
                       { label: "ATTENDANCE", accent: "indigo" as const, route: "/cctv-attendance", icon: (<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>) },
-                      { label: "HRMS / PAYROLL", accent: "fuchsia" as const, route: "/hris", icon: (<><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18" /></>) },
-                      { label: "CLMS REPORTS", accent: "emerald" as const, route: "/contract-labour-management", icon: (<path d="M4 19h16M7 16V8M12 16V5M17 16v-4" />) },
+                      { label: "HRMS / PAYROLL", accent: "fuchsia" as const, route: "https://www.iddion.com/hris", icon: (<><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18" /></>) },
+                      { label: "CLMS REPORTS", accent: "emerald" as const, route: "https://www.iddion.com/clms", icon: (<path d="M4 19h16M7 16V8M12 16V5M17 16v-4" />) },
                     ] as const
                   ).map((node) => {
                     const v = accentVisual[node.accent];
