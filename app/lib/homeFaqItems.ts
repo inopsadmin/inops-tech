@@ -1,49 +1,35 @@
 import type { FAQItem } from "@/app/components/FAQPageJsonLd";
 
+/* Rendered by the homepage accordion and emitted as FAQPage JSON-LD from this same array. */
 export const homeFaqItems: FAQItem[] = [
   {
-    question: "What is CLRA compliance?",
+    question: "How are InOps, Iddion and Sambal related?",
     answer:
-      "CLRA compliance refers to adherence to the Contract Labour (Regulation and Abolition) Act, 1970. Under CLRA, principal employers in India must ensure that every contractor employing 20 or more workers holds a valid licence, maintains statutory registers (Form XIII, Form XIV), pays PF/ESI contributions, and provides welfare facilities. InOps automates CLRA compliance — tracking contractor licences, statutory due dates, register generation, and audit trails — so factories avoid penalties and pass inspections without manual follow-up.",
+      "InOps IT Solutions Pvt. Ltd., founded in Bengaluru in 2014, supplies and maintains attendance and access-control hardware. It is also the home of Iddion, whose software includes Iddion RegX for contract labour management and Iddion HRIS, and of Sambal, which offers Salary++ earned wage access.",
   },
   {
-    question: "What is a Contract Labour Management System (CLMS)?",
+    question: "Which biometric attendance devices and face readers do you supply?",
     answer:
-      "A Contract Labour Management System (CLMS) is software that manages the full lifecycle of contract workers at an industrial site — from digital onboarding and biometric gate attendance to payroll reconciliation and statutory filing. InOps is India's purpose-built CLMS for manufacturing: it connects attendance hardware, HR workflows, and CLRA compliance into one platform so plant teams have a single source of truth for every contractor on-site.",
+      "InOps supplies face recognition terminals, fingerprint readers and RFID readers for factories, warehouses and plants. Face recognition records attendance without contact, cards or PINs. Terminal models are matched to each gate’s lighting, dust and weather conditions during the site survey.",
   },
   {
-    question: "What is InOps?",
+    question: "What turnstiles and access control do you install?",
     answer:
-      "InOps is a contract labour and workforce compliance platform for Indian manufacturers: biometric attendance, gate access control, CLMS (Contract Labour Management System), HRIS for permanent staff, and CLRA statutory compliance — built for factories, industrial sites, and multi-site manufacturing operations.",
+      "InOps installs tripod turnstiles for indoor lanes, full-height turnstiles for perimeter gates and flap barriers for office and visitor lanes. Lanes work with biometric or card verification, and most industrial sites use a mix, matched gate by gate during the site survey.",
   },
   {
-    question: "Which teams use InOps?",
+    question: "What is OptiCam CCTV attendance?",
     answer:
-      "InOps is built for plant HR teams, compliance officers, plant managers, finance teams reconciling contractor invoices, and leadership teams that need reliable workforce visibility and CLRA compliance across factory sites.",
+      "OptiCam is a computer-vision platform that uses the CCTV cameras you already own to record attendance without contact, as people walk through. It can run alongside turnstile lanes to absorb shift-change peaks without queues.",
   },
   {
-    question: "Can InOps support multiple locations?",
+    question: "Do you offer biometric AMC across India?",
     answer:
-      "Yes. InOps supports multi-site manufacturing and industrial deployments with centralised dashboards, role-based access, attendance visibility, CLRA compliance tracking, and contractor governance across all plants from one system.",
+      "Yes. The InOps annual maintenance contract covers preventive visits, corrective repairs, firmware management, remote device-health monitoring and on-site engineer support for biometric terminals, RFID readers and turnstiles, under one contract and one SLA across every site in India.",
   },
   {
-    question: "How does InOps prevent contractor payroll fraud?",
+    question: "How do you handle DPDP 2027 and air-gapped requirements?",
     answer:
-      "InOps uses biometric face recognition — on mobile, CCTV, and dedicated readers — to eliminate buddy punching and ghost workers. Every attendance record is hardware-verified and timestamped, so payroll is calculated only on actual presence. Customers typically see a 3–5% immediate reduction in contractor payroll leakage after go-live.",
-  },
-  {
-    question: "What statutory registers and forms does InOps generate?",
-    answer:
-      "InOps auto-generates Form XIII (Register of Contract Labour), Form XIV (Register of Employment), Form V (Licence application support), and muster roll reports required under the CLRA Act. PF and ESI deduction statements are also produced in formats ready for compliance filing, removing the need for manual spreadsheet maintenance.",
-  },
-  {
-    question: "Does InOps help with contract workforce governance?",
-    answer:
-      "Yes. InOps manages the full contract labour lifecycle — onboarding, biometric gate attendance, PF/ESI statutory deductions, Form V/XIII register maintenance, contractor licence tracking, and payroll reconciliation — from one platform.",
-  },
-  {
-    question: "How can I get a demo of InOps?",
-    answer:
-      "Request a demo through the contact page. The InOps team will map the platform to your factory's contract labour, attendance, and statutory compliance requirements.",
+      "Data handling is designed to align with DPDP Act obligations: consent is captured digitally at enrolment, and biometric templates are access-controlled with configurable retention. Iddion HRIS can be deployed on-premises where data residency requires it. If your site needs a fully air-gapped setup, confirm the configuration with InOps before ordering.",
   },
 ];

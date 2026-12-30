@@ -1,3 +1,4 @@
+import { pageUrl } from "@/app/lib/pageMigration";
 import Link from "next/link";
 
 export default function CaseStudiesPage() {
@@ -167,7 +168,7 @@ export default function CaseStudiesPage() {
                   </div>
                   <h3 className="font-semibold text-[1.05rem] mb-2 font-sans text-[#16222E]">Research &amp; Insights</h3>
                   <p className="text-[#425263] text-sm flex-1 mb-5">Read research, compliance studies and practical insights on contract workforce management and Indian manufacturing.</p>
-                  <Link href="/research-insights" className="text-sm font-semibold text-[#0E5A78] hover:underline no-underline flex items-center gap-1">
+                  <Link href={pageUrl("/research-insights")} className="text-sm font-semibold text-[#0E5A78] hover:underline no-underline flex items-center gap-1">
                     Explore insights <span aria-hidden>→</span>
                   </Link>
                 </div>

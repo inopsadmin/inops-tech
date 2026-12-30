@@ -19,6 +19,7 @@ const LABEL_BY_PATH: Record<string, string> = {
   "/clms-pricing": "CLMS Pricing",
   "/face-recognition-attendance": "Face Recognition Attendance",
   "/turnstiles-access": "Turnstiles",
+  "/boom-barrier": "Boom Barriers",
   "/accessories": "Accessories",
   "/contract-labour-management": "Contract Labour Management",
   "/hris": "HR Information System",
@@ -61,7 +62,7 @@ export function getBreadcrumbsForPath(pathname: string): BreadcrumbItem[] {
     "/fixed-asset-management",
     "/biometric-devices"
   ]);
-  const productPaths = new Set(["/face-recognition-attendance", "/turnstiles-access", "/accessories"]);
+  const productPaths = new Set(["/face-recognition-attendance", "/turnstiles-access", "/boom-barrier", "/accessories"]);
   const resourcePaths = new Set([
     "/blog",
     "/brochures",
@@ -82,7 +83,7 @@ export function getBreadcrumbsForPath(pathname: string): BreadcrumbItem[] {
   if (normalized === "/clms-pricing") {
     return [
       HOME,
-      { name: "Contract Labour Management", path: "/contract-labour-management" },
+      { name: "Contract Labour Management", path: "https://www.iddion.com/clms" },
       { name: label, path: normalized },
     ];
   }

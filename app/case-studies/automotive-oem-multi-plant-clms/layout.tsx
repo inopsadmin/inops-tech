@@ -35,7 +35,7 @@ const articleJsonLd = {
   about: {
     "@type": "Product",
     name: "Iddion RegX Contract Labour Management System (CLMS)",
-    url: absoluteUrl("/contract-labour-management"),
+    url: absoluteUrl("https://www.iddion.com/clms"),
   },
 };
 

@@ -1,5 +1,7 @@
 "use client";
 
+import { pageUrl } from "@/app/lib/pageMigration";
+import { BGV_URL } from "@/app/lib/bgvRouting";
 import Image from "next/image";
 import BrandLogoImage from "@/app/components/BrandLogoImage";
 import Link from "next/link";
@@ -7,11 +9,10 @@ import { usePathname } from "next/navigation";
 import { OFFICE_ADDRESS_LINE, SOCIAL_LINKS } from "@/app/lib/site";
 
 const services = [
-  { label: "Background Verification", href: "/services/background-verification" },
+  { label: "Background Verification", href: BGV_URL },
   { label: "Biometric AMC", href: "/services/biometric-amc" },
   { label: "Biometric Database Audit", href: "/services/biometric-database-audit" },
-  { label: "CLRA Compliance Audit", href: "/services/clra-compliance-audit" },
-  { label: "Industrial Manpower Supply", href: "/services/industrial-manpower-supply" },
+  { label: "CLRA Compliance Audit", href: "https://www.iddion.com/risk-check" },
 ];
 
 const products = [
@@ -19,26 +20,27 @@ const products = [
   { label: "Biometric Devices", href: "/biometric-devices" },
   { label: "Accessories", href: "/accessories" },
   { label: "Gate Access Control", href: "/turnstiles-access" },
+  { label: "Boom Barriers", href: "/boom-barrier" },
   { label: "Self-Service Kiosk", href: "/self-service-kiosk" },
 ];
 
 const solutions = [
-  { label: "Contract Labour Management", href: "/contract-labour-management" },
-  { label: "HR Information System", href: "/hris" },
+  { label: "Contract Labour Management", href: "https://www.iddion.com/clms" },
+  { label: "HR Information System", href: "https://www.iddion.com/hris" },
   { label: "Canteen & Visitor Management", href: "/canteen-and-visitor" },
-  { label: "Mobile App", href: "/mobile-app-attendance" },
+  { label: "Mobile App", href: "https://www.iddion.com/worker-app" },
   { label: "CCTV Attendance", href: "/cctv-attendance" },
   // { label: "Supply Chain Management", href: "/enterprise-solution" },
-  { label: "EWA (Earned Wage Access)", href: "/earned-wage-access" },
+  { label: "EWA (Earned Wage Access)", href: "https://www.sambal.work/salary-plus-plus" },
 ];
 
 const resources = [
   { label: "Blog", href: "/blog" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Brochures", href: "/brochures" },
-  { label: "Glossary", href: "/glossary" },
-  { label: "CLMS Pricing", href: "/clms-pricing" },
-  { label: "Research & Insights", href: "/research-insights" },
+  { label: "Glossary", href: pageUrl("/glossary") },
+  { label: "CLMS Pricing", href: "https://www.iddion.com/pricing" },
+  { label: "Research & Insights", href: pageUrl("/research-insights") },
 ];
 
 const socialLinks = [

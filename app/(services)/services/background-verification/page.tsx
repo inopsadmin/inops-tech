@@ -1,3 +1,4 @@
+import { pageUrl } from "@/app/lib/pageMigration";
 import Link from "next/link";
 import { bgvFaqItems } from "@/app/lib/bgvFaqItems";
 
@@ -312,7 +313,7 @@ export default function BGVPage() {
                   </svg>
                 </div>
                 <div className="text-[14.5px] font-bold text-[#0b1e2d] mb-2">Already running InOps CLMS?</div>
-                <div className="text-[13px] leading-[1.6] text-[#6b7b8c]">Verification is built into contractor onboarding — checks fire automatically at intake and block the gate until cleared. <a href="/contract-labour-management" className="font-semibold text-[#1c7bb8] hover:underline">Explore More</a></div>
+                <div className="text-[13px] leading-[1.6] text-[#6b7b8c]">Verification is built into contractor onboarding — checks fire automatically at intake and block the gate until cleared. <a href="https://www.iddion.com/clms" className="font-semibold text-[#1c7bb8] hover:underline">Explore More</a></div>
               </div>
             </div>
           </div>
@@ -372,42 +373,42 @@ export default function BGVPage() {
                 desc: "High-volume gate control across shift-based factory workforces.",
                 icon: <><path d="M2 21h20" /><path d="M4 21V9l6-4v16" /><path d="M14 21V4l6 3v14" /></>,
                 offset: false,
-                route: "/industry/automotive" 
+                route: pageUrl("/industry/automotive") 
               },
               {
                 title: "Automotive",
                 desc: "Tier-1 and 2 plant access aligned to OEM standards.",
                 icon: <><path d="M5 17h14M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /><path d="M5 17V8l3-4h8l3 4v9" /></>,
                 offset: true,
-                route: "/industry/electronics" 
+                route: pageUrl("/industry/electronics") 
               },
               {
                 title: "Electronics",
                 desc: "Cleanroom and assembly sites with tight identity checks.",
                 icon: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h6v6H9z" /></>,
                 offset: false,
-                route: "/industry/logistics" 
+                route: pageUrl("/industry/logistics") 
               },
               {
                 title: "Warehousing",
                 desc: "Contractor and shift-worker rotation verified in real time.",
                 icon: <><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z" /><circle cx="7.5" cy="18.5" r="1.5" /><circle cx="17.5" cy="18.5" r="1.5" /></>,
                 offset: true,
-                route: "/industry/logistics" 
+                route: pageUrl("/industry/logistics") 
               },
               {
                 title: "Engineering",
                 desc: "Project-site staffing verified before contractor mobilisation.",
                 icon: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" /></>,
                 offset: false,
-                route: "/industry/manufacturing" 
+                route: pageUrl("/industry/manufacturing") 
               },
               {
                 title: "Industrial Parks",
                 desc: "Multi-tenant campus access managed under one gate policy.",
                 icon: <><path d="M3 21V8l9-5 9 5v13" /><path d="M9 21v-6h6v6" /></>,
                 offset: true,
-                route: "/industry/logistics" 
+                route: pageUrl("/industry/logistics") 
               },
             ].map(({ title, desc, icon, offset }) => (
               <div
@@ -448,42 +449,42 @@ export default function BGVPage() {
           desc: "High-volume gate control across shift-based factory workforces.",
           icon: <><path d="M2 21h20" /><path d="M4 21V9l6-4v16" /><path d="M14 21V4l6 3v14" /></>,
           offset: false,
-          route: "/industry/manufacturing"
+          route: pageUrl("/industry/manufacturing")
         },
         {
           title: "Automotive",
           desc: "Tier-1 and 2 plant access aligned to OEM standards.",
           icon: <><path d="M5 17h14M5 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM19 17a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /><path d="M5 17V8l3-4h8l3 4v9" /></>,
           offset: true,
-          route: "/industry/automotive"
+          route: pageUrl("/industry/automotive")
         },
         {
           title: "Electronics",
           desc: "Cleanroom and assembly sites with tight identity checks.",
           icon: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M9 9h6v6H9z" /></>,
           offset: false,
-          route: "/industry/electronics"
+          route: pageUrl("/industry/electronics")
         },
         {
           title: "Warehousing",
           desc: "Contractor and shift-worker rotation verified in real time.",
           icon: <><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5z" /><circle cx="7.5" cy="18.5" r="1.5" /><circle cx="17.5" cy="18.5" r="1.5" /></>,
           offset: true,
-          route: "/industry/logistics"
+          route: pageUrl("/industry/logistics")
         },
         {
           title: "Engineering",
           desc: "Project-site staffing verified before contractor mobilisation.",
           icon: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z" /></>,
           offset: false,
-          route: "/industry/manufacturing"
+          route: pageUrl("/industry/manufacturing")
         },
         {
           title: "Industrial Parks",
           desc: "Multi-tenant campus access managed under one gate policy.",
           icon: <><path d="M3 21V8l9-5 9 5v13" /><path d="M9 21v-6h6v6" /></>,
           offset: true,
-          route: "/industry/logistics"
+          route: pageUrl("/industry/logistics")
         },
       ].map(({ title, desc, icon, offset, route }) => (
         <Link

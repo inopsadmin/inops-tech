@@ -4,7 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import OrganizationJsonLd from "./components/OrganizationJsonLd";
 import {
-  DEFAULT_DESCRIPTION,
+  HOME_PAGE_DESCRIPTION,
   HOME_PAGE_TITLE,
   KEYWORDS_BASE,
   SITE_NAME,
@@ -16,6 +16,7 @@ import {
 import LayoutWrapper from "./components/LayoutWrapper";
 import FloatingActions from "./components/FloatingActions";
 import AnalyticsClickTracker from "./components/AnalyticsClickTracker";
+import { GROUP_DOMAINS } from "./lib/leadTracking";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
     /** Child layouts set full titles; avoid double suffix. */
     template: "%s",
   },
-  description: DEFAULT_DESCRIPTION,
+  description: HOME_PAGE_DESCRIPTION,
   keywords: [...KEYWORDS_BASE, "Best Authentication Services", "Trusted Workforce Management Solutions"],
   authors: [{ name: SITE_NAME, url: siteUrl }],
   creator: SITE_NAME,
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
     url: "/",
     siteName: SITE_NAME,
     title: HOME_PAGE_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    description: HOME_PAGE_DESCRIPTION,
     images: [
       {
         url: ogImage,
@@ -109,7 +110,7 @@ export const metadata: Metadata = {
     site: TWITTER_HANDLE,
     creator: TWITTER_HANDLE,
     title: HOME_PAGE_TITLE,
-    description: DEFAULT_DESCRIPTION,
+    description: HOME_PAGE_DESCRIPTION,
     images: [ogImage],
   },
   other: {
@@ -141,12 +142,14 @@ export default function RootLayout({
         <LayoutWrapper>{children}</LayoutWrapper>
         <FloatingActions />
         <AnalyticsClickTracker />
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-51D40FE68V" strategy="lazyOnload" />
-        <Script id="google-analytics" strategy="lazyOnload">{`
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-51D40FE68V" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">{`
           window.dataLayer = window.dataLayer || [];
           function gtag(){dataLayer.push(arguments);}
+          gtag('set', 'linker', { domains: ${JSON.stringify(GROUP_DOMAINS)} });
           gtag('js', new Date());
           gtag('config', 'G-51D40FE68V');
+          ${process.env.NEXT_PUBLIC_GA_GROUP_ID ? `gtag('config', ${JSON.stringify(process.env.NEXT_PUBLIC_GA_GROUP_ID)});` : ""}
         `}</Script>
       </body>
     </html>

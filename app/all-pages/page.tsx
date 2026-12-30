@@ -18,9 +18,9 @@ const productPages = [
 const solutionPages = [
   { label: "Time & Attendance", href: "/cctv-attendance" },
   { label: "Canteen Management", href: "/canteen-and-visitor" },
-  { label: "Payroll Solutions", href: "/contract-labour-management" },
-  { label: "Labour Management Software", href: "/hris" },
-  { label: "Mobile App", href: "/mobile-app-attendance" },
+  { label: "Payroll Solutions", href: "https://www.iddion.com/clms" },
+  { label: "Labour Management Software", href: "https://www.iddion.com/hris" },
+  { label: "Mobile App", href: "https://www.iddion.com/worker-app" },
   { label: "Enterprise Solution", href: "/enterprise-solution" },
   { label: "Visitor Management", href: "/visitor-management" },
   { label: "Fixed Asset Management", href: "/fixed-asset-management" },

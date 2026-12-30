@@ -1,5 +1,6 @@
 "use client";
 
+import { leadContext, trackLead } from "@/app/lib/leadTracking";
 import { useState, ChangeEvent } from "react";
 import { usePathname } from "next/navigation";
 import { useImageCaptcha, ImageCaptchaField } from "./ImageCaptcha";
@@ -75,6 +76,7 @@ export default function FloatingActions() {
           phone: fields.phone,
           message: fields.message,
           source: "floating-form",
+          ...leadContext(),
           captchaToken,
         }),
       });
@@ -98,8 +100,7 @@ export default function FloatingActions() {
       ].join("\n");
       window.open(`https://wa.me/919986221151?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 
-      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-      gtag?.("event", "generate_lead", { lead_type: "contact", form_location: "floating-form" });
+      trackLead("floating-form");
 
       setSubmitted(true);
     } catch (err) {

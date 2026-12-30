@@ -1,5 +1,6 @@
 "use client";
 
+import { pageUrl } from "@/app/lib/pageMigration";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -17,7 +18,7 @@ const TABS = [
   { id: "clra",      label: "CLRA Compliance" },
   { id: "biometric", label: "Biometric Attendance" },
   { id: "clms",      label: "Contract Labour Management" },
-  { id: "glossary",  label: "Glossary", href: "/glossary" },
+  { id: "glossary",  label: "Glossary", href: pageUrl("/glossary") },
 ] as const;
 
 type TabId = BlogTabId;
@@ -292,11 +293,11 @@ export default function BlogPage() {
       <div className="mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:px-12">
         <p className="text-sm text-slate-500">
           More resources:{" "}
-          <Link href="/research-insights" className="font-medium text-slate-700 hover:text-[color:var(--inops-blue)] underline-offset-2 hover:underline">Research &amp; Insights</Link>
+          <Link href={pageUrl("/research-insights")} className="font-medium text-slate-700 hover:text-[color:var(--inops-blue)] underline-offset-2 hover:underline">Research &amp; Insights</Link>
           {" · "}
-          <Link href="/glossary" className="font-medium text-slate-700 hover:text-[color:var(--inops-blue)] underline-offset-2 hover:underline">CLRA Glossary</Link>
+          <Link href={pageUrl("/glossary")} className="font-medium text-slate-700 hover:text-[color:var(--inops-blue)] underline-offset-2 hover:underline">CLRA Glossary</Link>
           {" · "}
-          <Link href="/clms-pricing" className="font-medium text-slate-700 hover:text-[color:var(--inops-blue)] underline-offset-2 hover:underline">CLMS Pricing</Link>
+          <Link href="https://www.iddion.com/pricing" className="font-medium text-slate-700 hover:text-[color:var(--inops-blue)] underline-offset-2 hover:underline">CLMS Pricing</Link>
         </p>
       </div>
 

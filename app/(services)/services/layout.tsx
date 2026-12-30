@@ -4,7 +4,7 @@ import SecondaryPageJsonLd from "@/app/components/SecondaryPageJsonLd";
 
 const PAGE_TITLE = "Workforce Compliance Services | BGV, AMC, CLRA Audit | InOps";
 const PAGE_DESCRIPTION =
-  "Background verification, biometric AMC, CLRA compliance audits, biometric database audits and industrial manpower supply for multi-site plants in India.";
+  "Background verification, biometric AMC, CLRA compliance audits and biometric database audits for multi-site, contractor-heavy plants in India.";
 
 export const metadata: Metadata = routeMetadata({
   title: PAGE_TITLE,
@@ -16,7 +16,6 @@ export const metadata: Metadata = routeMetadata({
     "background verification services",
     "biometric AMC services",
     "CLRA compliance audit",
-    "industrial manpower supply",
     "biometric database audit",
     "InOps services",
   ],

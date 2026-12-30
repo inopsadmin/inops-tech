@@ -49,7 +49,9 @@ export default function IndustriesSlider() {
       <div className="hover-pause relative mt-8 w-screen max-w-[100vw] -translate-x-1/2 left-1/2 overflow-hidden">
         <div className="flex w-max gap-0 animate-marquee-slow" style={{ willChange: "transform" }}>
           {[...industries, ...industries].map((ind, i) => (
-            <IndustryCard key={`${ind.name}-${i}`} name={ind.name} imageUrl={ind.imageUrl} />
+            <div key={`${ind.name}-${i}`} className="flex-shrink-0" aria-hidden={i >= industries.length ? true : undefined}>
+              <IndustryCard name={ind.name} imageUrl={ind.imageUrl} />
+            </div>
           ))}
         </div>
       </div>

@@ -23,7 +23,7 @@ export default function ContactPageJsonLd() {
         description: `Book a demo or speak with sales. Phone ${PHONE_DISPLAY}.`,
         inLanguage: "en-IN",
         isPartOf: { "@id": `${siteUrl}/#website` },
-        mainEntity: { "@id": `${siteUrl}/#localbusiness` },
+        mainEntity: { "@id": `${siteUrl}/#organization` },
       },
       {
         "@type": "ContactPoint",

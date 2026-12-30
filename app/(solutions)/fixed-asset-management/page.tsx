@@ -117,14 +117,14 @@ export default function FixedAssetManagementPage() {
               tracked through every transfer and maintenance event, depreciated automatically, and reconciled against
               a physical verification at audit time. For sites that also run InOps{" "}
               <Link
-                href="/contract-labour-management"
+                href="https://www.iddion.com/clms"
                 className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors duration-200"
               >
                 CLMS
               </Link>{" "}
               and{" "}
               <Link
-                href="/hris"
+                href="https://www.iddion.com/hris"
                 className="font-medium text-blue-600 underline underline-offset-2 hover:text-blue-800 transition-colors duration-200"
               >
                 HRIS

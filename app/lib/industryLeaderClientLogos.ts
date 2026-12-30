@@ -73,8 +73,9 @@ export function getClientMarqueeLogoSizing(src: string) {
 }
 
 const logoAltBySrc: Record<string, string> = {
-  "/client2.webp": "Ashok Leyland",
+  "/client2.webp": "HAL",
   "/client6.webp": "Ashok Leyland",
+  "/client7.webp": "Ashok Leyland",
   "/auto.webp": "Automotive Axle",
   "/clients/skf.webp": "SKF",
   "/skf.webp": "SKF",
@@ -82,9 +83,9 @@ const logoAltBySrc: Record<string, string> = {
   "/bfw.avif": "BFW",
   "/wheels.webp": "Wheels India",
   "/client18.webp": "BHEL",
-  "/client19.webp": "HAL",
-  "/automotive-axle.webp": "Automotive Axle",
-  "/client29.webp": "Foxconn",
+  "/client19.webp": "Foxconn",
+  "/automotive-axle.webp": "Automotive Axles",
+  "/client29.webp": "MIDHANI",
   "/clients/ashok-leyland.svg": "Ashok Leyland",
   "/clients/automotive-axle.svg": "Automotive Axle",
   "/clients/bhel.svg": "BHEL",

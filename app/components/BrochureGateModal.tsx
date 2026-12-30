@@ -1,5 +1,6 @@
 "use client";
 
+import { leadContext, trackLead } from "@/app/lib/leadTracking";
 import { useState, FormEvent, useRef, useEffect } from "react";
 
 type Props = {
@@ -29,23 +30,15 @@ export default function BrochureGateModal({ brochureTitle, pdfSlug, onClose }: P
     const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
 
     try {
-      await fetch("/api/brochure-lead", {
+      const res = await fetch("/api/brochure-lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, brochureTitle }),
+        body: JSON.stringify({ name, email, brochureTitle, ...leadContext() }),
       });
+      if (res.ok) trackLead("brochure");
     } catch {
       // Non-blocking — lead capture failure should not block the user
     }
-
-    const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
-    gtag?.("event", "generate_lead", {
-      lead_type: "brochure",
-      form_location: "brochures",
-      brochure_title: brochureTitle,
-      lead_name: name,
-      lead_email: email,
-    });
 
     setStatus("success");
 

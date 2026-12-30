@@ -1,5 +1,6 @@
 "use client";
 
+import { BGV_URL } from "@/app/lib/bgvRouting";
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 
@@ -142,37 +143,37 @@ function Term({ term, baseUrl }: TermProps) {
 }
 
 const TERM_RELATED: Record<string, { label: string; href: string }[]> = {
-  "annual-return": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }, { label: "Contract labour management", href: "/contract-labour-management" }],
-  "appointment-letter": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
-  "bgv": [{ label: "Background verification", href: "/services/background-verification" }],
+  "annual-return": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }, { label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "appointment-letter": [{ label: "HRIS", href: "https://www.iddion.com/hris" }, { label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "bgv": [{ label: "Background verification", href: BGV_URL }],
   "biometric-attendance": [{ label: "Biometric devices", href: "/biometric-devices" }, { label: "Biometric database audit", href: "/services/biometric-database-audit" }],
   "buddy-punching-ghost-workers": [{ label: "Face reader", href: "/face-recognition-attendance" }, { label: "Biometric database audit", href: "/services/biometric-database-audit" }],
-  "clms": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "clms": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
   "clra": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
-  "code-on-wages": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
-  "contract-labour": [{ label: "Contract labour management", href: "/contract-labour-management" }],
-  "contractor-invoice-reconciliation": [{ label: "Contract labour management", href: "/contract-labour-management" }],
-  "contractor-licence": [{ label: "Contract labour management", href: "/contract-labour-management" }],
-  "ecr": [{ label: "Contract labour management", href: "/contract-labour-management" }],
-  "ewa": [{ label: "Earned wage access", href: "/earned-wage-access" }],
+  "code-on-wages": [{ label: "HRIS", href: "https://www.iddion.com/hris" }, { label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "contract-labour": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "contractor-invoice-reconciliation": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "contractor-licence": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "ecr": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "ewa": [{ label: "Earned wage access", href: "https://www.sambal.work/salary-plus-plus" }],
   "establishment-registration": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
   "face-recognition-attendance": [{ label: "Face reader", href: "/face-recognition-attendance" }, { label: "CCTV attendance", href: "/cctv-attendance" }],
-  "floor-wage": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
-  "form-v": [{ label: "Contract labour management", href: "/contract-labour-management" }],
-  "form-xiii": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "floor-wage": [{ label: "HRIS", href: "https://www.iddion.com/hris" }, { label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "form-v": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
+  "form-xiii": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
   "gate-pass": [{ label: "Gate access control", href: "/turnstiles-access" }],
-  "hrms": [{ label: "HRIS", href: "/hris" }],
+  "hrms": [{ label: "HRIS", href: "https://www.iddion.com/hris" }],
   "labour-codes": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
-  "muster-roll": [{ label: "Contract labour management", href: "/contract-labour-management" }, { label: "Biometric devices", href: "/biometric-devices" }],
+  "muster-roll": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }, { label: "Biometric devices", href: "/biometric-devices" }],
   "osh-code": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }],
-  "pf-and-esi": [{ label: "Contract labour management", href: "/contract-labour-management" }, { label: "HRIS", href: "/hris" }],
-  "principal-employer-vs-contractor": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "pf-and-esi": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }, { label: "HRIS", href: "https://www.iddion.com/hris" }],
+  "principal-employer-vs-contractor": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
   "rd-service": [{ label: "Biometric devices", href: "/biometric-devices" }],
-  "shram-suvidha-portal": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "shram-suvidha-portal": [{ label: "CLRA compliance audit", href: "/services/clra-compliance-audit" }, { label: "Contract labour management", href: "https://www.iddion.com/clms" }],
   "turnstile-access-control": [{ label: "Gate access control", href: "/turnstiles-access" }],
-  "uan": [{ label: "Contract labour management", href: "/contract-labour-management" }],
+  "uan": [{ label: "Contract labour management", href: "https://www.iddion.com/clms" }],
   "visitor-management": [{ label: "Canteen and visitor management", href: "/canteen-and-visitor" }],
-  "wages-definition": [{ label: "HRIS", href: "/hris" }, { label: "Contract labour management", href: "/contract-labour-management" }],
+  "wages-definition": [{ label: "HRIS", href: "https://www.iddion.com/hris" }, { label: "Contract labour management", href: "https://www.iddion.com/clms" }],
 };
 
 const TERMS: TermData[] = [
@@ -182,7 +183,7 @@ const TERMS: TermData[] = [
     heading: "Annual return", alias: "Also called: Annual return under the OSH Code, Form XVII",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "An annual return is the yearly statement an employer files with the labour authorities summarising its workforce, working conditions and statutory compliance. Under the OSH (Central) Rules, 2026 it is a single electronic return for the calendar year, due by the last day of February.",
-    detail: (<><h4>In plain terms</h4><p>The final Central Rules added a declaration on PF and ESI contributions to the annual return, so headcount, wage records, contractor manpower and PF/ESI data should be reconciled before filing. Contractors also file a half-yearly return.</p><h4>Related on InOps</h4><ul><li><Link href="/services/clra-compliance-audit">CLRA compliance audit</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>The final Central Rules added a declaration on PF and ESI contributions to the annual return, so headcount, wage records, contractor manpower and PF/ESI data should be reconciled before filing. Contractors also file a half-yearly return.</p><h4>Related on InOps</h4><ul><li><Link href="/services/clra-compliance-audit">CLRA compliance audit</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "appointment-letter", cat: "parties",
@@ -190,7 +191,7 @@ const TERMS: TermData[] = [
     heading: "Appointment letter", alias: "Also called: Letter of appointment",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "An appointment letter is a written document an employer issues to a worker setting out the job, wages and key terms of employment. Under the OSH Code it is a statutory duty in a prescribed format for every employee, including contract workers.",
-    detail: (<><h4>In plain terms</h4><p>The final OSH Central Rules removed the three-month transition period that the draft rules had proposed, making appointment letters an immediate compliance item. The prescribed format recognises contractual employment, so principal employers should check that contractors issue letters to the contract workers on their site.</p><h4>Related on InOps</h4><ul><li><Link href="/hris">HR information system</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>The final OSH Central Rules removed the three-month transition period that the draft rules had proposed, making appointment letters an immediate compliance item. The prescribed format recognises contractual employment, so principal employers should check that contractors issue letters to the contract workers on their site.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/hris">HR information system</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "bgv", cat: "systems",
@@ -222,7 +223,7 @@ const TERMS: TermData[] = [
     heading: "CLMS (Contract Labour Management System)", alias: "Also called: Contract labour management software",
     statusClass: "gl-s-industry", statusLabel: "Industry term",
     answer: "CLMS stands for Contract Labour Management System: software that manages a site's contract workforce, from contractor onboarding and gate passes to attendance, wage verification and statutory registers. It gives the principal employer a single, auditable record of every contractor and contract worker.",
-    detail: (<><h4>In plain terms</h4><p>A CLMS models a three-way relationship between the principal employer, the contractor and the worker. It typically tracks contractor licences and their headcount limits, checks that contractors have paid wages and PF/ESI, and reconciles gate attendance against contractor invoices.</p><h4>Related on InOps</h4><ul><li><Link href="/blog/what-is-contract-labour-management-system">What is a CLMS? Full guide</Link></li><li><Link href="/contract-labour-management">InOps contract labour management</Link></li><li><Link href="/blog/clms-vs-hrms-difference">CLMS vs HRMS</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>A CLMS models a three-way relationship between the principal employer, the contractor and the worker. It typically tracks contractor licences and their headcount limits, checks that contractors have paid wages and PF/ESI, and reconciles gate attendance against contractor invoices.</p><h4>Related on InOps</h4><ul><li><Link href="/blog/what-is-contract-labour-management-system">What is a CLMS? Full guide</Link></li><li><Link href="https://www.iddion.com/clms">InOps contract labour management</Link></li><li><Link href="/blog/clms-vs-hrms-difference">CLMS vs HRMS</Link></li></ul></>)
   },
   {
     id: "clra", cat: "law",
@@ -238,7 +239,7 @@ const TERMS: TermData[] = [
     heading: "Code on Wages, 2019", alias: "Also called: Wage Code, CoW",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "The Code on Wages, 2019 is the Labour Code that governs minimum wages, payment of wages, bonus and equal pay for all employees. It replaced the Minimum Wages Act, 1948, the Payment of Wages Act, 1936, the Payment of Bonus Act, 1965 and the Equal Remuneration Act, 1976 on 21 November 2025.",
-    detail: (<><h4>In plain terms</h4><p>Unlike the old Minimum Wages Act, which covered only listed "scheduled employments", the Code extends minimum wage protection to all employees. Its Central Rules prescribe an Employee Register (Form I), a combined register of wages, overtime and deductions (Form IV) and an attendance register-cum-muster roll (Form IX).</p><h4>Related on InOps</h4><ul><li><Link href="/hris">HR information system</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>Unlike the old Minimum Wages Act, which covered only listed "scheduled employments", the Code extends minimum wage protection to all employees. Its Central Rules prescribe an Employee Register (Form I), a combined register of wages, overtime and deductions (Form IV) and an attendance register-cum-muster roll (Form IX).</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/hris">HR information system</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "contract-labour", cat: "parties",
@@ -246,7 +247,7 @@ const TERMS: TermData[] = [
     heading: "Contract labour", alias: "Also called: Contract workers, Contract workforce",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "Contract labour means workers who are hired by or through a contractor to do work for another organisation, the principal employer, rather than being employed by it directly. They remain on the contractor's rolls, but the principal employer shares responsibility for their wages, welfare and safety.",
-    detail: (<><h4>In plain terms</h4><p>Contract labour is regulated by Chapter XI of the OSH Code. A contractor needs a licence once it employs 50 or more contract workers, and contract labour is generally barred from core activities.</p><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>Contract labour is regulated by Chapter XI of the OSH Code. A contractor needs a licence once it employs 50 or more contract workers, and contract labour is generally barred from core activities.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "contractor-invoice-reconciliation", cat: "systems",
@@ -254,7 +255,7 @@ const TERMS: TermData[] = [
     heading: "Contractor invoice reconciliation", alias: "Also called: Contractor bill verification, Invoice verification",
     statusClass: "gl-s-industry", statusLabel: "Industry term",
     answer: "Contractor invoice reconciliation is checking a contractor's bill against the verified record of work done, including headcount, attendance, overtime and agreed rates, before paying it. It catches overbilling such as inflated headcount, unapproved overtime and absent workers.",
-    detail: (<><h4>In plain terms</h4><p>Done manually from spreadsheets, reconciliation is slow and usually catches only a sample of errors. When attendance, overtime approvals and statutory payment proofs sit in one system, every line of the invoice can be checked before payment is released.</p><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>Done manually from spreadsheets, reconciliation is slow and usually catches only a sample of errors. When attendance, overtime approvals and statutory payment proofs sit in one system, every line of the invoice can be checked before payment is released.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "contractor-licence", cat: "parties",
@@ -270,7 +271,7 @@ const TERMS: TermData[] = [
     heading: "ECR (Electronic Challan cum Return)", alias: "Also called: PF ECR, EPFO ECR",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "ECR (Electronic Challan cum Return) is the monthly online return employers file with EPFO, reporting each member's wages and PF contributions and generating the payment challan in one step. It is filed on the EPFO Unified Portal against each employee's UAN.",
-    detail: (<><h4>In plain terms</h4><p>Each line of the file carries the member's UAN and name, gross wages, the EPF/EPS/EDLI wage bases, employee and employer contributions, and NCP days. For contract workers, the contractor files ECR under its own establishment code.</p><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>Each line of the file carries the member's UAN and name, gross wages, the EPF/EPS/EDLI wage bases, employee and employer contributions, and NCP days. For contract workers, the contractor files ECR under its own establishment code.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "ewa", cat: "systems",
@@ -278,7 +279,7 @@ const TERMS: TermData[] = [
     heading: "Earned wage access (EWA)", alias: "Also called: On-demand pay, Early wage access",
     statusClass: "gl-s-industry", statusLabel: "Industry term",
     answer: "Earned wage access (EWA) lets a worker draw part of the wages they have already earned in a pay period before the regular payday. Access is usually calculated from verified attendance, and the amount drawn is recovered from the next salary payout.",
-    detail: (<><h4>In plain terms</h4><p>EWA is limited to wages already earned, which separates it from an open-ended salary advance. For contract workers, linking EWA to biometric attendance means only days actually worked count towards the amount available.</p><h4>Related on InOps</h4><ul><li><Link href="/earned-wage-access">Earned wage access</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>EWA is limited to wages already earned, which separates it from an open-ended salary advance. For contract workers, linking EWA to biometric attendance means only days actually worked count towards the amount available.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.sambal.work/salary-plus-plus">Earned wage access</Link></li></ul></>)
   },
   {
     id: "establishment-registration", cat: "parties",
@@ -302,7 +303,7 @@ const TERMS: TermData[] = [
     heading: "Floor wage and minimum wage", alias: "Also called: Minimum wage, National floor wage",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "A minimum wage is the lowest rate an employer may legally pay for a category of work; a floor wage is the national baseline the Central Government sets, below which no state may fix its minimum wage. Under the Code on Wages, 2019 minimum wages apply to all employees.",
-    detail: (<><h4>In plain terms</h4><p>In practice, pay your state's current notified rate for the worker's skill category and zone. States revise rates regularly, many twice a year through a variable dearness allowance.</p><h4>Related on InOps</h4><ul><li><Link href="/hris">HR information system</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>In practice, pay your state's current notified rate for the worker's skill category and zone. States revise rates regularly, many twice a year through a variable dearness allowance.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/hris">HR information system</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "form-v", cat: "forms",
@@ -310,7 +311,7 @@ const TERMS: TermData[] = [
     heading: "Form V", alias: "Also called: Form 5, Certificate by Principal Employer",
     statusClass: "gl-s-legacy", statusLabel: "Legacy (repealed)",
     answer: "Form V was the certificate a principal employer issued to a contractor under the CLRA Central Rules, 1971. The contractor attached it to its licence application; under the OSH Code, central licence applications use Form XXI on the Shram Suvidha Portal.",
-    detail: (<><h4>What replaces it</h4><ul><li><strong>Central rules:</strong> the contractor applies in Form XXI and the licence is issued in Form XXII.</li><li><strong>State rules vary</strong> — check the form your own state currently prescribes.</li></ul><h4>Related on InOps</h4><ul><li><Link href="/blog/form-v-form-xiii-clra-guide-india">Form V and Form XIII guide</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>What replaces it</h4><ul><li><strong>Central rules:</strong> the contractor applies in Form XXI and the licence is issued in Form XXII.</li><li><strong>State rules vary</strong> — check the form your own state currently prescribes.</li></ul><h4>Related on InOps</h4><ul><li><Link href="/blog/form-v-form-xiii-clra-guide-india">Form V and Form XIII guide</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "form-xiii", cat: "forms",
@@ -318,7 +319,7 @@ const TERMS: TermData[] = [
     heading: "Form XIII", alias: "Also called: Form 13, Register of Workmen Employed by Contractor",
     statusClass: "gl-s-legacy", statusLabel: "Legacy (repealed)",
     answer: "Form XIII was the Register of Workmen Employed by Contractor under Rule 75 of the CLRA Central Rules, 1971, kept by the contractor for each establishment. It recorded each contract worker's identity, designation, addresses and dates of joining and leaving.",
-    detail: (<><h4>What replaces it</h4><p>At central level, the Code on Wages (Central) Rules, 2026 prescribe an Employee Register (Form I), a combined register of wages, overtime and deductions (Form IV) and an attendance register-cum-muster roll (Form IX). Until a state's own rules are final, its old forms continue under savings clauses.</p><h4>Related on InOps</h4><ul><li><Link href="/blog/form-v-form-xiii-clra-guide-india">Form V and Form XIII guide</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>What replaces it</h4><p>At central level, the Code on Wages (Central) Rules, 2026 prescribe an Employee Register (Form I), a combined register of wages, overtime and deductions (Form IV) and an attendance register-cum-muster roll (Form IX). Until a state's own rules are final, its old forms continue under savings clauses.</p><h4>Related on InOps</h4><ul><li><Link href="/blog/form-v-form-xiii-clra-guide-india">Form V and Form XIII guide</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "gate-pass", cat: "access",
@@ -334,7 +335,7 @@ const TERMS: TermData[] = [
     heading: "HRMS (Human Resource Management System)", alias: "Also called: HRIS, Human Resource Information System",
     statusClass: "gl-s-industry", statusLabel: "Industry term",
     answer: "An HRMS (Human Resource Management System) is software that manages an organisation's own employees: records, attendance and leave, payroll, performance and lifecycle events. Unlike a CLMS, it is built around the employer–employee relationship and usually does not model contractors or contract-labour registers.",
-    detail: (<><h4>In plain terms</h4><p>Most manufacturers need both systems: an HRMS for permanent staff and a CLMS for the contract workforce, ideally sharing one attendance and access layer.</p><h4>Related on InOps</h4><ul><li><Link href="/hris">HR information system</Link></li><li><Link href="/blog/clms-vs-hrms-difference">CLMS vs HRMS</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>Most manufacturers need both systems: an HRMS for permanent staff and a CLMS for the contract workforce, ideally sharing one attendance and access layer.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/hris">HR information system</Link></li><li><Link href="/blog/clms-vs-hrms-difference">CLMS vs HRMS</Link></li></ul></>)
   },
   {
     id: "labour-codes", cat: "law",
@@ -350,7 +351,7 @@ const TERMS: TermData[] = [
     heading: "Muster roll", alias: "Also called: Attendance register, Attendance register-cum-muster roll",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "A muster roll is the attendance register that records which workers were present on each working day, used as the basis for wages and inspections. Under the Labour Codes it is maintained as an attendance register-cum-muster roll, which can be kept electronically.",
-    detail: (<><h4>In plain terms</h4><p>Under the old CLRA Central Rules the contractor's muster roll was Form XVI. The Code on Wages (Central) Rules, 2026 prescribe an attendance register-cum-muster roll as Form IX. Registers may be kept electronically, provided they can be retrieved, protected and printed for an inspector.</p><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li><li><Link href="/biometric-devices">Biometric attendance devices</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>Under the old CLRA Central Rules the contractor's muster roll was Form XVI. The Code on Wages (Central) Rules, 2026 prescribe an attendance register-cum-muster roll as Form IX. Registers may be kept electronically, provided they can be retrieved, protected and printed for an inspector.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li><li><Link href="/biometric-devices">Biometric attendance devices</Link></li></ul></>)
   },
   {
     id: "osh-code", cat: "law",
@@ -366,7 +367,7 @@ const TERMS: TermData[] = [
     heading: "PF and ESI", alias: "Also called: Provident Fund, EPF, Employees' State Insurance, ESIC",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "PF (Provident Fund) is a retirement savings scheme run by EPFO to which employer and employee both contribute; ESI (Employees' State Insurance) is a health and cash-benefit insurance scheme run by ESIC for employees earning up to a notified wage ceiling. Both now operate under the Code on Social Security, 2020.",
-    detail: (<><h4>For contract workers</h4><p>The contractor registers its workers and pays contributions. Principal employers verify this each month, because unpaid dues on their site become their problem.</p><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li><li><Link href="/hris">HR information system</Link></li></ul></>)
+    detail: (<><h4>For contract workers</h4><p>The contractor registers its workers and pays contributions. Principal employers verify this each month, because unpaid dues on their site become their problem.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li><li><Link href="https://www.iddion.com/hris">HR information system</Link></li></ul></>)
   },
   {
     id: "principal-employer-vs-contractor", cat: "parties",
@@ -374,7 +375,7 @@ const TERMS: TermData[] = [
     heading: "Principal employer vs contractor", alias: "Also called: Contractor",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "A principal employer is the owner or occupier of the establishment where contract labour works; a contractor is the person or firm that supplies or engages that labour. The contractor is the direct employer of contract workers, but the principal employer carries legal duties for them.",
-    detail: (<><h4>The contractor</h4><ul><li>Needs a licence when it employs 50 or more contract workers (Form XXI on Shram Suvidha Portal).</li><li>The licence (Form XXII) is backed by a bank guarantee of ₹1,000 per worker and caps headcount.</li></ul><h4>The principal employer</h4><ul><li>Responsible for toilets, drinking water, first aid, canteen and crèche where contract labour works.</li><li>If the contractor fails to pay minimum wages, the principal employer must pay and can recover from the contractor.</li></ul><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>The contractor</h4><ul><li>Needs a licence when it employs 50 or more contract workers (Form XXI on Shram Suvidha Portal).</li><li>The licence (Form XXII) is backed by a bank guarantee of ₹1,000 per worker and caps headcount.</li></ul><h4>The principal employer</h4><ul><li>Responsible for toilets, drinking water, first aid, canteen and crèche where contract labour works.</li><li>If the contractor fails to pay minimum wages, the principal employer must pay and can recover from the contractor.</li></ul><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "rd-service", cat: "access",
@@ -390,7 +391,7 @@ const TERMS: TermData[] = [
     heading: "Shram Suvidha Portal", alias: "Also called: Unified Shram Suvidha Portal, USSP",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "The Shram Suvidha Portal is the Ministry of Labour and Employment's online platform for labour-law registration, returns and inspections. Under the OSH Code it is where establishments register, contractors apply for licences and employers file returns, each identified by a Labour Identification Number (LIN).",
-    detail: (<><h4>In plain terms</h4><p>The portal brings together compliance for the Chief Labour Commissioner, DGMS, ESIC and EPFO. Under the OSH Central Rules, an establishment applies for registration in Form I. Contractors apply for licences in Form XXI.</p><h4>Related on InOps</h4><ul><li><Link href="/services/clra-compliance-audit">CLRA compliance audit</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>The portal brings together compliance for the Chief Labour Commissioner, DGMS, ESIC and EPFO. Under the OSH Central Rules, an establishment applies for registration in Form I. Contractors apply for licences in Form XXI.</p><h4>Related on InOps</h4><ul><li><Link href="/services/clra-compliance-audit">CLRA compliance audit</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "turnstile-access-control", cat: "access",
@@ -406,7 +407,7 @@ const TERMS: TermData[] = [
     heading: "UAN (Universal Account Number)", alias: "Also called: PF UAN",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "A UAN (Universal Account Number) is the 12-digit number EPFO gives each provident fund member, which stays the same across every job they hold. Employers report contributions against the UAN in the monthly ECR.",
-    detail: (<><h4>In plain terms</h4><p>ECR is UAN-based: an employee without a UAN cannot be included. Contract workers often move between contractors at the same plant — a single UAN keeps their PF in one account instead of several.</p><h4>Related on InOps</h4><ul><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>ECR is UAN-based: an employee without a UAN cannot be included. Contract workers often move between contractors at the same plant — a single UAN keeps their PF in one account instead of several.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
   {
     id: "visitor-management", cat: "access",
@@ -422,7 +423,7 @@ const TERMS: TermData[] = [
     heading: "Wages (Labour Codes definition)", alias: "Also called: Definition of wages, 50% wage rule, Section 2(y)",
     statusClass: "gl-s-current", statusLabel: "Current law",
     answer: "Under the Labour Codes, \"wages\" has a single definition (Section 2(y) of the Code on Wages, 2019): broadly basic pay, dearness allowance and retaining allowance. If the excluded items together exceed 50% of total remuneration, the excess is added back and treated as wages.",
-    detail: (<><h4>In plain terms</h4><p>The 50% rule caps the exclusions — it does not require basic pay to be exactly 50% of CTC, a common misreading. Because PF, ESI coverage and gratuity are worked out on wages, the definition can change contributions and payouts.</p><h4>Related on InOps</h4><ul><li><Link href="/hris">HR information system</Link></li><li><Link href="/contract-labour-management">Contract labour management</Link></li></ul></>)
+    detail: (<><h4>In plain terms</h4><p>The 50% rule caps the exclusions — it does not require basic pay to be exactly 50% of CTC, a common misreading. Because PF, ESI coverage and gratuity are worked out on wages, the definition can change contributions and payouts.</p><h4>Related on InOps</h4><ul><li><Link href="https://www.iddion.com/hris">HR information system</Link></li><li><Link href="https://www.iddion.com/clms">Contract labour management</Link></li></ul></>)
   },
 ];
 

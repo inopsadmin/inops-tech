@@ -1,14 +1,17 @@
+import { BGV_ON_SAMBAL, BGV_URL, GATE_BGV_URL } from "@/app/lib/bgvRouting";
 import Link from "next/link";
 
 const services = [
   {
     n: "01",
     label: "Background Verification",
-    href: "/services/background-verification",
-    productLink: { href: "https://iddion.com/clms/iddion-regx-modules/background-verification", label: "BGV enforcement module in InOps CLMS →" },
+    href: BGV_URL,
+    productLink: { href: GATE_BGV_URL, label: BGV_ON_SAMBAL ? "Gate-enforced BGV: Iddion RegX module →" : "BGV enforcement module in InOps CLMS →" },
     tag: "Identity & Screening",
-    desc: "Aadhaar-linked identity, criminal records, employment history, and address checks for contract and industrial workers — verified before they reach your gate.",
-    outcomes: ["Ghost employee detection", "Gate-enforced BGV status", "Audit-ready reports"],
+    desc: BGV_ON_SAMBAL
+      ? "Standalone verification for frontline workers is handled on Sambal. Software that blocks unverified workers at the gate is part of Iddion RegX."
+      : "Aadhaar-linked identity, criminal records, employment history, and address checks for contract and industrial workers — verified before they reach your gate.",
+    outcomes: BGV_ON_SAMBAL ? [] : ["Ghost employee detection", "Gate-enforced BGV status", "Audit-ready reports"],
     icon: (
       <>
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
@@ -51,31 +54,14 @@ const services = [
   {
     n: "04",
     label: "CLRA Compliance Audit",
-    href: "/services/clra-compliance-audit",
-    productLink: { href: "/contract-labour-management", label: "InOps CLMS — ongoing CLRA compliance →" },
+    href: "https://www.iddion.com/risk-check",
+    productLink: { href: "https://www.iddion.com/clms", label: "InOps CLMS — ongoing CLRA compliance →" },
     tag: "Statutory Compliance",
     desc: "End-to-end CLRA compliance audit covering contractor licence validity, statutory register accuracy, Form V/XIII checks, and principal-employer liability exposure.",
     outcomes: ["Licence & Form V checks", "Register accuracy audit", "Principal-employer liability review"],
     icon: (
       <>
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </>
-    ),
-  },
-  {
-    n: "05",
-    label: "Industrial Manpower Supply",
-    href: "/services/industrial-manpower-supply",
-    productLink: { href: "/contract-labour-management", label: "InOps CLMS — contractor workforce management →" },
-    tag: "Workforce Supply",
-    desc: "Verified, trained, and compliance-ready contract workers for manufacturing, logistics, and industrial operations — deployed with full documentation and gate-ready status.",
-    outcomes: ["Pre-verified workforce", "Compliance-ready deployment", "Statutory documentation included"],
-    icon: (
-      <>
-        <circle cx="9" cy="7" r="3" />
-        <path d="M3.5 19c0-3 2.5-5.4 5.5-5.4s5.5 2.4 5.5 5.4" />
-        <circle cx="17" cy="8" r="2.3" />
-        <path d="M14.7 13.8c2.6.2 4.8 2.4 4.8 5.2" />
       </>
     ),
   },
@@ -119,7 +105,7 @@ export default function ServicesPage() {
                 for Indian Industry
               </h1>
               <p className="mt-6 text-[15.5px] leading-[1.75] text-white/60 max-w-[480px]">
-                InOps provides five workforce compliance services for industrial sites in India: worker background verification, biometric device AMC, biometric database audits, CLRA compliance audits and industrial manpower supply. Each is built for multi-site, contractor-heavy plants and can run with the InOps CLMS platform or on its own.
+                InOps provides four workforce compliance services for industrial sites in India: worker background verification, biometric device AMC, biometric database audits and CLRA compliance audits. Each is built for multi-site, contractor-heavy plants and can run with the InOps CLMS platform or on its own.
               </p>
 
               {/* CTA row */}
@@ -175,7 +161,7 @@ export default function ServicesPage() {
           {/* Bottom stat bar — sits on the section edge */}
           <div className="border-t border-white/[0.08] grid grid-cols-2 md:grid-cols-4">
             {[
-              { val: "5", label: "Compliance Services" },
+              { val: "4", label: "Compliance Services" },
               { val: "Pan-India", label: "Deployment Coverage" },
               { val: "10+", label: "Industries Served" },
               { val: "End-to-end", label: "Screening to Gate" },
@@ -200,7 +186,7 @@ export default function ServicesPage() {
               </h2>
             </div>
             <p className="text-[14.5px] leading-[1.65] text-[#667588] max-w-[380px] md:text-right md:justify-self-end">
-              Five specialised services, each deployable independently or as an integrated compliance stack.
+              Four specialised services, each deployable independently or as an integrated compliance stack.
             </p>
           </div>
 
@@ -219,7 +205,7 @@ export default function ServicesPage() {
               <div className="relative z-[2] p-8 flex flex-col h-full justify-between">
                 <div>
                   <div className="flex items-start justify-between mb-8">
-                    <div className="text-[11px] font-extrabold tracking-[0.14em] text-white/40 font-mono">{services[0].n} / 05</div>
+                    <div className="text-[11px] font-extrabold tracking-[0.14em] text-white/40 font-mono">{services[0].n} / 04</div>
                     <div className="w-11 h-11 rounded-[11px] bg-white/[0.14] border border-white/20 flex items-center justify-center">
                       <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{services[0].icon}</svg>
                     </div>
@@ -280,8 +266,8 @@ export default function ServicesPage() {
             </Link>
           </div>
 
-          {/* Row 2 — three equal cards (services 03, 04, 05) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {/* Row 2 — two equal cards (services 03, 04) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {services.slice(2).map((svc) => (
               <Link
                 key={svc.href}
@@ -395,12 +381,12 @@ export default function ServicesPage() {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             mainEntity: [
-              { "@type": "Question", name: "What compliance services does InOps offer for industrial enterprises?", acceptedAnswer: { "@type": "Answer", text: "InOps offers five services: Background Verification (BGV) for contract workers, Biometric AMC for hardware lifecycle management, Biometric Database Audit for ghost-employee detection, CLRA Compliance Audit for statutory register accuracy, and Industrial Manpower Supply of pre-verified contract workers. Each can be deployed independently or as an integrated compliance stack." } },
-              { "@type": "Question", name: "Are InOps compliance services available across multiple plant locations?", acceptedAnswer: { "@type": "Answer", text: "Yes. All five services are designed for multi-site, multi-plant deployments under a single contract and SLA. InOps operates across pan-India industrial sites — manufacturing, logistics, FMCG, and construction — with consistent standards at every location." } },
+              { "@type": "Question", name: "What compliance services does InOps offer for industrial enterprises?", acceptedAnswer: { "@type": "Answer", text: "InOps offers four services: Background Verification (BGV) for contract workers, Biometric AMC for hardware lifecycle management, Biometric Database Audit for ghost-employee detection, and CLRA Compliance Audit for statutory register accuracy. Each can be deployed independently or as an integrated compliance stack." } },
+              { "@type": "Question", name: "Are InOps compliance services available across multiple plant locations?", acceptedAnswer: { "@type": "Answer", text: "Yes. All four services are designed for multi-site, multi-plant deployments under a single contract and SLA. InOps operates across pan-India industrial sites — manufacturing, logistics, FMCG, and construction — with consistent standards at every location." } },
               { "@type": "Question", name: "What is the difference between a CLRA Compliance Audit and the InOps CLMS software?", acceptedAnswer: { "@type": "Answer", text: "A CLRA Compliance Audit is a one-time or periodic professional service — InOps consultants review your contractor registers, Form V/XIII, licence validity, and principal-employer exposure, and deliver a gap report. InOps CLMS (Contract Labour Management System) is the software product that automates ongoing CLRA compliance: live contractor registers, automated challan reconciliation, and gate-enforced statutory checks every day. The audit identifies gaps; the software prevents them from recurring." } },
-              { "@type": "Question", name: "How quickly can InOps deploy services for a new site?", acceptedAnswer: { "@type": "Answer", text: "On-ground operations typically begin within days of engagement for service contracts (BGV, manpower supply). Biometric AMC engagements include a fleet survey and scheduling within the first week. Audit engagements are scoped and kicked off within 5–7 business days. Software-integrated deployments (CLMS, HRIS) take 4–6 weeks for a single site." } },
-              { "@type": "Question", name: "Does InOps conduct background verification for contract workers, not just permanent employees?", acceptedAnswer: { "@type": "Answer", text: "Yes — contract and casual workers are the primary ICP. InOps BGV covers Aadhaar-linked identity, criminal records, employment history, and address verification specifically for high-turnover contract labour environments. Results are gate-enforced: workers who fail verification are flagged and blocked at the biometric terminal before entering the site." } },
-              { "@type": "Question", name: "How do the five services work together as an integrated compliance stack?", acceptedAnswer: { "@type": "Answer", text: "BGV status flows directly into gate-blocking rules managed by InOps CLMS — a worker who fails verification is denied entry. The Biometric Database Audit cleans the enrollment records that attendance and payroll depend on. Biometric AMC keeps the hardware that runs those checks online and SLA-backed. The CLRA Audit validates the statutory registers that CLMS populates automatically. Industrial Manpower Supply delivers workers who arrive already BGV-cleared and documentation-complete. Each service strengthens the others." } },
+              { "@type": "Question", name: "How quickly can InOps deploy services for a new site?", acceptedAnswer: { "@type": "Answer", text: "On-ground operations typically begin within days of engagement for service contracts (BGV). Biometric AMC engagements include a fleet survey and scheduling within the first week. Audit engagements are scoped and kicked off within 5–7 business days. Software-integrated deployments (CLMS, HRIS) take 4–6 weeks for a single site." } },
+              ...(BGV_ON_SAMBAL ? [] : [{ "@type": "Question", name: "Does InOps conduct background verification for contract workers, not just permanent employees?", acceptedAnswer: { "@type": "Answer", text: "Yes — contract and casual workers are the primary ICP. InOps BGV covers Aadhaar-linked identity, criminal records, employment history, and address verification specifically for high-turnover contract labour environments. Results are gate-enforced: workers who fail verification are flagged and blocked at the biometric terminal before entering the site." } }]),
+              { "@type": "Question", name: "How do the four services work together as an integrated compliance stack?", acceptedAnswer: { "@type": "Answer", text: "BGV status flows directly into gate-blocking rules managed by InOps CLMS — a worker who fails verification is denied entry. The Biometric Database Audit cleans the enrollment records that attendance and payroll depend on. Biometric AMC keeps the hardware that runs those checks online and SLA-backed. The CLRA Audit validates the statutory registers that CLMS populates automatically. Each service strengthens the others." } },
             ],
           }),
         }}
@@ -415,18 +401,18 @@ export default function ServicesPage() {
               </h2>
             </div>
             <p className="text-[14.5px] leading-[1.65] text-[#667588] max-w-[380px] md:text-right md:justify-self-end">
-              Questions about our services, multi-site deployment, CLRA vs. CLMS, and how the five services work together.
+              Questions about our services, multi-site deployment, CLRA vs. CLMS, and how the four services work together.
             </p>
           </div>
           <div className="divide-y divide-[#e6eaee] border border-[#e6eaee] rounded-2xl overflow-hidden">
             {[
               {
                 q: "What compliance services does InOps offer for industrial enterprises?",
-                a: "InOps offers five services: Background Verification (BGV) for contract workers, Biometric AMC for hardware lifecycle management, Biometric Database Audit for ghost-employee detection, CLRA Compliance Audit for statutory register accuracy, and Industrial Manpower Supply of pre-verified contract workers. Each can be deployed independently or as an integrated compliance stack.",
+                a: "InOps offers four services: Background Verification (BGV) for contract workers, Biometric AMC for hardware lifecycle management, Biometric Database Audit for ghost-employee detection, and CLRA Compliance Audit for statutory register accuracy. Each can be deployed independently or as an integrated compliance stack.",
               },
               {
                 q: "Are InOps compliance services available across multiple plant locations?",
-                a: "Yes. All five services are designed for multi-site, multi-plant deployments under a single contract and SLA. InOps operates across pan-India industrial sites — manufacturing, logistics, FMCG, and construction — with consistent standards at every location.",
+                a: "Yes. All four services are designed for multi-site, multi-plant deployments under a single contract and SLA. InOps operates across pan-India industrial sites — manufacturing, logistics, FMCG, and construction — with consistent standards at every location.",
               },
               {
                 q: "What is the difference between a CLRA Compliance Audit and the InOps CLMS software?",
@@ -434,15 +420,15 @@ export default function ServicesPage() {
               },
               {
                 q: "How quickly can InOps deploy services for a new site?",
-                a: "On-ground operations typically begin within days of engagement for service contracts (BGV, manpower supply). Biometric AMC engagements include a fleet survey and scheduling within the first week. Audit engagements are scoped and kicked off within 5–7 business days. Software-integrated deployments (CLMS, HRIS) take 4–6 weeks for a single site.",
+                a: "On-ground operations typically begin within days of engagement for service contracts (BGV). Biometric AMC engagements include a fleet survey and scheduling within the first week. Audit engagements are scoped and kicked off within 5–7 business days. Software-integrated deployments (CLMS, HRIS) take 4–6 weeks for a single site.",
               },
-              {
+              ...(BGV_ON_SAMBAL ? [] : [{
                 q: "Does InOps conduct background verification for contract workers, not just permanent employees?",
                 a: "Yes — contract and casual workers are the primary ICP. InOps BGV covers Aadhaar-linked identity, criminal records, employment history, and address verification specifically for high-turnover contract labour environments. Results are gate-enforced: workers who fail verification are flagged and blocked at the biometric terminal before entering the site.",
-              },
+              }]),
               {
-                q: "How do the five services work together as an integrated compliance stack?",
-                a: "BGV status flows directly into gate-blocking rules managed by InOps CLMS — a worker who fails verification is denied entry. The Biometric Database Audit cleans the enrollment records that attendance and payroll depend on. Biometric AMC keeps the hardware that runs those checks online and SLA-backed. The CLRA Audit validates the statutory registers that CLMS populates automatically. Industrial Manpower Supply delivers workers who arrive already BGV-cleared and documentation-complete. Each service strengthens the others.",
+                q: "How do the four services work together as an integrated compliance stack?",
+                a: "BGV status flows directly into gate-blocking rules managed by InOps CLMS — a worker who fails verification is denied entry. The Biometric Database Audit cleans the enrollment records that attendance and payroll depend on. Biometric AMC keeps the hardware that runs those checks online and SLA-backed. The CLRA Audit validates the statutory registers that CLMS populates automatically. Each service strengthens the others.",
               },
             ].map(({ q, a }, index) => (
               <details key={q} className="group bg-white px-7 py-5 open:bg-[#f8fafc]">

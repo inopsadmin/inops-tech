@@ -16,7 +16,7 @@
   --inops-blue: #1d5fbf;
   --inops-navy: #0f2f57;
   --inops-slate: #6b7280;
-  --home-nav-offset: 4.5rem;
+  --home-nav-offset: 6.5rem;
   --premium-card-radius: 1.5rem;
   --premium-icon-radius: 0.9rem;
   --premium-shadow: 0 16px 44px -30px rgb(15 23 42 / 0.34);
@@ -42,7 +42,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 7rem;
   font-size: 16px;
   margin: 0;
   padding: 0;

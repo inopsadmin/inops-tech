@@ -1,4 +1,6 @@
-﻿export type BlogPostSection = {
+import { MOVED_BLOG_SLUGS, movedBlogUrl } from "./blogMigration";
+
+export type BlogPostSection = {
   heading?: string;
   subheading?: string;
   paragraphs: string[];
@@ -116,7 +118,7 @@ export const blogPosts: BlogPost[] = [
           "Limits based on verified attendance keep withdrawals within earned wages",
         ],
         ctaLabel: "Want to see the model in detail? Talk to us",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -279,7 +281,7 @@ export const blogPosts: BlogPost[] = [
           "Workers with access to fair credit are less exposed to moneylenders and the stress that follows. Employers with good attendance data, such as from biometric systems and a CLMS, are well placed to support this.",
         ],
         ctaLabel: "Your attendance data can do more for workers — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -357,7 +359,7 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         ctaLabel: "Offer a safe, earned-wage option first — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -425,7 +427,7 @@ export const blogPosts: BlogPost[] = [
           "Track the share of workers who return within 15 and 30 days after the festival. Compare EWA users with non-users. Use your own data to judge the effect.",
         ],
         ctaLabel: "Bring more workers back after every festival — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -497,7 +499,7 @@ export const blogPosts: BlogPost[] = [
           "Train supervisors. They should point workers to EWA rather than handling cash advances.",
         ],
         ctaLabel: "Help your workers through every high-need month — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -573,7 +575,7 @@ export const blogPosts: BlogPost[] = [
           "Watch for exits. Track who returns after the festival.",
         ],
         ctaLabel: "Make this festival season debt-free for your workers — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -649,7 +651,7 @@ export const blogPosts: BlogPost[] = [
           "Safety tips. Remind workers never to share their OTP or app access.",
         ],
         ctaLabel: "Support the migrant workers who keep your sites running — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -722,7 +724,7 @@ export const blogPosts: BlogPost[] = [
           "Advance requests to agencies and supervisors",
         ],
         ctaLabel: "Keep your warehouse workforce through every peak — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -795,7 +797,7 @@ export const blogPosts: BlogPost[] = [
           "Start with one large client site with reliable attendance capture. Expand across sites once the payroll deduction process runs smoothly.",
         ],
         ctaLabel: "Run a security or FM workforce? Talk to us about Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -899,7 +901,7 @@ export const blogPosts: BlogPost[] = [
           "Worker feedback collected",
         ],
         ctaLabel: "Start a Salary++ pilot this month — talk to us",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1133,7 +1135,7 @@ export const blogPosts: BlogPost[] = [
           "A modern experience that helps hiring and retention",
         ],
         ctaLabel: "Give workers one place for attendance, pay and wage access — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1214,7 +1216,7 @@ export const blogPosts: BlogPost[] = [
           "Review after two cycles. Check disputes, deductions and worker feedback.",
         ],
         ctaLabel: "Make every advance at your site traceable — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1252,7 +1254,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Why contract labour needs a different model",
         paragraphs: [
-          'The principal employer\'s <a href="/contract-labour-management" class="text-blue-600 underline">contract labour management system (CLMS)</a> is the source of verified attendance data — which is why EWA for contract workers depends on the same gate records that drive payroll and compliance.',
+          'The principal employer\'s <a href="https://www.iddion.com/clms" class="text-blue-600 underline">contract labour management system (CLMS)</a> is the source of verified attendance data — which is why EWA for contract workers depends on the same gate records that drive payroll and compliance.',
         ],
         list: [
           "Payroll sits with the contractor. The principal employer does not pay contract workers directly.",
@@ -1301,7 +1303,7 @@ export const blogPosts: BlogPost[] = [
           "Start with one or two contractors who already have clean payroll processes. Run two cycles, then add more contractors.",
         ],
         ctaLabel: "Bring EWA to your contract workforce — talk to us about Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1365,7 +1367,7 @@ export const blogPosts: BlogPost[] = [
           "Fill the gaps yourself. Government schemes cover health and social security. Day-to-day cash flow, the most immediate stress for gig workers, is not covered. Earned Wage Access fills that gap.",
         ],
         ctaLabel: "Give gig workers support they feel every week — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1440,7 +1442,7 @@ export const blogPosts: BlogPost[] = [
           "The law focuses on social security through a state fund. Platforms can add their own measures, such as transparent earnings and Earned Wage Access. These address the day-to-day financial stress that a welfare fund does not.",
         ],
         ctaLabel: "Strengthen worker welfare beyond compliance — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1524,7 +1526,7 @@ export const blogPosts: BlogPost[] = [
           "Technology providers connect the data securely and show workers clear information.",
         ],
         ctaLabel: "Offer workers a responsible alternative to costly loans — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1591,7 +1593,7 @@ export const blogPosts: BlogPost[] = [
           "Transparent earnings reduce grievances, industrial relations issues and audit risk. When workers trust the numbers, they are more likely to stay.",
         ],
         ctaLabel: "Build trust through transparent pay — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1680,7 +1682,7 @@ export const blogPosts: BlogPost[] = [
           "Start with layers 1 and 2. They are fully within the employer's control and show results in weeks. Add insurance and savings as the next step.",
         ],
         ctaLabel: "Start with layer 2 — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1781,7 +1783,7 @@ export const blogPosts: BlogPost[] = [
           "Fix the broken basics first, then add new benefits.",
         ],
         ctaLabel: "Add Earned Wage Access to your benefits — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1868,7 +1870,7 @@ export const blogPosts: BlogPost[] = [
           "A stronger employer brand for hiring",
         ],
         ctaLabel: "Run a measurable Salary++ pilot at one site — talk to us",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -1945,7 +1947,7 @@ export const blogPosts: BlogPost[] = [
           "Tie financial wellness to the numbers leadership already watches: attrition, absenteeism and hiring cost. Show the trend before and after a change such as introducing EWA.",
         ],
         ctaLabel: "Make financial wellness measurable — see how Salary++ helps",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2019,7 +2021,7 @@ export const blogPosts: BlogPost[] = [
           "Communicate simply. Explain how it works, what it costs and how it is recovered.",
         ],
         ctaLabel: "Give shop-floor workers the flexibility they can actually use — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2086,7 +2088,7 @@ export const blogPosts: BlogPost[] = [
           "For contract workers, the experience is shaped largely by the contractor. A principal employer can still set standards: timely wage payment, correct statutory deductions and access to benefits like EWA. Making EWA available to contract workers through a CLMS shows workers that the site cares about them, not only the contractor.",
         ],
         ctaLabel: "Offer a benefit your workers will feel from day one — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2178,7 +2180,7 @@ export const blogPosts: BlogPost[] = [
           "More active hours, because cash shortages no longer stop work.",
         ],
         ctaLabel: "Help your workers fund every shift — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2265,7 +2267,7 @@ export const blogPosts: BlogPost[] = [
           "Add EWA to close the gap instead of shortening the cycle.",
         ],
         ctaLabel: "Keep your payroll cycle and give workers flexibility — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2346,7 +2348,7 @@ export const blogPosts: BlogPost[] = [
           "The amount is adjusted against the 15-day payout.",
         ],
         ctaLabel: "Close the 15-day gap for your workforce — talk to us about Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2422,7 +2424,7 @@ export const blogPosts: BlogPost[] = [
           "Industries like electronics assembly and garments depend heavily on women workers. Retaining them reduces hiring and training costs. Financial security is one of the most practical ways to support retention.",
         ],
         ctaLabel: "Give women in your workforce more control over their earnings — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2494,7 +2496,7 @@ export const blogPosts: BlogPost[] = [
           "Help with bank accounts. Some workers need help linking or updating a bank account.",
         ],
         ctaLabel: "Expanding into smaller cities? See how Salary++ supports your workforce",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2567,7 +2569,7 @@ export const blogPosts: BlogPost[] = [
           "Hold a registration drive for government welfare portals.",
         ],
         ctaLabel: "Add financial security to flexible work — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2638,7 +2640,7 @@ export const blogPosts: BlogPost[] = [
           "Run short surveys in the workers' language. Ask about pay, safety, app issues and how they are treated. Act on the top issues and tell workers what changed.",
         ],
         ctaLabel: "Build a workforce that stays through every season — see Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2725,7 +2727,7 @@ export const blogPosts: BlogPost[] = [
           ],
         },
         ctaLabel: "Improve early retention and earnings trust with Salary++ — learn more",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2810,7 +2812,7 @@ export const blogPosts: BlogPost[] = [
           "Guidance on spotting unsafe loan apps",
         ],
         ctaLabel: "Help your workers stay out of the debt cycle — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2898,7 +2900,7 @@ export const blogPosts: BlogPost[] = [
           "Keep the withdrawal limit simple and predictable",
         ],
         ctaLabel: "Keep your riders on the road — start a Salary++ pilot",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -2993,7 +2995,7 @@ export const blogPosts: BlogPost[] = [
           "Ride-hailing and bike-taxi fleet operators",
         ],
         ctaLabel: "Run a delivery or logistics fleet? Talk to us about Salary++ for riders",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -3064,7 +3066,7 @@ export const blogPosts: BlogPost[] = [
           "Usage guidance. A short note on using EWA for real needs, not every small purchase.",
         ],
         ctaLabel: "Give your workforce early access to their earnings — start a Salary++ pilot",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -3157,7 +3159,7 @@ export const blogPosts: BlogPost[] = [
           "Contractors carry the heaviest advance burden, because they deal with workers directly and pay them from their own cash flow. Routing advances through an EWA programme takes this off the contractor's books. It also gives the principal employer a clear record.",
         ],
         ctaLabel: "Stop funding advances from your own cash — see how Salary++ works",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -3238,7 +3240,7 @@ export const blogPosts: BlogPost[] = [
           "For regular, small, short-term needs, EWA is the cleanest option. It is tied to work already done, recovered automatically, and needs no employer cash. Formal salary advances still have a place for large one-off needs, under a written policy. The aim is to give workers a better option than an unregulated loan app.",
         ],
         ctaLabel: "Replace informal advances with a structured EWA benefit — explore Salary++",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -3339,7 +3341,7 @@ export const blogPosts: BlogPost[] = [
           "How is worker data stored and protected?",
         ],
         ctaLabel: "See how Salary++ works for your workforce — talk to us about a pilot",
-        ctaHref: "/earned-wage-access",
+        ctaHref: "https://www.sambal.work/salary-plus-plus",
       },
     ],
     faqs: [
@@ -3817,7 +3819,7 @@ export const blogPosts: BlogPost[] = [
     {
       "heading": "Attendance Software vs. CLMS vs. HRIS: What's the Difference?",
       "paragraphs": [
-        "Three product categories overlap in this space, and buyers often conflate them. The table below shows where each starts and stops — which matters because an HRMS vendor adding a \"contractor module\" is solving a different problem than a purpose-built <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">contract labour management system</a>."
+        "Three product categories overlap in this space, and buyers often conflate them. The table below shows where each starts and stops — which matters because an HRMS vendor adding a \"contractor module\" is solving a different problem than a purpose-built <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">contract labour management system</a>."
       ],
       "table": {
         "headers": ["", "Attendance software", "CLMS", "HRIS / HRMS"],
@@ -3847,7 +3849,7 @@ export const blogPosts: BlogPost[] = [
     {
       "heading": "Evaluation checklist",
       "paragraphs": [
-        "See also: <a href=\"/blog/what-is-contract-labour-management-system\" class=\"text-blue-600 underline\">What is a Contract Labour Management System (CLMS)?</a> explains how CLMS extends beyond attendance into CLRA compliance, contractor management and payroll — and <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Contract labour management system (CLMS) software</a> covers the broader workforce management stack for Indian manufacturers."
+        "See also: <a href=\"/blog/what-is-contract-labour-management-system\" class=\"text-blue-600 underline\">What is a Contract Labour Management System (CLMS)?</a> explains how CLMS extends beyond attendance into CLRA compliance, contractor management and payroll — and <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Contract labour management system (CLMS) software</a> covers the broader workforce management stack for Indian manufacturers."
       ],
       "list": [
         "Does it handle rotating and overlapping shifts, not just fixed hours?",
@@ -4047,7 +4049,7 @@ export const blogPosts: BlogPost[] = [
       "heading": "What happens when a licence lapses",
       "paragraphs": [
         "A lapsed CLRA licence means every worker that contractor deploys is, from that point, unlicensed labour on the principal employer's premises. The practical response is to block further gate entry for that contractor's workers until the licence is renewed and verified — which requires the licence status to be checked at the gate, not just filed away in a folder. The rules governing <a href=\"/blog/factory-gate-entry-rules-contract-workers\" class=\"text-blue-600 underline\">factory gate entry for contract workers</a> explain what that gate check should actually include.",
-        "Related reading: <a href=\"/blog/what-is-contract-labour-management-system\" class=\"text-blue-600 underline\">What is a Contract Labour Management System (CLMS)?</a> covers how a CLMS automates the licence tracking, register maintenance and principal-employer obligations described in this guide. For the purpose-built <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">CLMS software</a> that implements these controls in Indian manufacturing, see Iddion RegX. <a href=\"/blog/factory-gate-entry-rules-contract-workers\" class=\"text-blue-600 underline\">Factory Gate Entry Rules for Contract Workers</a> covers what the gate itself should enforce when a contractor's status changes."
+        "Related reading: <a href=\"/blog/what-is-contract-labour-management-system\" class=\"text-blue-600 underline\">What is a Contract Labour Management System (CLMS)?</a> covers how a CLMS automates the licence tracking, register maintenance and principal-employer obligations described in this guide. For the purpose-built <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">CLMS software</a> that implements these controls in Indian manufacturing, see Iddion RegX. <a href=\"/blog/factory-gate-entry-rules-contract-workers\" class=\"text-blue-600 underline\">Factory Gate Entry Rules for Contract Workers</a> covers what the gate itself should enforce when a contractor's status changes."
       ]
     }
   ],
@@ -4297,7 +4299,7 @@ export const blogPosts: BlogPost[] = [
       "heading": "Permanent vs contract workforces on one system",
       "paragraphs": [
         "Permanent employees and contract workers require different data models even when they share the same site: a permanent employee's record centres on the direct employment relationship, while a contract worker's record has to carry contractor attribution, licence status and CLRA-specific compliance data alongside their attendance. A labour management system holds both without collapsing one into the other — which is where systems built only for employees fall short the moment contract labour enters the picture.",
-        "InOps delivers the contract-labour layer through <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX</a> — covering gate compliance, CLRA registers, contractor payroll and CXO-level workforce visibility — unified with permanent workforce attendance on the same platform."
+        "InOps delivers the contract-labour layer through <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX</a> — covering gate compliance, CLRA registers, contractor payroll and CXO-level workforce visibility — unified with permanent workforce attendance on the same platform."
       ]
     },
     {
@@ -4395,12 +4397,12 @@ export const blogPosts: BlogPost[] = [
           "CLMS stands for Contract Labour Management System. It is software that manages contract workers from onboarding to exit: gate passes, biometric attendance, wages, PF/ESI and the statutory contract labour registers. In HR, a CLMS is kept separate from the HRMS because contract workers are employed by the contractor, not the principal employer.",
           "A contract labour management system (CLMS) is software that governs the entire lifecycle of contract workers at an industrial establishment: onboarding and verification, gate entry and compliance enforcement, biometric attendance, statutory registers under the Contract Labour (Regulation &amp; Abolition) Act, contractor payroll, and invoice reconciliation. It exists because contract workers are not employees — they are supplied by third-party contractors, governed by different law, and invisible to the HR systems built for permanent staff.",
           "For a plant running 2,000 contract workers across 30 contractors, this is not a convenience problem. It is the difference between knowing who is on site and hoping the contractor's register is accurate.",
-          'InOps\' CLMS is <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">Iddion RegX</a> — built specifically for Indian manufacturing, infrastructure and defence establishments. Each section of this guide maps to a module in Iddion RegX, from gate compliance and biometric attendance through CLRA registers and contractor payroll.',
+          'InOps\' CLMS is <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">Iddion RegX</a> — built specifically for Indian manufacturing, infrastructure and defence establishments. Each section of this guide maps to a module in Iddion RegX, from gate compliance and biometric attendance through CLRA registers and contractor payroll.',
         ],
       },
       {
         paragraphs: [
-          '<div class="my-2 rounded-xl border border-blue-200 bg-blue-50/60 px-5 py-4"><p class="text-sm font-semibold text-slate-900">Looking for CLMS software for your plant?</p><p class="mt-1.5 text-sm text-slate-600">InOps Iddion RegX is built for Indian manufacturing — gate compliance, CLRA registers, contractor payroll, in one platform.</p><a href="/contract-labour-management" class="mt-3 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-700">See Iddion RegX CLMS software →</a></div>',
+          '<div class="my-2 rounded-xl border border-blue-200 bg-blue-50/60 px-5 py-4"><p class="text-sm font-semibold text-slate-900">Looking for CLMS software for your plant?</p><p class="mt-1.5 text-sm text-slate-600">InOps Iddion RegX is built for Indian manufacturing — gate compliance, CLRA registers, contractor payroll, in one platform.</p><a href="https://www.iddion.com/clms" class="mt-3 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-700">See Iddion RegX CLMS software →</a></div>',
         ],
       },
       {
@@ -4412,7 +4414,7 @@ export const blogPosts: BlogPost[] = [
           "<strong>The compliance surface is different.</strong> Form V and Form XIII registers, contractor licences with headcount caps, weekly-off obligations, statutory remittance evidence — none of this exists in an HRMS.",
           "<strong>The commercial relationship runs through an invoice, not a payslip.</strong> You pay the contractor, who pays the worker. Verifying that invoice against actual attendance is a core CLMS function with no HRMS equivalent.",
           "<strong>Workers move.</strong> The same individual may work under three contractors in a year, across two of your plants. Their identity, verification, and blacklist status need to persist even as the contractor relationship changes.",
-          'Most large plants run both systems. The distinction matters when buying: an HRMS vendor adding a "contractor module" is solving a different problem than a purpose-built <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contract labour management system</a>.',
+          'Most large plants run both systems. The distinction matters when buying: an HRMS vendor adding a "contractor module" is solving a different problem than a purpose-built <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">contract labour management system</a>.',
         ],
       },
       {
@@ -4492,16 +4494,16 @@ export const blogPosts: BlogPost[] = [
           "<strong>Can it block entry, or only report?</strong> Reporting tells you a licence lapsed. Enforcement stops the workers. The gap between the two is where inspection findings live.",
           "<strong>Does it compute payroll from gate data or contractor submissions?</strong> If the contractor's roster is the input, the leakage stays.",
           "<strong>Does worker identity persist across contractors?</strong> If not, a blocked worker returns next month under a different vendor.",
-          'See how <a href="/contract-labour-management" class="text-blue-600 underline">Iddion RegX CLMS</a> handles all three.',
+          'See how <a href="https://www.iddion.com/clms" class="text-blue-600 underline">Iddion RegX CLMS</a> handles all three.',
         ],
       },
       {
         heading: "Where to start",
         paragraphs: [
-          'If you are assessing whether your current process has gaps, a structured review is more useful than a demo. A <a href="/services/clra-compliance-audit" class="underline font-medium hover:opacity-75">CLRA compliance audit</a> scores registers, licences, records and gate enforceability across your sites and tells you where you actually stand — which is usually narrower and more specific than the fear suggests.',
+          'If you are assessing whether your current process has gaps, a structured review is more useful than a demo. A <a href="https://www.iddion.com/risk-check" class="underline font-medium hover:opacity-75">CLRA compliance audit</a> scores registers, licences, records and gate enforceability across your sites and tells you where you actually stand — which is usually narrower and more specific than the fear suggests.',
         ],
         ctaLabel: "Request a CLRA compliance audit",
-        ctaHref: "/services/clra-compliance-audit",
+        ctaHref: "https://www.iddion.com/risk-check",
       },
       {
         heading: "Guides in this cluster",
@@ -4510,12 +4512,12 @@ export const blogPosts: BlogPost[] = [
           '<a href="/blog/factory-gate-entry-rules-contract-workers" class="text-blue-600 underline">Factory gate entry rules for contract workers</a> — the 19 checks that should run before a worker enters, and how to score your own gate.',
           '<a href="/blog/vendor-management-contractors-manufacturing" class="text-blue-600 underline">Vendor management for contractors in manufacturing</a> — licences, document currency, headcount caps and principal-employer liability.',
           '<a href="/blog/clra-compliance-checklist-india-2026" class="text-blue-600 underline">CLRA compliance checklist</a> — the full register, licence and statutory-return checklist for a principal employer.',
-          '<a href="/contract-labour-management" class="text-blue-600 underline">Contract labour management system (CLMS) software</a> — how a CLMS fits into the broader labour management stack covering permanent and contract workers together.',
+          '<a href="https://www.iddion.com/clms" class="text-blue-600 underline">Contract labour management system (CLMS) software</a> — how a CLMS fits into the broader labour management stack covering permanent and contract workers together.',
         ],
       },
       {
         paragraphs: [
-          '<div class="my-2 rounded-xl border border-blue-200 bg-blue-50/60 px-5 py-4"><p class="text-sm font-semibold text-slate-900">Ready to evaluate CLMS software?</p><p class="mt-1.5 text-sm text-slate-600">Iddion RegX covers every capability described in this guide — gate enforcement, CLRA registers, biometric attendance, contractor payroll and invoice reconciliation — purpose-built for Indian manufacturing.</p><a href="/contract-labour-management" class="mt-3 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-700">Explore Iddion RegX →</a></div>',
+          '<div class="my-2 rounded-xl border border-blue-200 bg-blue-50/60 px-5 py-4"><p class="text-sm font-semibold text-slate-900">Ready to evaluate CLMS software?</p><p class="mt-1.5 text-sm text-slate-600">Iddion RegX covers every capability described in this guide — gate enforcement, CLRA registers, biometric attendance, contractor payroll and invoice reconciliation — purpose-built for Indian manufacturing.</p><a href="https://www.iddion.com/clms" class="mt-3 inline-flex text-sm font-semibold text-blue-600 hover:text-blue-700">Explore Iddion RegX →</a></div>',
         ],
       },
       {
@@ -4528,7 +4530,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: "What is the full form of CLMS in HR?",
         answer:
-          'CLMS stands for Contract Labour Management System — the full form used in HR for dedicated <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contract labour management system software</a> built to run contract workers at industrial sites. It is kept separate from an HRMS because contract workers are employed by the contractor, not the principal employer, and require a different compliance and commercial workflow: gate passes, CLRA registers, contractor invoice reconciliation and statutory remittances.',
+          'CLMS stands for Contract Labour Management System — the full form used in HR for dedicated <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">contract labour management system software</a> built to run contract workers at industrial sites. It is kept separate from an HRMS because contract workers are employed by the contractor, not the principal employer, and require a different compliance and commercial workflow: gate passes, CLRA registers, contractor invoice reconciliation and statutory remittances.',
       },
       {
         question: "What does CLMS stand for?",
@@ -4585,7 +4587,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs: [
           'Most factory gates answer one question: is this person who they claim to be? Identity, verified by a card, a fingerprint or a face.',
           'Compliance requires answering nineteen. Whether the contractor supplying this worker holds a valid licence. Whether the establishment is within its permitted headcount. Whether this worker\'s safety induction is still current. Whether their medical fitness certificate has expired. Whether they are cleared for the zone they are heading to, on the shift they are entering, on a day they are legally permitted to work.',
-          'A gate that checks identity alone will admit a correctly-identified worker whose contractor\'s licence lapsed three weeks ago. That is not an attendance problem. It is a compliance failure that an inspector will find in your own records, because your gate created the evidence. This is the compliance layer a purpose-built <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contract labour management system</a> enforces at the barrier — before entry, not after audit.',
+          'A gate that checks identity alone will admit a correctly-identified worker whose contractor\'s licence lapsed three weeks ago. That is not an attendance problem. It is a compliance failure that an inspector will find in your own records, because your gate created the evidence. This is the compliance layer a purpose-built <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">contract labour management system</a> enforces at the barrier — before entry, not after audit.',
           'Below is the full set of checks, grouped by what they protect. Score your own gate against them: for each, ask whether it happens automatically at entry, manually sometimes, or not at all.',
         ],
       },
@@ -4709,11 +4711,11 @@ export const blogPosts: BlogPost[] = [
         heading: "Where the checks come from",
         paragraphs: [
           'Everything above runs on data the plant already has — contractor licences, induction records, medical certificates, verification status — but which normally sits in files nobody consults at 6am when 800 workers arrive in twenty minutes. Automated gate compliance is not new information. It is the existing information, applied at the moment it matters.',
-          'If you want to know how your current gate scores, a <a href="/services/clra-compliance-audit" class="underline font-medium hover:opacity-75">CLRA compliance audit</a> includes gate enforceability as one of its assessment areas — not just whether the records exist, but whether they can stop anyone.',
+          'If you want to know how your current gate scores, a <a href="https://www.iddion.com/risk-check" class="underline font-medium hover:opacity-75">CLRA compliance audit</a> includes gate enforceability as one of its assessment areas — not just whether the records exist, but whether they can stop anyone.',
           'Related guides: <a href="/blog/what-is-contract-labour-management-system" class="underline font-medium hover:opacity-75">What is a Contract Labour Management System (CLMS)?</a> covers how a CLMS automates these 19 checks at the gate — licence tracking, headcount enforcement, register generation and contractor payroll in one system. <a href="/blog/vendor-management-contractors-manufacturing" class="underline font-medium hover:opacity-75">Vendor management for contractors in manufacturing</a> covers the document-currency side: the licences, insurance and remittance evidence that feed checks 1–5 and 16.',
         ],
         ctaLabel: "Request a CLRA compliance audit",
-        ctaHref: "/services/clra-compliance-audit",
+        ctaHref: "https://www.iddion.com/risk-check",
       },
       {
         paragraphs: [
@@ -5427,7 +5429,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "How software automates Form V and Form XIII compliance",
         paragraphs: [
-          '<a href="/contract-labour-management" class="text-blue-600 underline">Iddion RegX CLMS</a> gates gate access on contractor document status. A contractor cannot onboard workers to a site until their CLRA licence is verified in the system, their Form V is generated and digitally acknowledged, and their Form XIII entry is created and current. The system prevents the most common failure mode — deployment before documentation — by design.',
+          '<a href="https://www.iddion.com/clms" class="text-blue-600 underline">Iddion RegX CLMS</a> gates gate access on contractor document status. A contractor cannot onboard workers to a site until their CLRA licence is verified in the system, their Form V is generated and digitally acknowledged, and their Form XIII entry is created and current. The system prevents the most common failure mode — deployment before documentation — by design.',
           "At any point, the principal employer can generate a current Form XIII export for any establishment showing all active and historical workmen records per contractor, ready for an inspector visit. Form V and Form XIII are two of the 12 requirements in the <a href=\"/blog/clra-compliance-checklist-india-2026\" class=\"text-blue-600 underline\">CLRA Compliance Checklist (2026)</a> — see that guide for the full set of principal employer obligations.",
         ],
       },
@@ -5625,7 +5627,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "Contractor attendance tracking software for Indian manufacturing is different from standard HR time-and-attendance tools in one fundamental way: it must handle the legal complexity of the Contract Labour (Regulation & Abolition) Act, 1970. Generic attendance software tracks clock-in and clock-out. A CLMS integrates those records with contractor onboarding, statutory compliance, invoice reconciliation, and audit-ready reporting — because under CLRA, the attendance record is also a compliance record. <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX</a>, InOps' CLMS, is built specifically for this use case in Indian manufacturing.",
+          "Contractor attendance tracking software for Indian manufacturing is different from standard HR time-and-attendance tools in one fundamental way: it must handle the legal complexity of the Contract Labour (Regulation & Abolition) Act, 1970. Generic attendance software tracks clock-in and clock-out. A CLMS integrates those records with contractor onboarding, statutory compliance, invoice reconciliation, and audit-ready reporting — because under CLRA, the attendance record is also a compliance record. <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX</a>, InOps' CLMS, is built specifically for this use case in Indian manufacturing.",
           "The five capabilities below are the minimum bar for contractor attendance software in a multi-contractor manufacturing environment. A system that cannot deliver all five is attendance software — not a CLMS. For organisations evaluating whether they need a dedicated CLMS alongside their existing HRMS, <a href=\"/blog/clms-vs-hrms-difference\" class=\"text-blue-600 underline\">CLMS vs HRMS: Key Differences &amp; Complete Guide</a> sets out the distinction in full.",
         ],
       },
@@ -5675,7 +5677,7 @@ export const blogPosts: BlogPost[] = [
         heading: "What Differentiates InOps CLMS",
         paragraphs: [
           "InOps CLMS was built specifically for Indian manufacturing contractor compliance. Biometric hardware (face terminals, turnstiles, CCTV-based attendance) is manufactured, deployed, and supported by the same team that maintains the CLMS software — eliminating the integration risk that plagues multi-vendor deployments.",
-          "The platform covers the full contractor lifecycle: digital onboarding with background verification, gate access linked to document status, real-time attendance with biometric verification, automated statutory deductions, invoice reconciliation, and CLRA-format reporting. No contractor can begin work until their documents are in order; no invoice can be paid without matching the biometric record. See the full capability set at <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX — Contract Labour Management System</a>.",
+          "The platform covers the full contractor lifecycle: digital onboarding with background verification, gate access linked to document status, real-time attendance with biometric verification, automated statutory deductions, invoice reconciliation, and CLRA-format reporting. No contractor can begin work until their documents are in order; no invoice can be paid without matching the biometric record. See the full capability set at <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX — Contract Labour Management System</a>.",
         ],
       },
     ],
@@ -5722,14 +5724,14 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           "Defence and aerospace manufacturing facilities in India — HAL, DRDO, ISRO, BEL, BHEL, and their contractor ecosystems — operate under stricter access control and attendance compliance requirements than standard commercial manufacturing. Every contractor worker on a defence facility premises must be verified, badged, and their attendance tied to a specific access clearance level. Manual attendance registers and spreadsheet reconciliation are not fit for this environment.",
-          "Defence PSUs operate under two parallel compliance regimes: the Contract Labour (Regulation & Abolition) Act, 1970 (CLRA), which governs contractor worker rights and principal employer liability, and Ministry of Defence / facility-level security protocols, which govern access clearance, zone control, and record retention. A biometric attendance system at a defence site must satisfy both — and most commercial attendance systems are designed for only one. See <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX</a> for how InOps handles both layers at HAL and BMRCL.",
+          "Defence PSUs operate under two parallel compliance regimes: the Contract Labour (Regulation & Abolition) Act, 1970 (CLRA), which governs contractor worker rights and principal employer liability, and Ministry of Defence / facility-level security protocols, which govern access clearance, zone control, and record retention. A biometric attendance system at a defence site must satisfy both — and most commercial attendance systems are designed for only one. See <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX</a> for how InOps handles both layers at HAL and BMRCL.",
         ],
       },
       {
         heading: "CLRA and Principal Employer Obligations for PSU Contractors",
         paragraphs: [
           "PSU principal employers — HAL, BHEL, ISRO, BEL, DRDO and their project offices — are bound by CLRA in the same way as private sector manufacturers. Every contractor deploying workers to a PSU site must hold a valid CLRA licence; the PSU must verify it before deployment. Form V must be issued before work begins. Form XIII must be maintained at the establishment. The 9-day continuous attendance threshold applies. Workers must be paid at or above the applicable minimum wage.",
-          "The difference from the private sector is accountability depth: a CLRA violation at a PSU is a public-sector compliance failure with parliamentary audit implications. PSU compliance officers cannot rely on informal processes — every licence check, headcount verification, and register entry must be documented and retrievable. This is exactly the gap that a CLMS fills: <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX</a> maintains every CLRA register automatically from biometric gate events, audit-ready at any point.",
+          "The difference from the private sector is accountability depth: a CLRA violation at a PSU is a public-sector compliance failure with parliamentary audit implications. PSU compliance officers cannot rely on informal processes — every licence check, headcount verification, and register entry must be documented and retrievable. This is exactly the gap that a CLMS fills: <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX</a> maintains every CLRA register automatically from biometric gate events, audit-ready at any point.",
         ],
       },
       {
@@ -5932,7 +5934,7 @@ export const blogPosts: BlogPost[] = [
         heading: "What the Invoice Reconciliation Workflow Looks Like",
         paragraphs: [
           "In <a href=\"https://iddion.com/clms/iddion-regx-modules/challan-reconciliation\" class=\"text-blue-600 underline\">Iddion RegX invoice reconciliation</a>, the contractor submits their invoice (or it is generated automatically from the attendance data). The CLMS compares the invoice line items against the biometric attendance record, the approved OT log, and the registered worker category for each worker. Every line is verified — not sampled.",
-          "Discrepancies are surfaced as line-item exceptions before the invoice is approved. Finance can see exactly which workers have a mismatch, what the CLMS-calculated amount is versus the invoice amount, and approve, reject, or query each line independently. The days of approving a bulk invoice on trust are replaced by automated reconciliation. For the full platform capability, see <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX — Contract Labour Management System</a>.",
+          "Discrepancies are surfaced as line-item exceptions before the invoice is approved. Finance can see exactly which workers have a mismatch, what the CLMS-calculated amount is versus the invoice amount, and approve, reject, or query each line independently. The days of approving a bulk invoice on trust are replaced by automated reconciliation. For the full platform capability, see <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX — Contract Labour Management System</a>.",
         ],
       },
       {
@@ -5985,7 +5987,7 @@ export const blogPosts: BlogPost[] = [
     sections: [
       {
         paragraphs: [
-          "Earned Wage Access (EWA) for contract workers in India works differently from standard employee EWA because contract workers' earnings depend on verified daily attendance, not a fixed monthly salary. A contract worker who worked 18 days in a month has earned a specific, calculable amount — and <a href=\"/earned-wage-access\" class=\"text-blue-600 underline\">InOps EWA</a> is the only platform that validates disbursements against biometric attendance data from the same system that manages their CLMS record. This makes every EWA withdrawal attributable to verified working days, not self-reported hours.",
+          "Earned Wage Access (EWA) for contract workers in India works differently from standard employee EWA because contract workers' earnings depend on verified daily attendance, not a fixed monthly salary. A contract worker who worked 18 days in a month has earned a specific, calculable amount — and <a href=\"https://www.sambal.work/salary-plus-plus\" class=\"text-blue-600 underline\">InOps EWA</a> is the only platform that validates disbursements against biometric attendance data from the same system that manages their CLMS record. This makes every EWA withdrawal attributable to verified working days, not self-reported hours.",
           "EWA sits directly adjacent to item 6 in the <a href=\"/blog/clra-compliance-checklist-india-2026\" class=\"text-blue-600 underline\">CLRA Compliance Checklist (2026)</a> — minimum wage compliance. When EWA disbursements are grounded in biometric attendance, the principal employer has a real-time view of whether each worker is earning at or above the applicable minimum wage for verified working days, not just at payroll time. For organisations new to CLMS terminology, <a href=\"/blog/clms-vs-hrms-difference\" class=\"text-blue-600 underline\">CLMS vs HRMS: Key Differences &amp; Complete Guide</a> explains how a Contract Labour Management System differs from the HR software already in place.",
         ],
       },
@@ -6110,7 +6112,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Implications for principal employers",
         paragraphs: [
           "The CLRA places joint liability on the principal employer for any contractor compliance failure on their premises. This means the legal and financial consequences of contractor non-compliance — PF arrears, ESI disputes, overtime claims — fall on the factory operator, not the staffing agency.",
-          "The practical response is not more auditing. It is replacing the audit cycle with real-time visibility: live headcount, per-worker deduction tracking, and automated challan generation. <a href=\"/contract-labour-management\" class=\"text-blue-600 underline\">Iddion RegX CLMS</a> was built to make this the default, not an exception — maintaining all CLRA registers live from biometric gate data, alerting before thresholds are crossed, and generating the statutory exports a labour inspector requests within minutes.",
+          "The practical response is not more auditing. It is replacing the audit cycle with real-time visibility: live headcount, per-worker deduction tracking, and automated challan generation. <a href=\"https://www.iddion.com/clms\" class=\"text-blue-600 underline\">Iddion RegX CLMS</a> was built to make this the default, not an exception — maintaining all CLRA registers live from biometric gate data, alerting before thresholds are crossed, and generating the statutory exports a labour inspector requests within minutes.",
         ],
       },
     ],
@@ -6794,7 +6796,7 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           "When this information has to be collected from attendance sheets, gate records, contractor calls or multiple Excel files, there is no single source of truth.",
-          'A modern <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contract labour management system</a> can connect attendance and workforce data to provide real-time visibility across contractors, shifts and sites.',
+          'A modern <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">contract labour management system</a> can connect attendance and workforce data to provide real-time visibility across contractors, shifts and sites.',
           '<strong>How InOps helps:</strong> <a href="https://iddion.com/clms/iddion-regx-modules/attendance-leave" class="underline font-medium hover:opacity-75">Contract Worker Attendance &amp; Leave Management</a> provides real-time workforce visibility, attendance tracking, shift validation and headcount information.',
         ],
       },
@@ -6870,7 +6872,7 @@ export const blogPosts: BlogPost[] = [
         heading: "7. HR Spends More Time Chasing Contractors Than Managing Them",
         paragraphs: [
           'If HR teams regularly have to send messages such as "Please share the updated document," "Please correct the attendance," or "Please confirm who is deployed at the plant," your process is probably too dependent on manual coordination.',
-          'A <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contractor management system</a> can bring contractor information, worker records, documents, attendance and compliance workflows into a structured system. This allows HR and plant teams to spend less time collecting information and more time acting on it.',
+          'A <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">contractor management system</a> can bring contractor information, worker records, documents, attendance and compliance workflows into a structured system. This allows HR and plant teams to spend less time collecting information and more time acting on it.',
         ],
       },
       {
@@ -6898,7 +6900,7 @@ export const blogPosts: BlogPost[] = [
       {
         paragraphs: [
           "At this stage, the requirement is no longer simply contractor tracking — it becomes multi-site contract labour management.",
-          '<strong>How InOps helps:</strong> <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">Iddion RegX Contract Labour Management</a> is designed to manage contract workforce operations across sites, combining contractor management, attendance, gate compliance, wages and compliance workflows in one platform.',
+          '<strong>How InOps helps:</strong> <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">Iddion RegX Contract Labour Management</a> is designed to manage contract workforce operations across sites, combining contractor management, attendance, gate compliance, wages and compliance workflows in one platform.',
         ],
       },
       {
@@ -6936,7 +6938,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         paragraphs: [
-          'This is where a dedicated <a href="/contract-labour-management" class="underline font-medium hover:opacity-75">contract labour management system</a> can create value. Iddion RegX by InOps brings contractor management, attendance and leave, gate compliance, wage and invoice reconciliation and workforce governance into one platform.',
+          'This is where a dedicated <a href="https://www.iddion.com/clms" class="underline font-medium hover:opacity-75">contract labour management system</a> can create value. Iddion RegX by InOps brings contractor management, attendance and leave, gate compliance, wage and invoice reconciliation and workforce governance into one platform.',
           'Less spreadsheet reconciliation. More workforce visibility. Better contractor governance. If you are still working out how a CLMS fits alongside the HR systems you already have, <a href="/blog/clms-vs-hrms-difference" class="underline font-medium hover:opacity-75">CLMS vs HRMS: Key Differences &amp; Complete Guide</a> explains the distinction and when you need both.',
         ],
       },
@@ -6986,7 +6988,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 }
 
 export function getBlogPostHref(slug: string): string {
-  return `/blog/${slug}`;
+  return MOVED_BLOG_SLUGS.includes(slug) ? movedBlogUrl(slug) : `/blog/${slug}`;
 }
 
 export const POSTS_PER_PAGE = 12;
