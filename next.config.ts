@@ -1,7 +1,4 @@
 import type { NextConfig } from "next";
-import { BGV_ON_SAMBAL, BGV_URL, SAMBAL_BGV_URL } from "./app/lib/bgvRouting";
-import { movedPages } from "./app/lib/pageMigration";
-import { EWA_REDIRECTS_ON, MOVED_BLOG_SLUGS, movedBlogUrl } from "./app/lib/blogMigration";
 
 const staticAssetCache = "public, max-age=31536000, immutable";
 
@@ -34,45 +31,6 @@ const nextConfig: NextConfig = {
   experimental: {},
   async redirects() {
     return [
-      // ── Pages moving to iddion.com (DEV-46, DEV-47); each one only when switched on ──
-      ...Object.entries(movedPages)
-        .filter(([, page]) => page.live)
-        .map(([source, page]) => ({ source, destination: page.to, statusCode: 301 as const })),
-
-      // ── CLMS → iddion.com (301) ────────────────────────────────────────
-      // Kept first so www and legacy /clms URLs reach iddion.com in a single hop.
-      { source: "/contract-labour-management", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/clms", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/contract-labour-management/:path+", destination: "https://www.iddion.com/clms/:path+", statusCode: 301 },
-      { source: "/clms/modules/:slug", destination: "https://www.iddion.com/clms/iddion-regx-modules/:slug", statusCode: 301 },
-      { source: "/clms/:path+", destination: "https://www.iddion.com/clms/:path+", statusCode: 301 },
-      // Deploy only after https://www.iddion.com/pricing is live.
-      { source: "/clms-pricing", destination: "https://www.iddion.com/pricing", statusCode: 301 },
-      // Deploy only after https://www.iddion.com/worker-app is live.
-      { source: "/mobile-app-attendance", destination: "https://www.iddion.com/worker-app", statusCode: 301 },
-      // EWA category hub → sambal.work (301), off with the EWA posts (DEV-08)
-      ...(EWA_REDIRECTS_ON ? [{ source: "/blog/category/ewa", destination: "https://www.sambal.work/blog", statusCode: 301 as const }] : []),
-      // ── Blog posts → iddion.com / sambal.work (301), off until switched on in app/lib/blogMigration.ts
-      ...MOVED_BLOG_SLUGS.map((slug) => ({ source: `/blog/${slug}`, destination: movedBlogUrl(slug), statusCode: 301 as const })),
-      // Deploy only after https://www.iddion.com/risk-check is live.
-      { source: "/services/clra-compliance-audit", destination: "https://www.iddion.com/risk-check", statusCode: 301 },
-      // ── EWA / Salary++ → sambal.work (301) ──────────────────────────────
-      // Kept above the host rule so www.inops.tech reaches sambal.work in a single hop.
-      { source: "/earned-wage-access", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/earned-wage-access/:path*", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/early-wage-access", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/early-wage-access/:path*", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/solutions/ewa", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/solutions/ewa/:path*", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/ewa", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      { source: "/ewa/:path*", destination: "https://www.sambal.work/salary-plus-plus", statusCode: 301 },
-      // ── Standalone BGV → sambal.work (301), off until DEV-41 (app/lib/bgvRouting.ts)
-      ...(BGV_ON_SAMBAL
-        ? ["/services/background-verification", "/services/bgv", "/services/bgv/:path*"].map((source) => ({ source, destination: SAMBAL_BGV_URL, statusCode: 301 as const }))
-        : []),
-      // ── HRIS → iddion.com (301) ────────────────────────────────────────
-      // Kept above the host rule so www.inops.tech/hris reaches iddion.com in a single hop.
-      { source: "/hris", destination: "https://www.iddion.com/hris", statusCode: 301 },
       // ── Canonical host: www → non-www ──────────────────────────────────
       {
         source: "/:path*",
@@ -81,17 +39,22 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // ── Old/duplicate URLs ─────────────────────────────────────────────
-      { source: "/payroll-solution", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/payroll-solution/", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/labour-management-system", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/labour-management-system/", destination: "https://www.iddion.com/clms", statusCode: 301 },
+      { source: "/payroll-solution", destination: "/contract-labour-management", permanent: true },
+      { source: "/payroll-solution/", destination: "/contract-labour-management", permanent: true },
+      { source: "/labour-management-system", destination: "/contract-labour-management", permanent: true },
+      { source: "/labour-management-system/", destination: "/contract-labour-management", permanent: true },
       { source: "/biometric-reader", destination: "/biometric-devices", permanent: true },
       { source: "/face-based-access-control", destination: "/face-recognition-attendance", permanent: true },
       { source: "/face-based-access-control/:path*", destination: "/face-recognition-attendance/:path*", permanent: true },
-      { source: "/solutions/labourmanagement", destination: "https://www.iddion.com/hris", statusCode: 301 },
-      { source: "/solutions/labourmanagement/:path*", destination: "https://www.iddion.com/hris", statusCode: 301 },
-      { source: "/solutions/payroll-solutions", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/solutions/payroll-solutions/:path*", destination: "https://www.iddion.com/clms", statusCode: 301 },
+      { source: "/early-wage-access", destination: "/earned-wage-access", permanent: true },
+      { source: "/early-wage-access/:path*", destination: "/earned-wage-access/:path*", permanent: true },
+      { source: "/solutions/labourmanagement", destination: "/hris", permanent: true },
+      { source: "/solutions/labourmanagement/:path*", destination: "/hris", permanent: true },
+      { source: "/clms", destination: "/contract-labour-management", permanent: true },
+      // { source: "/clms/modules/:slug", destination: "/contract-labour-management/iddion-regx-modules/:slug", permanent: true },
+      { source: "/clms/:path*", destination: "/contract-labour-management/:path*", permanent: true },
+      { source: "/solutions/payroll-solutions", destination: "/contract-labour-management", permanent: true },
+      { source: "/solutions/payroll-solutions/:path*", destination: "/contract-labour-management", permanent: true },
       { source: "/cctv", destination: "/cctv-attendance", permanent: true },
       { source: "/solutions/time-and-attendance", destination: "/cctv-attendance", permanent: true },
       { source: "/solutions/time-and-attendance/:path*", destination: "/cctv-attendance", permanent: true },
@@ -103,9 +66,13 @@ const nextConfig: NextConfig = {
       { source: "/product/turnstiles-access/:path*", destination: "/turnstiles-access", permanent: true },
       { source: "/product/accessories", destination: "/accessories", permanent: true },
       { source: "/product/accessories/:path*", destination: "/accessories", permanent: true },
-      { source: "/mobile-app", destination: "https://www.iddion.com/worker-app", statusCode: 301 },
-      { source: "/solutions/mobile-app", destination: "https://www.iddion.com/worker-app", statusCode: 301 },
-      { source: "/solutions/mobile-app/:path*", destination: "https://www.iddion.com/worker-app", statusCode: 301 },
+      { source: "/solutions/ewa", destination: "/earned-wage-access", permanent: true },
+      { source: "/solutions/ewa/:path*", destination: "/earned-wage-access", permanent: true },
+      { source: "/ewa", destination: "/earned-wage-access", permanent: true },
+      { source: "/ewa/:path*", destination: "/earned-wage-access", permanent: true },
+      { source: "/mobile-app", destination: "/mobile-app-attendance", permanent: true },
+      { source: "/solutions/mobile-app", destination: "/mobile-app-attendance", permanent: true },
+      { source: "/solutions/mobile-app/:path*", destination: "/mobile-app-attendance", permanent: true },
       { source: "/solutions/enterprise-solution", destination: "/enterprise-solution", permanent: true },
       { source: "/solutions/enterprise-solution/:path*", destination: "/enterprise-solution", permanent: true },
       { source: "/solutions/visitor-management", destination: "/visitor-management", permanent: true },
@@ -123,9 +90,9 @@ const nextConfig: NextConfig = {
       // ── Broken redirect chain fixes ────────────────────────────────────
       { source: "/turnstiles", destination: "/turnstiles-access", permanent: true },
       { source: "/turnstiles/", destination: "/turnstiles-access", permanent: true },
-      { source: "/services/bgv", destination: BGV_URL, permanent: true },
-      { source: "/services/bgv/", destination: BGV_URL, permanent: true },
-      { source: "/services/bgv/:path*", destination: BGV_URL, permanent: true },
+      { source: "/services/bgv", destination: "/services/background-verification", permanent: true },
+      { source: "/services/bgv/", destination: "/services/background-verification", permanent: true },
+      { source: "/services/bgv/:path*", destination: "/services/background-verification", permanent: true },
       // ── Legacy WordPress-era URLs ──────────────────────────────────────
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/about-us/", destination: "/about", permanent: true },
@@ -151,13 +118,13 @@ const nextConfig: NextConfig = {
       // ── Missing pages / asset aliases ─────────────────────────────────
       { source: "/blog/clms-vs-hrms", destination: "/blog/clms-vs-hrms-difference", permanent: true },
       { source: "/blog/clms-vs-hrms/", destination: "/blog/clms-vs-hrms-difference", permanent: true },
-      { source: "/content-management-system", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/content-management-system/", destination: "https://www.iddion.com/clms", statusCode: 301 },
+      { source: "/content-management-system", destination: "/contract-labour-management", permanent: true },
+      { source: "/content-management-system/", destination: "/contract-labour-management", permanent: true },
       { source: "/favicon.ico", destination: "/favicon.png", permanent: false },
       { source: "/site.webmanifest", destination: "/manifest.webmanifest", permanent: false },
       // ── Merged blog posts ─────────────────────────────────────────────────────
-      { source: "/blog/labour-management-system-software-guide", destination: "https://www.iddion.com/clms", statusCode: 301 },
-      { source: "/blog/labour-management-system-software-guide/", destination: "https://www.iddion.com/clms", statusCode: 301 },
+      { source: "/blog/labour-management-system-software-guide", destination: "/contract-labour-management", permanent: true },
+      { source: "/blog/labour-management-system-software-guide/", destination: "/contract-labour-management", permanent: true },
       // ── Dead WordPress blog posts → /blog ─────────────────────────────
       { source: "/top-8-access-control-technology-trends-for-2024", destination: "/blog/access-control-trends-manufacturing", permanent: true },
       { source: "/top-8-access-control-technology-trends-for-2024/", destination: "/blog/access-control-trends-manufacturing", permanent: true },

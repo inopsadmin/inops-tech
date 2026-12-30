@@ -13,7 +13,7 @@ import { ResourcesMegaMenuDesktop, ResourcesMegaMenuMobile } from "./ResourcesMe
 type NavItem =
   | { label: string; href: string }
   | { label: string; href: string; dropdown: string[] }
-  | { label: "Platform"; href: string; solutionsMega: true }
+  | { label: "Products"; href: string; solutionsMega: true }
   | { label: "Services"; href: string; servicesMega: true }
   | { label: "Resources"; href: string; resourcesMega: true };
 
@@ -22,7 +22,7 @@ const SERVICES_MENU_PANEL_ID = "nav-services-menu-panel";
 const RESOURCES_MENU_PANEL_ID = "nav-resources-menu-panel";
 
 const navItems: NavItem[] = [
-  { label: "Platform", href: "#solutions", solutionsMega: true },
+  { label: "Products", href: "#solutions", solutionsMega: true },
   { label: "Services", href: "#services-menu", servicesMega: true },
   { label: "About", href: "/about" },
   { label: "Resources", href: "#resources", resourcesMega: true },
@@ -59,6 +59,8 @@ const productRoutes: Record<string, string> = {
 function pathUsesSolidNavBar(path: string) {
   return (
     path.startsWith("/contact") ||
+    path.startsWith("/services") ||
+    path.startsWith("/all-pages") ||
     path.startsWith("/earned-wage-access") ||
     path.startsWith("/about") ||
     path.startsWith("/product") ||
@@ -645,7 +647,7 @@ const updateNavLayout = useCallback(() => {
                               <motion.div
                                 id="mobile-solutions-mega-panel"
                                 role="region"
-                                aria-label="Solutions"
+                                aria-label="Products"
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}

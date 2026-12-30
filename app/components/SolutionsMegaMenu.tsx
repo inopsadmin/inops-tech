@@ -30,9 +30,11 @@ function MegaCell({ cell, onNavigate }: { cell: SolutionsMegaCell; onNavigate?: 
       <div className={`mt-1 font-semibold transition-colors duration-200 group-hover:text-[color:var(--inops-blue)] ${inopsUi.typeSmall}`}>
         {cell.subtitle}
       </div>
-      <p className={`mt-2 transition-colors duration-200 group-hover:text-blue-700/90 ${inopsUi.typeSmall}`}>
-        {cell.description}
-      </p>
+      {cell.description ? (
+        <p className={`mt-2 transition-colors duration-200 group-hover:text-blue-700/90 ${inopsUi.typeSmall}`}>
+          {cell.description}
+        </p>
+      ) : null}
     </Link>
   );
 }
@@ -48,7 +50,7 @@ export function SolutionsMegaMenuDesktop({
     <motion.div
       id={menuId}
       role="region"
-      aria-label="Solutions menu"
+      aria-label="Products menu"
       initial={{ opacity: 0, y: -8, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.98 }}
