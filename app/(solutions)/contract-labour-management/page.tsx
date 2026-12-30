@@ -2159,7 +2159,7 @@ export default function PayrollSolutionsPage() {
                 ))}
               </div>
               <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-1 gap-y-1.5 lg:justify-end">
-                {["3,000+ devices", "70+ sites", "ISO/IEC 27001 certified"].map((stat, i) => (
+                {["3,000+ devices", "75+ sites", "ISO/IEC 27001 certified"].map((stat, i) => (
                   <span key={stat} className="flex items-center gap-1 text-xs font-medium text-slate-500">
                     {i > 0 && <span className="mx-1.5 inline-block h-3.5 w-px bg-slate-200" aria-hidden />}
                     {stat}

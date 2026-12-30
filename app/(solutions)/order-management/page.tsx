@@ -113,8 +113,8 @@ const ctaData = {
   heading: "Streamline your order operations today.",
   subheading: "Join manufacturers and industrial operations teams optimising their fulfilment with the InOps enterprise order management platform.",
   buttons: [
-    { label: "Request Demo", href: "#", variant: "white" as const },
-    { label: "Start Free Trial", href: "#", variant: "outline-white" as const },
+    { label: "Request Demo", href: "/contact", variant: "white" as const },
+    { label: "Start Free Trial", href: "/contact", variant: "outline-white" as const },
   ],
   layout: "centered" as const,
   trustBadges: [

@@ -114,7 +114,7 @@ export default function FaceAttendancePage() {
                 <span>devices live</span>
               </div>
               <div className="stat">
-                <strong>70+</strong>
+                <strong>75+</strong>
                 <span>sites</span>
               </div>
               <div className="stat">

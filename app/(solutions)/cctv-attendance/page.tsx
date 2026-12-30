@@ -384,7 +384,7 @@ const trustStripMetrics = [
   { value: "45%", label: "Lower hardware TCO" },
   { value: "100%", label: "Buddy-punch reduction" },
   { value: "DPDP", label: "Data privacy aligned" },
-  { value: "70+", label: "Sites live on InOps" },
+  { value: "75+", label: "Sites live on InOps" },
 ] as const;
 
 export default function TimeAndAttendancePage() {

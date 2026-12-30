@@ -13,7 +13,7 @@ export const PILLAR_REDIRECT_ON = false;
  *
  * Leave false until sambal.work/blog is live (DEV-42) with every slug below published.
  */
-export const EWA_REDIRECTS_ON = false;
+export const EWA_REDIRECTS_ON = true;
 
 const EWA_SLUGS = [
   "salary-plus-plus-nbfc-partner-model",

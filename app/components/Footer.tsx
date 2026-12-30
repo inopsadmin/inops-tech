@@ -9,29 +9,29 @@ import { usePathname } from "next/navigation";
 import { OFFICE_ADDRESS_LINE, SOCIAL_LINKS } from "@/app/lib/site";
 
 const services = [
-  { label: "Background Verification", href: BGV_URL },
   { label: "Biometric AMC", href: "/services/biometric-amc" },
   { label: "Biometric Database Audit", href: "/services/biometric-database-audit" },
-  { label: "CLRA Compliance Audit", href: "https://www.iddion.com/risk-check" },
+  { label: "Site Surveys", href: "/contact" },
 ];
 
-const products = [
+const hardware = [
   { label: "Face Reader", href: "/face-recognition-attendance" },
   { label: "Biometric Devices", href: "/biometric-devices" },
-  { label: "Accessories", href: "/accessories" },
   { label: "Gate Access Control", href: "/turnstiles-access" },
   { label: "Boom Barriers", href: "/boom-barrier" },
+  { label: "Accessories", href: "/accessories" },
   { label: "Self-Service Kiosk", href: "/self-service-kiosk" },
+  { label: "CCTV Attendance", href: "/cctv-attendance" },
+  { label: "Canteen & Visitor Management", href: "/canteen-and-visitor" },
+  { label: "Visitor Management", href: "/visitor-management" },
+  { label: "Identity & Face Solution", href: "/identity-and-face-solution" },
 ];
 
-const solutions = [
-  { label: "Contract Labour Management", href: "https://www.iddion.com/clms" },
-  { label: "HR Information System", href: "https://www.iddion.com/hris" },
-  { label: "Canteen & Visitor Management", href: "/canteen-and-visitor" },
-  { label: "Mobile App", href: "https://www.iddion.com/worker-app" },
-  { label: "CCTV Attendance", href: "/cctv-attendance" },
-  // { label: "Supply Chain Management", href: "/enterprise-solution" },
-  { label: "EWA (Earned Wage Access)", href: "https://www.sambal.work/salary-plus-plus" },
+const platforms = [
+  { label: "Iddion RegX CLMS", href: "https://www.iddion.com/clms" },
+  { label: "Iddion HRIS", href: "https://www.iddion.com/hris" },
+  { label: "Sambal Salary++", href: "https://www.sambal.work/salary-plus-plus" },
+  { label: "Sambal Background Verification", href: BGV_URL },
 ];
 
 const resources = [
@@ -39,7 +39,6 @@ const resources = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Brochures", href: "/brochures" },
   { label: "Glossary", href: pageUrl("/glossary") },
-  { label: "CLMS Pricing", href: "https://www.iddion.com/pricing" },
   { label: "Research & Insights", href: pageUrl("/research-insights") },
 ];
 
@@ -104,9 +103,9 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 
 export default function Footer() {
   const pathname = usePathname();
-  const solutionItems = uniqueByLabel(orderWithActiveFirst(solutions, pathname));
-  const activeSolutionLabel =
-    solutionItems.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.label ?? null;
+  const hardwareItems = uniqueByLabel(orderWithActiveFirst(hardware, pathname));
+  const activeHardwareLabel =
+    hardwareItems.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`))?.label ?? null;
 
   return (
     <footer className="relative mt-auto overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-slate-950 via-slate-950 to-black font-sans text-slate-300">
@@ -178,39 +177,39 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Hardware & Site Ops */}
           <div className="lg:col-span-2">
-            <SectionTitle>Services</SectionTitle>
+            <SectionTitle>Hardware &amp; Site Ops</SectionTitle>
             <ul className="mt-5 grid gap-3">
-              {services.map((item) => (
-                <li key={item.href} className="min-w-0">
-                  <FooterLink href={item.href}>{item.label}</FooterLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Products */}
-          <div className="lg:col-span-2">
-            <SectionTitle>Products</SectionTitle>
-            <ul className="mt-5 grid gap-3">
-              {products.map((item) => (
-                <li key={item.href} className="min-w-0">
-                  <FooterLink href={item.href}>{item.label}</FooterLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Solutions */}
-          <div className="lg:col-span-2">
-            <SectionTitle>Solutions</SectionTitle>
-            <ul className="mt-5 grid gap-3">
-              {solutionItems.map((item) => (
-                <li key={`${item.href}-${item.label}`} className="min-w-0">
-                  <FooterLink href={item.href} isActive={activeSolutionLabel === item.label}>
+              {hardwareItems.map((item) => (
+                <li key={item.label} className="min-w-0">
+                  <FooterLink href={item.href} isActive={activeHardwareLabel === item.label}>
                     {item.label}
                   </FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Hardware services */}
+          <div className="lg:col-span-2">
+            <SectionTitle>Hardware Services</SectionTitle>
+            <ul className="mt-5 grid gap-3">
+              {services.map((item) => (
+                <li key={item.label} className="min-w-0">
+                  <FooterLink href={item.href}>{item.label}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Group platforms */}
+          <div className="lg:col-span-2">
+            <SectionTitle>Group Platforms</SectionTitle>
+            <ul className="mt-5 grid gap-3">
+              {platforms.map((item) => (
+                <li key={item.label} className="min-w-0">
+                  <FooterLink href={item.href}>{item.label}</FooterLink>
                 </li>
               ))}
             </ul>

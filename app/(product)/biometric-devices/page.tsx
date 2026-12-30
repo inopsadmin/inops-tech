@@ -410,7 +410,7 @@ export default function BiometricDevicesPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: smoothEase, delay: 0.14 }}
                   >
-                    Face terminals, fingerprint readers, RFID and turnstiles from ZKTeco, eSSL and Realtime — supplied, installed and maintained across India. One attendance engine, every site. 3,000+ devices, 70+ sites since 2014.
+                    Face terminals, fingerprint readers, RFID and turnstiles from ZKTeco, eSSL and Realtime — supplied, installed and maintained across India. One attendance engine, every site. 3,000+ devices, 75+ sites since 2014.
                   </motion.p>
 
                   <motion.div

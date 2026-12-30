@@ -345,7 +345,7 @@ export default function AboutPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, ease: smoothEase, delay: 0.18 }}
                   >
-                    InOps IT Solutions Pvt. Ltd. is a Bengaluru-based workforce compliance technology company founded in 2014. We build and support <Link href="https://www.iddion.com/clms" className="underline font-medium hover:opacity-75">contract labour management</Link>, biometric attendance, HRIS and compliance systems for Indian manufacturing, defence and infrastructure enterprises, and manage 3,000+ devices across 70+ sites.
+                    InOps IT Solutions Pvt. Ltd. is a Bengaluru-based workforce compliance technology company founded in 2014. We build and support <Link href="https://www.iddion.com/clms" className="underline font-medium hover:opacity-75">contract labour management</Link>, biometric attendance, HRIS and compliance systems for Indian manufacturing, defence and infrastructure enterprises, and manage 3,000+ devices across 75+ sites.
                   </motion.p>
                   <motion.div
                     className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7"

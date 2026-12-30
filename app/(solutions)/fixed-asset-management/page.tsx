@@ -42,7 +42,7 @@ const fixedAssetFaqItems = [
   {
     question: "Can it track biometric device AMC status?",
     answer:
-      "Yes. InOps manages a fleet of 3,000+ biometric attendance devices (face terminals, fingerprint readers, QR scanners) across 70+ industrial sites. Each device is a fixed asset with a purchase date, warranty period, AMC schedule, and assigned site. The platform tracks AMC renewal dates, logs technician visits, and escalates unresolved downtime — so attendance-critical hardware is never missed in a maintenance cycle.",
+      "Yes. InOps manages a fleet of 3,000+ biometric attendance devices (face terminals, fingerprint readers, QR scanners) across 75+ industrial sites. Each device is a fixed asset with a purchase date, warranty period, AMC schedule, and assigned site. The platform tracks AMC renewal dates, logs technician visits, and escalates unresolved downtime — so attendance-critical hardware is never missed in a maintenance cycle.",
   },
   {
     question: "How does fixed asset tracking work for multi-site industrial operations?",
@@ -191,7 +191,7 @@ export default function FixedAssetManagementPage() {
               </span>
               <h2 id="fam-fleet-heading" className="mt-5 text-white">
                 Managing 3,000+ Devices{" "}
-                <span className="font-semibold text-slate-300">Across 70+ Industrial Sites</span>
+                <span className="font-semibold text-slate-300">Across 75+ Industrial Sites</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-slate-400 sm:text-lg">
                 InOps manages a fleet of biometric attendance terminals — face readers, fingerprint scanners, and QR
@@ -234,7 +234,7 @@ export default function FixedAssetManagementPage() {
             >
               {[
                 { value: "3,000+", label: "Biometric devices tracked", sub: "Face, fingerprint & QR" },
-                { value: "70+", label: "Industrial sites covered", sub: "Multi-plant fleets" },
+                { value: "75+", label: "Industrial sites covered", sub: "Multi-plant fleets" },
                 { value: "100%", label: "AMC schedule coverage", sub: "No missed renewals" },
                 { value: "<4 hr", label: "Avg downtime resolution", sub: "SLA-backed response" },
               ].map((stat) => (
