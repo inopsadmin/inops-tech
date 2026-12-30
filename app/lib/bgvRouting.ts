@@ -4,7 +4,7 @@
  * Leave false until DEV-41 is done: sambal.work/background-verification currently redirects back
  * to inops.tech, so turning this on before that redirect is removed creates a loop.
  */
-export const BGV_ON_SAMBAL = false;
+export const BGV_ON_SAMBAL = true;
 
 export const SAMBAL_BGV_URL = "https://www.sambal.work/background-verification";
 /** Where every standalone BGV link on inops.tech points. */

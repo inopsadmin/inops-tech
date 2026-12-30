@@ -1,13 +1,14 @@
 "use client";
 
 import { BGV_URL } from "@/app/lib/bgvRouting";
+import { pageUrl } from "@/app/lib/pageMigration";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
 const industryItems = [
   {
     label: "Manufacturing",
-    href: "/industry/manufacturing",
+    href: pageUrl("/industry/manufacturing"),
     icon: (
       <>
         <path d="M6 20v-4l3-3 3 3v4" />
@@ -20,7 +21,7 @@ const industryItems = [
   },
   {
     label: "Automotive",
-    href: "/industry/automotive",
+    href: pageUrl("/industry/automotive"),
     icon: (
       <>
         <path d="M2 8h11v8H2z" />
@@ -32,7 +33,7 @@ const industryItems = [
   },
   {
     label: "Electronics",
-    href: "/industry/electronics",
+    href: pageUrl("/industry/electronics"),
     icon: (
       <>
         <rect x="4" y="4" width="16" height="16" rx="2" />
@@ -42,7 +43,7 @@ const industryItems = [
   },
   {
     label: "Logistics",
-    href: "/industry/logistics",
+    href: pageUrl("/industry/logistics"),
     icon: (
       <>
         <rect x="4" y="9" width="8" height="8" rx="1" />
@@ -52,7 +53,7 @@ const industryItems = [
   },
   {
     label: "Pharma",
-    href: "/industry/pharma",
+    href: pageUrl("/industry/pharma"),
     icon: (
       <>
         <circle cx="12" cy="7" r="3.4" />

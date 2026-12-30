@@ -347,7 +347,7 @@ export default function AutomotiveOemCaseStudy() {
               </h2>
               <div className="grid grid-cols-4 gap-5 mb-8 max-[640px]:grid-cols-2">
                 {[
-                  { stat: "3,000+", label: "devices managed across 70+ sites" },
+                  { stat: "3,000+", label: "devices managed across 75+ sites" },
                   { stat: "Since 2014", label: "serving Indian manufacturing, defence & infrastructure" },
                   { stat: "ISO/IEC 27001", label: "certified information security" },
                   { stat: "End to end", label: "readers, BGV, CLMS, compliance & analytics" },

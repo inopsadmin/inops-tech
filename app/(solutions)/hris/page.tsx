@@ -1392,7 +1392,7 @@ export default function LabourManagementPage() {
                 A manufacturing HRMS must work the same way in a plant in Tamil Nadu, a distribution centre in Maharashtra, and a corporate office in Delhi — with state-specific statutory rules, different shift patterns, different device estates at each gate, and different contractor mixes at each site, all consolidated into one payroll run and one compliance view.
               </p>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                InOps HRMS is built multi-site from the ground up: workforce data, attendance, leave, and payroll are managed per site with aggregate reporting available at group level. Plant HR sees their site; corporate HR sees all sites. Permanent employees who move between sites carry their records with them. InOps currently manages workforces across 70+ industrial sites — the multi-site architecture is the default, not an add-on.
+                InOps HRMS is built multi-site from the ground up: workforce data, attendance, leave, and payroll are managed per site with aggregate reporting available at group level. Plant HR sees their site; corporate HR sees all sites. Permanent employees who move between sites carry their records with them. InOps currently manages workforces across 75+ industrial sites — the multi-site architecture is the default, not an add-on.
               </p>
             </motion.div>
 

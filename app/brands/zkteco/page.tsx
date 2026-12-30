@@ -282,7 +282,7 @@ export default function ZKTecoPage() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, ease: smoothEase, delay: 0.14 }}
                 >
-                  Face terminals, fingerprint readers, turnstiles and access controllers — supplied, installed and maintained across India. Every device connects to one attendance engine. 3,000+ devices, 70+ sites since 2014.
+                  Face terminals, fingerprint readers, turnstiles and access controllers — supplied, installed and maintained across India. Every device connects to one attendance engine. 3,000+ devices, 75+ sites since 2014.
                 </motion.p>
 
                 <motion.div
@@ -383,7 +383,7 @@ export default function ZKTecoPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent" aria-hidden />
                 <div className="absolute bottom-5 left-5 right-5">
                   <span className="inline-flex items-center gap-2 rounded-full bg-black/60 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md ring-1 ring-white/15">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> Deployed across 70+ Indian industrial sites
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden /> Deployed across 75+ Indian industrial sites
                   </span>
                 </div>
               </div>

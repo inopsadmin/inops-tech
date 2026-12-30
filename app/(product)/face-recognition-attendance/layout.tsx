@@ -4,7 +4,7 @@ import FAQPageJsonLd from "@/app/components/FAQPageJsonLd";
 import { routeMetadata } from "@/app/lib/seoMetadata";
 import type { Metadata } from "next";
 
-const PAGE_TITLE = "Face Recognition Attendance Machine for Factory Gates | InOps";
+const PAGE_TITLE = "Face Recognition Attendance Machine for Factory Gate | InOps";
 const PAGE_DESCRIPTION =
   "Face recognition attendance machine for factory gates: industrial biometric terminals with liveness detection, fingerprint readers, and RFID — supplied, installed and integrated with CLMS for Indian manufacturers.";
 
