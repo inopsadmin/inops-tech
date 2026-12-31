@@ -38,9 +38,30 @@ export function captureAttribution(): Attribution {
   return next;
 }
 
+export type ButtonClick = { button_text: string; button_page: string; button_area: string };
+
+const CLICK_KEY = "inops_last_button";
+
+/** Keeps the latest click for this visit, so the next form can say which button led to it. */
+export function rememberClick(click: ButtonClick) {
+  try {
+    sessionStorage.setItem(CLICK_KEY, JSON.stringify(click));
+  } catch {
+    /* ignore */
+  }
+}
+
+function lastClick(): Partial<ButtonClick> {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLICK_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+
 /** The hidden fields every form submits along with what the visitor typed. */
 export function leadContext() {
-  return { ...captureAttribution(), page: window.location.pathname };
+  return { ...captureAttribution(), ...lastClick(), page: window.location.pathname };
 }
 
 /** Carries the campaign tags across to the other group sites, which keep their own storage. */

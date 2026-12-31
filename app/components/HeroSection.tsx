@@ -54,17 +54,18 @@ export default function HeroSection() {
           <div className="content">
             <span className="eyebrow">
               <i />
-              Hardware + Software + Wages, From One Group
+              Hardware + Software + Wages, From One Company
             </span>
             <h1>
-              Biometric Attendance &amp; Access Control <em>for Factories &amp; Warehouses</em>
+              Contract Labour Compliance That <em>Starts at the Gate</em>
             </h1>
             <p className="sub">
-              Industrial face readers, turnstiles, boom barriers, and OptiCam CCTV, with pan-India installation and AMC.
+              We build the face readers, the CLMS and the wage layer, and support all three on site.{" "}
+              Unverified workers stay out. Wages run on gate-verified attendance.
             </p>
             <div className="btns">
-              <Link href="/contact" className="b1">Book a Site Audit</Link>
-              <Link href="https://www.iddion.com/clms" className="b2">Explore IDDION RegX CLMS</Link>
+              <Link href="/contact" className="b1">Book a Demo</Link>
+              <Link href="https://www.iddion.com/clms" className="b2">See Iddion RegX CLMS →</Link>
             </div>
           </div>
           <div className="visual">

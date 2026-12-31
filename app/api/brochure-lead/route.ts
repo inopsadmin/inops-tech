@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { pushLeadToZoho } from "@/app/lib/zohoLead";
+import { cleanContext, pushLeadToZoho } from "@/app/lib/zohoLead";
 import { NextRequest, NextResponse } from "next/server";
 
 const ALLOWED_ORIGINS = new Set<string>([
@@ -107,7 +107,12 @@ export async function POST(req: NextRequest) {
       </div>
     `;
 
-    await transporter.sendMail({ from: FROM, to: TO_LIST, replyTo: email, subject, html });
+    const tracked = Object.entries(cleanContext(body))
+      .map(([key, value]) => `${key}: ${value}`)
+      .join("\n")
+      .replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string);
+
+    await transporter.sendMail({ from: FROM, to: TO_LIST, replyTo: email, subject, html: `${html}<pre style="font-size:12px;color:#8696a7">${tracked}</pre>` });
     const { company, kind } = body as { company?: string; kind?: string };
     await pushLeadToZoho({
       name,

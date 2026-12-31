@@ -77,6 +77,16 @@ export const heroTrustedManufacturingClients: { name: string; logoSrc: string }[
   { name: "Foxconn", logoSrc: "/clients/foxconn.svg" },
 ];
 
+/** Order matches `whyCards` in `app/page.tsx`: [0] Identity, [1] HRIS, [2] Contract workforce governance, [3] Logistics, [4] EWA, [5] spare */
+export const whySectionCardImages = [
+  "/WhatsApp Image 2026-05-04 at 12.13.21 PM.webp",
+  "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1400&q=85",
+  "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1400&q=85",
+  "/images/payroll-solutions-hero.webp",
+  "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=1400&q=85",
+] as const;
+
 export const moduleCarouselImages = [
   "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=85",
   "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=900&q=85",
