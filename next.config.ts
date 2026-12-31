@@ -81,6 +81,8 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       // ── Old/duplicate URLs ─────────────────────────────────────────────
+      // Removed page; iddion.com/clms is the closest match (contractor workforce).
+      { source: "/services/industrial-manpower-supply", destination: "https://www.iddion.com/clms", statusCode: 301 },
       { source: "/payroll-solution", destination: "https://www.iddion.com/clms", statusCode: 301 },
       { source: "/payroll-solution/", destination: "https://www.iddion.com/clms", statusCode: 301 },
       { source: "/labour-management-system", destination: "https://www.iddion.com/clms", statusCode: 301 },

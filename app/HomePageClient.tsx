@@ -1,23 +1,126 @@
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
 import "./home-visual.css";
+import LazyInViewVideo from "./components/LazyInViewVideo";
 
 const FlyInText = dynamic(() => import("./components/FlyInText").then((m) => ({ default: m.FlyInText })));
 import SectionFade from "./components/SectionFade";
 import WhyInOpsSection from "./components/WhyInOpsSection";
 
-const HardwareProofSection = dynamic(() => import("./components/HardwareProofSection"));
-const SecurityReadinessSection = dynamic(() => import("./components/SecurityReadinessSection"));
+const BusinessImpactSection = dynamic(() => import("./components/BusinessImpactSection"));
 const FeaturesSlider = dynamic(() => import("./components/FeaturesSlider"));
 const IndustriesSlider = dynamic(() => import("./components/IndustriesSlider"));
-import IndustryPillStrip from "./components/IndustryPillStrip";
-import { liveIndustryPills } from "@/app/lib/industryPills";
 const CollaborateCtaBand = dynamic(() => import("./components/CollaborateCtaBand"));
+const VideoLivePopups = dynamic(() => import("./components/VideoLivePopups"));
+import type { VideoLivePopupItem } from "./components/VideoLivePopups";
 import ClientLogoMarquee from "@/app/components/ClientLogoMarquee";
+import { mediaVideos } from "@/app/lib/mediaAssets";
 import { TRUSTED_BY_HEADLINE } from "@/app/lib/trustedClients";
 import { inopsUi } from "@/app/lib/inopsUi";
 import { homeFaqItems } from "@/app/lib/homeFaqItems";
 import HeroSection from "./components/HeroSection";
+
+type DashboardCard = {
+  title: string;
+  badge: string;
+  imageSrc: string;
+  imageAlt: string;
+  description: string;
+  badgeClass: string;
+  footerTag: string;
+  highlights: string[];
+  footerChips: string[];
+  videoSrc?: string;
+  livePopups?: VideoLivePopupItem[];
+};
+
+const dashboardCards: DashboardCard[] = [
+  {
+    title: "Manager Dashboard",
+    badge: "Team view",
+    imageSrc: "/images/manager-dashboard-workforce-overview.webp",
+    videoSrc: mediaVideos.managerDashboardDemo,
+    imageAlt: "Manager dashboard",
+    description:
+      "Real-time visibility into workforce attendance, productivity, and on-ground operations. Make faster decisions with actionable insights at a team level.",
+    badgeClass: "border-blue-200 bg-blue-50 text-blue-700",
+    footerTag: "Unified command center",
+    highlights: [
+      "Multi-site attendance roll-up",
+      "Shift & overtime alerts",
+      "Payroll-ready export views",
+    ],
+    footerChips: ["Web + mobile", "Role-based access", "Live refreshes"],
+    livePopups: [
+      { position: "top-left", label: "Live", title: "Team activity", accent: "emerald" },
+      {
+        position: "bottom-right",
+        label: "Synced",
+        title: "Attendance updated",
+        variant: "icon",
+        icon: "check",
+        accent: "blue",
+      },
+    ],
+  },
+  {
+    title: "CXO Dashboard",
+    badge: "Enterprise view",
+    imageSrc: "/images/cxo-dashboard-enterprise-kpis.webp",
+    videoSrc: mediaVideos.cxoDashboardDemo,
+    imageAlt: "CXO dashboard",
+    description:
+      "A unified view of workforce, compliance, and operational performance across the organization. Drive strategic decisions with a single source of truth and enterprise-level insights.",
+    badgeClass: "border-violet-200 bg-violet-50 text-violet-700",
+    footerTag: "Executive command center",
+    highlights: [
+      "Cross-site KPI snapshots",
+      "Compliance & risk posture",
+      "Board-ready trend views",
+    ],
+    footerChips: ["Enterprise rollups", "Board exports", "Risk posture"],
+    livePopups: [
+      { position: "top-right", label: "Live", title: "Cross-site KPIs", accent: "violet" },
+      {
+        position: "bottom-left",
+        label: "Insight",
+        title: "Productivity +12%",
+        variant: "icon",
+        icon: "chart",
+        accent: "blue",
+      },
+    ],
+  },
+  {
+    title: "HR Dashboard",
+    badge: "People ops",
+    imageSrc: "/images/improve-hiring-quality.webp",
+    videoSrc: mediaVideos.hrDashboardDemo,
+    imageAlt: "HR dashboard",
+    description:
+      "Centralized control over employee data, compliance, and lifecycle management. Ensure accuracy, visibility, and seamless workforce governance across systems.",
+    badgeClass: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    footerTag: "People operations control",
+    highlights: [
+      "Central employee records",
+      "Lifecycle & document control",
+      "Policy & audit trails",
+    ],
+    footerChips: ["Document vault", "Lifecycle workflows", "Audit-ready"],
+    livePopups: [
+      { position: "top-left", label: "Live", title: "People ops", accent: "emerald" },
+      {
+        position: "bottom-right",
+        label: "Audit",
+        title: "Compliance OK",
+        variant: "icon",
+        icon: "shield",
+        accent: "emerald",
+      },
+    ],
+  },
+];
 
 export default function Home() {
   return (
@@ -66,12 +169,170 @@ export default function Home() {
       </SectionFade>
 
       <SectionFade className="border-t border-gray-100">
-        {liveIndustryPills.length > 0 ? <IndustryPillStrip /> : <IndustriesSlider />}
+        <IndustriesSlider />
       </SectionFade>
 
-      <HardwareProofSection />
+      <BusinessImpactSection />
 
-      <SecurityReadinessSection />
+      {/* Feature cards + logo strip */}
+      <SectionFade>
+        <section className="border-t border-slate-100 bg-slate-50/50 py-8 lg:py-11">
+          <div className="mx-auto max-w-7xl px-6 lg:px-12">
+            <div className="mb-7 max-w-2xl lg:mb-9">
+              <FlyInText
+                as="p"
+                direction="left"
+                className="inline-flex w-fit items-center rounded-full bg-[color:var(--inops-blue)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white shadow-sm"
+              >
+                Command dashboards
+              </FlyInText>
+              <FlyInText as="h2" direction="up" delay={0.05} className={`mt-2 ${inopsUi.typeSection}`}>
+                One view for managers, leadership, and HR
+              </FlyInText>
+              <FlyInText as="p" direction="up" delay={0.1} className={`mt-2 ${inopsUi.typeBody}`}>
+                Live data across attendance, compliance, productivity, and executive KPIs.
+              </FlyInText>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {["Attendance", "Compliance", "Productivity", "Executive KPIs"].map((label, i) => (
+                  <FlyInText
+                    key={label}
+                    as="span"
+                    direction="up"
+                    delay={0.12 + i * 0.05}
+                    className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm"
+                  >
+                    {label}
+                  </FlyInText>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-10 lg:gap-14 xl:gap-16">
+              {dashboardCards.map((card, cardIndex) => {
+                const textFirst = cardIndex === 1;
+
+                const mediaBlock = (
+                  <div className="relative min-h-0 w-full min-w-0 md:h-full">
+                    <div className="relative aspect-video w-full overflow-visible">
+                      <div className="absolute inset-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_18px_50px_-38px_rgba(15,23,42,0.35)] ring-1 ring-white">
+                        {card.videoSrc ? (
+                          <LazyInViewVideo
+                            className="absolute inset-0 h-full w-full object-cover object-center"
+                            poster={card.imageSrc}
+                            aria-label={card.imageAlt}
+                          >
+                            <source src={card.videoSrc} type="video/mp4" />
+                          </LazyInViewVideo>
+                        ) : (
+                          <Image
+                            src={card.imageSrc}
+                            alt={card.imageAlt}
+                            fill
+                            className="object-cover object-center"
+                            sizes="(max-width: 768px) 100vw, 50vw"
+                          />
+                        )}
+                        {card.videoSrc ? (
+                          <div
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-transparent"
+                            aria-hidden
+                          />
+                        ) : null}
+                      </div>
+                      {card.videoSrc && card.livePopups ? (
+                        <VideoLivePopups popups={card.livePopups} />
+                      ) : null}
+                    </div>
+                  </div>
+                );
+
+                const textBlock = (
+                  <div className="flex min-h-0 w-full min-w-0 flex-col md:h-full">
+                    <div className="shrink-0">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                        <FlyInText as="h3" direction={textFirst ? "right" : "left"} className={inopsUi.typeCardTitle}>
+                          {card.title}
+                        </FlyInText>
+                        <FlyInText
+                          as="span"
+                          direction="up"
+                          delay={0.04}
+                          className={`w-fit rounded-md border px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide ${card.badgeClass}`}
+                        >
+                          {card.badge}
+                        </FlyInText>
+                      </div>
+                      <FlyInText as="p" direction="up" delay={0.08} className={`mt-3 ${inopsUi.typeBody}`}>
+                        {card.description}
+                      </FlyInText>
+                      <ul className="mt-5 flex w-full flex-col gap-2.5" aria-label="Key capabilities">
+                        {card.highlights.map((line) => (
+                          <li
+                            key={line}
+                            className="flex items-start gap-2.5 rounded-xl border border-slate-100 bg-gradient-to-br from-slate-50/95 to-white px-3 py-2.5 text-xs font-medium leading-snug text-slate-700 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.9)] ring-1 ring-slate-900/[0.04]"
+                          >
+                            <span
+                              className="mt-0.5 h-5 w-5 shrink-0 rounded-lg bg-[color:var(--inops-blue)]/10 text-[color:var(--inops-blue)] ring-1 ring-[color:var(--inops-blue)]/20"
+                              aria-hidden
+                            >
+                              <svg className="m-0.5 h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </span>
+                            <span>{line}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="mt-6 grid w-full shrink-0 gap-3 md:mt-auto md:grid-cols-[auto_minmax(0,1fr)] md:items-end md:gap-5 md:pt-5">
+                      <FlyInText as="div" direction="up" delay={0.12} className="shrink-0">
+                        <span className="inline-flex items-center rounded-full bg-[color:var(--inops-blue)] px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                          {card.footerTag}
+                        </span>
+                      </FlyInText>
+                      <div
+                        className="flex min-w-0 items-center gap-1 max-md:flex-nowrap max-md:justify-between md:flex-wrap md:justify-end md:gap-2"
+                        aria-label="At a glance"
+                      >
+                        {card.footerChips.map((chip) => (
+                          <span
+                            key={chip}
+                            className="inline-flex min-w-0 max-md:max-w-[33%] max-md:flex-1 items-center justify-center rounded-full border border-slate-200/90 bg-slate-50/90 px-1.5 py-1 text-xs font-semibold uppercase leading-tight tracking-tight text-slate-600 shadow-sm ring-1 ring-slate-900/[0.03] md:flex-none md:px-2.5 md:leading-none md:tracking-wide"
+                          >
+                            <span className="block w-full text-center max-md:truncate md:inline md:w-auto md:whitespace-nowrap">
+                              {chip}
+                            </span>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+
+                return (
+                  <article
+                    key={card.title}
+                    data-no-site-hover
+                    className="dashboard-feature-row flex flex-col gap-8 rounded-3xl border border-slate-200/70 bg-white p-6 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.22)] md:grid md:grid-cols-2 md:items-stretch md:gap-x-10 md:gap-y-0 lg:gap-x-16 lg:p-8"
+                  >
+                    {textFirst ? (
+                      <>
+                        {textBlock}
+                        {mediaBlock}
+                      </>
+                    ) : (
+                      <>
+                        {mediaBlock}
+                        {textBlock}
+                      </>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </SectionFade>
 
       <SectionFade className="relative bg-white pb-6 pt-8 lg:pb-8 lg:pt-10">
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
