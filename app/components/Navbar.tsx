@@ -7,26 +7,22 @@ import { usePathname } from "next/navigation";
 import EcosystemStrip from "@/app/components/EcosystemStrip";
 import { motion, AnimatePresence } from "framer-motion";
 import { SolutionsMegaMenuDesktop, SolutionsMegaMenuMobile } from "./SolutionsMegaMenu";
-import { ServicesMegaMenuDesktop, ServicesMegaMenuMobile } from "./ServicesMegaMenu";
+import { headerMenus, type SolutionsMegaCell } from "./solutionsMenuData";
 import { ResourcesMegaMenuDesktop, ResourcesMegaMenuMobile } from "./ResourcesMegaMenu";
 
 type NavItem =
   | { label: string; href: string }
   | { label: string; href: string; dropdown: string[] }
-  | { label: "Products"; href: string; solutionsMega: true }
-  | { label: "Services"; href: string; servicesMega: true }
+  | { label: string; href: string; solutionsMega: true; rows: SolutionsMegaCell[][] }
   | { label: "Resources"; href: string; resourcesMega: true };
 
 const SOLUTIONS_MENU_PANEL_ID = "nav-solutions-menu-panel";
-const SERVICES_MENU_PANEL_ID = "nav-services-menu-panel";
 const RESOURCES_MENU_PANEL_ID = "nav-resources-menu-panel";
 
 const navItems: NavItem[] = [
-  { label: "Products", href: "#solutions", solutionsMega: true },
-  { label: "Services", href: "#services-menu", servicesMega: true },
+  ...headerMenus.map(({ label, rows }) => ({ label, href: "#", solutionsMega: true as const, rows })),
   { label: "About", href: "/about" },
   { label: "Resources", href: "#resources", resourcesMega: true },
-  { label: "Contact", href: "/contact" },
 ];
 
 function hasDropdown(item: NavItem): item is NavItem & { dropdown: string[] } {
@@ -35,10 +31,6 @@ function hasDropdown(item: NavItem): item is NavItem & { dropdown: string[] } {
 
 function hasSolutionsMega(item: NavItem): item is Extract<NavItem, { solutionsMega: true }> {
   return "solutionsMega" in item && item.solutionsMega === true;
-}
-
-function hasServicesMega(item: NavItem): item is Extract<NavItem, { servicesMega: true }> {
-  return "servicesMega" in item && item.servicesMega === true;
 }
 
 function hasResourcesMega(item: NavItem): item is Extract<NavItem, { resourcesMega: true }> {
@@ -198,7 +190,7 @@ const updateNavLayout = useCallback(() => {
           </Link>
         </motion.div>
 
-        <nav className="hidden items-center gap-3 self-stretch md:flex xl:gap-4 2xl:gap-5" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 self-stretch lg:flex xl:gap-2 2xl:gap-4" aria-label="Primary">
           {navItems.map((item, i) =>
             hasResourcesMega(item) ? (
               <motion.div
@@ -216,7 +208,7 @@ const updateNavLayout = useCallback(() => {
                   <motion.button
                     type="button"
                     id="nav-resources-menu-button"
-                    className={`relative flex items-center gap-1 px-4 py-2.5 text-base font-medium tracking-wide rounded-lg transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
+                    className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-sm font-medium rounded-lg xl:text-base transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
                       scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
                     }`}
                     whileHover={{ scale: 1.02 }}
@@ -249,56 +241,6 @@ const updateNavLayout = useCallback(() => {
                   </AnimatePresence>
                 </div>
               </motion.div>
-            ) : hasServicesMega(item) ? (
-              <motion.div
-                key={item.label}
-                className="relative h-full"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
-              >
-                <div
-                  className="group relative flex h-full items-center"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <div
-                    id="nav-services-menu-button"
-                    className={`relative flex items-center gap-0.5 px-4 py-2.5 text-base font-medium tracking-wide rounded-lg transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
-                      scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
-                    }`}
-                    aria-expanded={openDropdown === "Services"}
-                    aria-haspopup="true"
-                    aria-controls={SERVICES_MENU_PANEL_ID}
-                  >
-                    <Link href="/services" className="no-underline text-inherit font-medium pr-1">
-                      {item.label}
-                    </Link>
-                    <motion.button
-                      type="button"
-                      className="flex items-center p-0.5 rounded"
-                      animate={{ rotate: openDropdown === item.label ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      aria-label="Toggle services menu"
-                      onClick={(e) => { e.stopPropagation(); setOpenDropdown(openDropdown === item.label ? null : item.label); }}
-                    >
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </motion.button>
-                  </div>
-
-                  <AnimatePresence>
-                    {openDropdown === item.label ? (
-                      <ServicesMegaMenuDesktop
-                        key="services-mega"
-                        menuId={SERVICES_MENU_PANEL_ID}
-                        onNavigate={() => setOpenDropdown(null)}
-                      />
-                    ) : null}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
             ) : hasSolutionsMega(item) ? (
               <motion.div
                 key={item.label}
@@ -314,8 +256,7 @@ const updateNavLayout = useCallback(() => {
                 >
                   <motion.button
                     type="button"
-                    id="nav-solutions-menu-button"
-                    className={`relative flex items-center gap-1 px-4 py-2.5 text-base font-medium tracking-wide rounded-lg transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
+                    className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-sm font-medium rounded-lg xl:text-base transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
                       scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
                     }`}
                     whileHover={{ scale: 1.02 }}
@@ -342,6 +283,8 @@ const updateNavLayout = useCallback(() => {
                       <SolutionsMegaMenuDesktop
                         key="solutions-mega"
                         menuId={SOLUTIONS_MENU_PANEL_ID}
+                        label={item.label}
+                        rows={item.rows}
                         onNavigate={() => setOpenDropdown(null)}
                       />
                     ) : null}
@@ -363,7 +306,7 @@ const updateNavLayout = useCallback(() => {
                 >
                   <motion.button
                     type="button"
-                    className={`relative flex items-center gap-1 px-4 py-2.5 text-base font-medium tracking-wide rounded-lg transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
+                    className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-sm font-medium rounded-lg xl:text-base transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
                       scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
                     }`}
                     whileHover={{ scale: 1.02 }}
@@ -428,9 +371,9 @@ const updateNavLayout = useCallback(() => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
               >
-                <Link href={item.href} className="relative block px-4 py-2.5 xl:px-[1.125rem] xl:py-2.5 2xl:px-5 2xl:py-3">
+                <Link href={item.href} className="relative block whitespace-nowrap px-2 py-2.5 xl:px-[1.125rem] xl:py-2.5 2xl:px-5 2xl:py-3">
                   <motion.span
-                    className={`relative inline-block text-base font-medium tracking-wide transition-colors xl:text-[1.03rem] 2xl:text-[1.08rem] ${
+                    className={`relative inline-block text-sm font-medium xl:text-base transition-colors xl:text-[1.03rem] 2xl:text-[1.08rem] ${
                       scrolled ? "text-gray-600 hover:text-gray-900" : "text-white hover:text-white/90"
                     }`}
                     whileHover="hover"
@@ -464,7 +407,7 @@ const updateNavLayout = useCallback(() => {
         >
           <motion.button
             type="button"
-            className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border shadow-sm transition-colors md:hidden ${
+            className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border shadow-sm transition-colors lg:hidden ${
               scrolled ? "border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:border-blue-200 hover:text-blue-600" : "border-white/40 bg-white/10 text-white hover:bg-white/20"
             }`}
             aria-label="Open menu"
@@ -478,7 +421,7 @@ const updateNavLayout = useCallback(() => {
           </motion.button>
           <Link href="/contact" aria-label="Contact us">
             <motion.span
-              className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border shadow-sm transition-colors md:hidden ${
+              className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border shadow-sm transition-colors lg:hidden ${
                 scrolled ? "border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:border-blue-200 hover:text-blue-600" : "border-white/40 bg-white/10 text-white hover:bg-white/20"
               }`}
               aria-hidden
@@ -492,7 +435,7 @@ const updateNavLayout = useCallback(() => {
           </Link>
           <Link href="/contact">
             <motion.span
-              className={`hidden md:inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold shadow-sm transition-all xl:px-5 xl:py-2.5 xl:text-[0.96rem] 2xl:px-6 2xl:py-3 2xl:text-base ${
+              className={`hidden lg:inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold shadow-sm transition-all xl:px-5 xl:py-2.5 xl:text-[0.96rem] 2xl:px-6 2xl:py-3 2xl:text-base ${
                 scrolled ? "bg-blue-500 text-white hover:bg-blue-600 hover:shadow-md" : "border-2 border-white text-white hover:bg-white hover:text-gray-900"
               }`}
               whileHover={{ scale: 1.03 }}
@@ -510,14 +453,14 @@ const updateNavLayout = useCallback(() => {
             <motion.button
               type="button"
               aria-label="Close menu overlay"
-              className="fixed inset-0 z-50 bg-gray-900/20 backdrop-blur-sm md:hidden"
+              className="fixed inset-0 z-50 bg-gray-900/20 backdrop-blur-sm lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
             />
             <motion.aside
-              className="fixed right-0 top-0 z-50 flex h-[100dvh] max-h-[100dvh] w-[88vw] max-w-sm flex-col border-l border-gray-200 bg-white shadow-xl md:hidden"
+              className="fixed right-0 top-0 z-50 flex h-[100dvh] max-h-[100dvh] w-[88vw] max-w-sm flex-col border-l border-gray-200 bg-white shadow-xl lg:hidden"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
@@ -578,52 +521,6 @@ const updateNavLayout = useCallback(() => {
                       );
                     }
 
-                    if (hasServicesMega(item)) {
-                      const isOpen = mobileSection === item.label;
-                      return (
-                        <div key={item.label} className="rounded-xl border border-gray-200 bg-white shadow-sm">
-                          <div className="flex w-full items-center justify-between px-4 py-3">
-                            <Link
-                              href="/services"
-                              className="text-sm font-semibold text-gray-800 no-underline flex-1"
-                              onClick={() => setMobileOpen(false)}
-                            >
-                              {item.label}
-                            </Link>
-                            <button
-                              type="button"
-                              className="p-1 text-gray-500"
-                              aria-expanded={isOpen}
-                              aria-controls="mobile-services-mega-panel"
-                              onClick={() => setMobileSection((prev) => (prev === item.label ? null : item.label))}
-                            >
-                              <span className={`block transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden>
-                                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                                </svg>
-                              </span>
-                            </button>
-                          </div>
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                id="mobile-services-mega-panel"
-                                role="region"
-                                aria-label="Services"
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.2, ease: "easeOut" }}
-                                className="overflow-hidden"
-                              >
-                                <ServicesMegaMenuMobile onNavigate={() => setMobileOpen(false)} />
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    }
-
                     if (hasSolutionsMega(item)) {
                       const isOpen = mobileSection === item.label;
                       return (
@@ -647,14 +544,14 @@ const updateNavLayout = useCallback(() => {
                               <motion.div
                                 id="mobile-solutions-mega-panel"
                                 role="region"
-                                aria-label="Products"
+                                aria-label={item.label}
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: "auto", opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
                                 transition={{ duration: 0.2, ease: "easeOut" }}
                                 className="overflow-hidden"
                               >
-                                <SolutionsMegaMenuMobile onNavigate={() => setMobileOpen(false)} />
+                                <SolutionsMegaMenuMobile rows={item.rows} onNavigate={() => setMobileOpen(false)} />
                               </motion.div>
                             )}
                           </AnimatePresence>
