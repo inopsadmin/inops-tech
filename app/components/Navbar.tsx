@@ -6,47 +6,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import EcosystemStrip from "@/app/components/EcosystemStrip";
 import { motion, AnimatePresence } from "framer-motion";
-import { SolutionsMegaMenuDesktop, SolutionsMegaMenuMobile } from "./SolutionsMegaMenu";
-import { headerMenus, type SolutionsMegaCell } from "./solutionsMenuData";
-import { ResourcesMegaMenuDesktop, ResourcesMegaMenuMobile } from "./ResourcesMegaMenu";
+import { HeaderMegaMenuDesktop, HeaderMegaMenuMobile } from "./HeaderMegaMenu";
+import { navMenus, resourcesMenu, type NavMenu } from "@/app/lib/navMenus";
 
-type NavItem =
-  | { label: string; href: string }
-  | { label: string; href: string; dropdown: string[] }
-  | { label: string; href: string; solutionsMega: true; rows: SolutionsMegaCell[][] }
-  | { label: "Resources"; href: string; resourcesMega: true };
-
-const SOLUTIONS_MENU_PANEL_ID = "nav-solutions-menu-panel";
-const RESOURCES_MENU_PANEL_ID = "nav-resources-menu-panel";
+type NavItem = { label: string; href: string } | { label: string; menu: NavMenu };
 
 const navItems: NavItem[] = [
-  ...headerMenus.map(({ label, rows }) => ({ label, href: "#", solutionsMega: true as const, rows })),
+  ...navMenus.map((menu) => ({ label: menu.label, menu })),
   { label: "About", href: "/about" },
-  { label: "Resources", href: "#resources", resourcesMega: true },
+  { label: resourcesMenu.label, menu: resourcesMenu },
 ];
 
-function hasDropdown(item: NavItem): item is NavItem & { dropdown: string[] } {
-  return "dropdown" in item && Array.isArray(item.dropdown);
-}
-
-function hasSolutionsMega(item: NavItem): item is Extract<NavItem, { solutionsMega: true }> {
-  return "solutionsMega" in item && item.solutionsMega === true;
-}
-
-function hasResourcesMega(item: NavItem): item is Extract<NavItem, { resourcesMega: true }> {
-  return "resourcesMega" in item && item.resourcesMega === true;
-}
-
+const menuId = (label: string) => `nav-menu-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 const headerTransition = { type: "tween" as const, duration: 0.45, ease: [0.33, 1, 0.68, 1] as const };
-const dropdownTransition = { type: "spring" as const, stiffness: 300, damping: 28 };
 const linkStagger = 0.05;
 
-const productRoutes: Record<string, string> = {
-  "Face Recognition Attendance": "/face-recognition-attendance",
-  "Turnstiles": "/turnstiles-access",
-  "Accessories": "/accessories",
-};
-
+function Chevron({ open }: { open: boolean }) {
+  return (
+    <svg className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+    </svg>
+  );
+}
 
 function pathUsesSolidNavBar(path: string) {
   return (
@@ -154,6 +135,10 @@ const updateNavLayout = useCallback(() => {
     };
   }, [mobileOpen]);
 
+  const itemClass = `flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2.5 text-sm font-medium transition-colors xl:px-4 xl:text-base 2xl:px-5 2xl:py-3 ${
+    scrolled ? "!text-gray-600 hover:bg-gray-100 hover:!text-gray-900" : "!text-white hover:bg-white/10"
+  }`;
+
   return (
     <>
     <motion.header
@@ -191,212 +176,43 @@ const updateNavLayout = useCallback(() => {
         </motion.div>
 
         <nav className="hidden items-center gap-0.5 self-stretch lg:flex xl:gap-2 2xl:gap-4" aria-label="Primary">
-          {navItems.map((item, i) =>
-            hasResourcesMega(item) ? (
-              <motion.div
-                key={item.label}
-                className="relative h-full"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
-              >
+          {navItems.map((item, i) => (
+            <motion.div
+              key={item.label}
+              className={"menu" in item ? "h-full" : ""}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
+            >
+              {"menu" in item ? (
                 <div
-                  className="group relative flex h-full items-center"
+                  className={`flex h-full items-center ${item.menu === resourcesMenu ? "relative" : ""}`}
                   onMouseEnter={() => setOpenDropdown(item.label)}
                   onMouseLeave={() => setOpenDropdown(null)}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) setOpenDropdown(null);
+                  }}
                 >
-                  <motion.button
+                  <button
                     type="button"
-                    id="nav-resources-menu-button"
-                    className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-sm font-medium rounded-lg xl:text-base transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
-                      scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
-                    }`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                    className={itemClass}
                     aria-expanded={openDropdown === item.label}
                     aria-haspopup="true"
-                    aria-controls={RESOURCES_MENU_PANEL_ID}
+                    aria-controls={menuId(item.label)}
                     onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
                   >
                     {item.label}
-                    <motion.span
-                      animate={{ rotate: openDropdown === item.label ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      aria-hidden
-                    >
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </motion.span>
-                  </motion.button>
-
-                  <AnimatePresence>
-                    {openDropdown === item.label ? (
-                      <ResourcesMegaMenuDesktop
-                        key="resources-mega"
-                        menuId={RESOURCES_MENU_PANEL_ID}
-                        onNavigate={() => setOpenDropdown(null)}
-                      />
-                    ) : null}
-                  </AnimatePresence>
+                    <Chevron open={openDropdown === item.label} />
+                  </button>
+                  <HeaderMegaMenuDesktop menu={item.menu} menuId={menuId(item.label)} open={openDropdown === item.label} alignRight={item.menu === resourcesMenu} onNavigate={() => setOpenDropdown(null)} />
                 </div>
-              </motion.div>
-            ) : hasSolutionsMega(item) ? (
-              <motion.div
-                key={item.label}
-                className="relative h-full"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
-              >
-                <div
-                  className="group relative flex h-full items-center"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <motion.button
-                    type="button"
-                    className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-sm font-medium rounded-lg xl:text-base transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
-                      scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
-                    }`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    aria-expanded={openDropdown === item.label}
-                    aria-haspopup="true"
-                    aria-controls={SOLUTIONS_MENU_PANEL_ID}
-                    onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
-                  >
-                    {item.label}
-                    <motion.span
-                      animate={{ rotate: openDropdown === item.label ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      aria-hidden
-                    >
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </motion.span>
-                  </motion.button>
-
-                  <AnimatePresence>
-                    {openDropdown === item.label ? (
-                      <SolutionsMegaMenuDesktop
-                        key="solutions-mega"
-                        menuId={SOLUTIONS_MENU_PANEL_ID}
-                        label={item.label}
-                        rows={item.rows}
-                        onNavigate={() => setOpenDropdown(null)}
-                      />
-                    ) : null}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            ) : hasDropdown(item) ? (
-              <motion.div
-                key={item.label}
-                className="relative h-full"
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
-              >
-                <div
-                  className="group relative flex h-full items-center"
-                  onMouseEnter={() => setOpenDropdown(item.label)}
-                  onMouseLeave={() => setOpenDropdown(null)}
-                >
-                  <motion.button
-                    type="button"
-                    className={`relative flex items-center gap-1 whitespace-nowrap px-2 py-2.5 text-sm font-medium rounded-lg xl:text-base transition-colors xl:px-[1.125rem] xl:py-2.5 xl:text-[1.03rem] 2xl:px-5 2xl:py-3 2xl:text-[1.08rem] ${
-                      scrolled ? "text-gray-600 hover:text-gray-900 hover:bg-gray-100" : "text-white hover:text-white/90 hover:bg-white/10"
-                    }`}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    aria-expanded={openDropdown === item.label}
-                    aria-haspopup="true"
-                    aria-controls={`nav-dropdown-${item.label.replace(/\s+/g, "-").toLowerCase()}`}
-                  >
-                    {item.label}
-                    <motion.span
-                      animate={{ rotate: openDropdown === item.label ? 180 : 0 }}
-                      transition={{ duration: 0.2 }}
-                      aria-hidden
-                    >
-                      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </motion.span>
-                  </motion.button>
-
-                  <AnimatePresence>
-                    {openDropdown === item.label && (
-                      <motion.div
-                        id={`nav-dropdown-${item.label.replace(/\s+/g, "-").toLowerCase()}`}
-                        role="group"
-                        aria-label={`${item.label} submenu`}
-                        initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                        transition={dropdownTransition}
-                        className="absolute left-0 top-full z-[100] min-w-[220px] origin-top-left pt-2"
-                      >
-                        <div className="rounded-xl border border-slate-200/90 bg-white py-2 shadow-lg shadow-slate-900/[0.06] ring-1 ring-slate-950/[0.03]">
-                          {item.dropdown.map((d, j) => {
-                            const href = resolveHref(item.label, d);
-                            return (
-                              <motion.div
-                                key={d}
-                                initial={{ opacity: 0, x: -6 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 0.2, delay: 0.03 * j }}
-                              >
-                                <Link
-                                  href={href}
-                                  className="block px-4 py-2.5 text-sm text-gray-700 transition-colors hover:bg-blue-50 hover:text-blue-600 focus-visible:outline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
-                                >
-                                  {d}
-                                </Link>
-                              </motion.div>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
-            ) : (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: -8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.08 + i * linkStagger, ease: "easeOut" }}
-              >
-                <Link href={item.href} className="relative block whitespace-nowrap px-2 py-2.5 xl:px-[1.125rem] xl:py-2.5 2xl:px-5 2xl:py-3">
-                  <motion.span
-                    className={`relative inline-block text-sm font-medium xl:text-base transition-colors xl:text-[1.03rem] 2xl:text-[1.08rem] ${
-                      scrolled ? "text-gray-600 hover:text-gray-900" : "text-white hover:text-white/90"
-                    }`}
-                    whileHover="hover"
-                    whileTap={{ scale: 0.98 }}
-                    variants={{
-                      hover: { scale: 1.02 },
-                    }}
-                  >
-                    {item.label}
-                    <motion.span
-                      className={`absolute bottom-0 left-0 right-0 h-0.5 rounded-full ${scrolled ? "bg-blue-500" : "bg-white"}`}
-                      style={{ transformOrigin: "left" }}
-                      variants={{
-                        hover: { scaleX: 1 },
-                      }}
-                      initial={{ scaleX: 0 }}
-                      transition={{ duration: 0.22, ease: "easeOut" }}
-                    />
-                  </motion.span>
+              ) : (
+                <Link href={item.href} className={itemClass}>
+                  {item.label}
                 </Link>
-              </motion.div>
-            )
-          )}
+              )}
+            </motion.div>
+          ))}
         </nav>
 
         <motion.div
@@ -483,88 +299,12 @@ const updateNavLayout = useCallback(() => {
               <div className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain bg-gray-50/80 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
                 <div className="space-y-2">
                   {navItems.map((item) => {
-                    if (hasResourcesMega(item)) {
-                      const isOpen = mobileSection === item.label;
-                      return (
-                        <div key={item.label} className="rounded-xl border border-gray-200 bg-white shadow-sm">
-                          <button
-                            type="button"
-                            className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800"
-                            aria-expanded={isOpen}
-                            aria-controls="mobile-resources-mega-panel"
-                            onClick={() => setMobileSection((prev) => (prev === item.label ? null : item.label))}
-                          >
-                            <span>{item.label}</span>
-                            <span className={`text-gray-500 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden>
-                              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                              </svg>
-                            </span>
-                          </button>
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                id="mobile-resources-mega-panel"
-                                role="region"
-                                aria-label="Resources"
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.2, ease: "easeOut" }}
-                                className="overflow-hidden"
-                              >
-                                <ResourcesMegaMenuMobile onNavigate={() => setMobileOpen(false)} />
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    }
-
-                    if (hasSolutionsMega(item)) {
-                      const isOpen = mobileSection === item.label;
-                      return (
-                        <div key={item.label} className="rounded-xl border border-gray-200 bg-white shadow-sm">
-                          <button
-                            type="button"
-                            className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800"
-                            aria-expanded={isOpen}
-                            aria-controls="mobile-solutions-mega-panel"
-                            onClick={() => setMobileSection((prev) => (prev === item.label ? null : item.label))}
-                          >
-                            <span>{item.label}</span>
-                            <span className={`text-gray-500 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden>
-                              <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                              </svg>
-                            </span>
-                          </button>
-                          <AnimatePresence initial={false}>
-                            {isOpen && (
-                              <motion.div
-                                id="mobile-solutions-mega-panel"
-                                role="region"
-                                aria-label={item.label}
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                transition={{ duration: 0.2, ease: "easeOut" }}
-                                className="overflow-hidden"
-                              >
-                                <SolutionsMegaMenuMobile rows={item.rows} onNavigate={() => setMobileOpen(false)} />
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      );
-                    }
-
-                    if (!hasDropdown(item)) {
+                    if (!("menu" in item)) {
                       return (
                         <Link
                           key={item.label}
                           href={item.href}
-                          className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-700 shadow-sm hover:border-blue-200 hover:bg-blue-50/50"
+                          className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-800 shadow-sm"
                           onClick={() => setMobileOpen(false)}
                         >
                           {item.label}
@@ -574,21 +314,17 @@ const updateNavLayout = useCallback(() => {
                         </Link>
                       );
                     }
-
                     const isOpen = mobileSection === item.label;
                     return (
                       <div key={item.label} className="rounded-xl border border-gray-200 bg-white shadow-sm">
                         <button
                           type="button"
                           className="flex w-full items-center justify-between px-4 py-3 text-sm font-semibold text-gray-800"
+                          aria-expanded={isOpen}
                           onClick={() => setMobileSection((prev) => (prev === item.label ? null : item.label))}
                         >
-                          <span>{item.label}</span>
-                          <span className={`text-gray-500 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden>
-                            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                            </svg>
-                          </span>
+                          {item.label}
+                          <Chevron open={isOpen} />
                         </button>
                         <AnimatePresence initial={false}>
                           {isOpen && (
@@ -599,21 +335,7 @@ const updateNavLayout = useCallback(() => {
                               transition={{ duration: 0.2, ease: "easeOut" }}
                               className="overflow-hidden"
                             >
-                              <div className="space-y-1 border-t border-gray-100 px-2 pb-3 pt-1">
-                                {item.dropdown.map((d) => {
-                                  const href = resolveHref(item.label, d);
-                                  return (
-                                    <Link
-                                      key={d}
-                                      href={href}
-                                      className="block rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-blue-50 hover:text-blue-600"
-                                      onClick={() => setMobileOpen(false)}
-                                    >
-                                      {d}
-                                    </Link>
-                                  );
-                                })}
-                              </div>
+                              <HeaderMegaMenuMobile menu={item.menu} onNavigate={() => setMobileOpen(false)} />
                             </motion.div>
                           )}
                         </AnimatePresence>

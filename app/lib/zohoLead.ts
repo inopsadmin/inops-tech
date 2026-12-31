@@ -15,7 +15,7 @@ type Lead = {
   context: Record<string, unknown>;
 };
 
-const CONTEXT_KEYS = ["page", "landing_page", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+const CONTEXT_KEYS = ["button_text", "button_page", "button_area", "page", "landing_page", "referrer", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 const TIMEOUT_MS = 8000;
 
 let cached: { token: string; expiresAt: number } | null = null;
