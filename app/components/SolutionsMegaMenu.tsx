@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { solutionsMegaRows, type SolutionsMegaCell } from "./solutionsMenuData";
+import { type SolutionsMegaCell } from "./solutionsMenuData";
 import { inopsUi } from "@/app/lib/inopsUi";
 
 const dropdownTransition = { type: "spring" as const, stiffness: 300, damping: 28 };
@@ -13,14 +13,13 @@ function MegaCell({ cell, onNavigate }: { cell: SolutionsMegaCell; onNavigate?: 
   }
 
   const accent = Boolean(cell.accent);
-  const isEwa = cell.title === "EWA (Earned Wage Access)";
   return (
     <Link
       href={cell.href}
       onClick={() => onNavigate?.()}
       className={`group block p-4 transition-colors duration-200 focus-visible:outline focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1D2B83] ${
         accent ? "bg-[#eef6ff] hover:bg-[#e4efff]" : "bg-white hover:bg-slate-50"
-      } ${isEwa ? "relative before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-slate-400/80 before:content-['']" : ""}`}
+      }`}
     >
       <div
         className={`transition-colors duration-200 group-hover:text-[color:var(--inops-blue)] ${inopsUi.typeCardTitle}`}
@@ -41,16 +40,20 @@ function MegaCell({ cell, onNavigate }: { cell: SolutionsMegaCell; onNavigate?: 
 
 export function SolutionsMegaMenuDesktop({
   menuId,
+  label,
+  rows,
   onNavigate,
 }: {
   menuId: string;
+  label: string;
+  rows: SolutionsMegaCell[][];
   onNavigate?: () => void;
 }) {
   return (
     <motion.div
       id={menuId}
       role="region"
-      aria-label="Products menu"
+      aria-label={`${label} menu`}
       initial={{ opacity: 0, y: -8, scale: 0.98 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -64,43 +67,28 @@ export function SolutionsMegaMenuDesktop({
         paddingTop: "8px",
       }}
     >
-      <div className="overflow-hidden rounded-3xl border border-slate-200/90 bg-slate-200/80 shadow-lg shadow-slate-900/[0.08] ring-1 ring-slate-950/[0.04]">
+      <div className="max-h-[calc(100vh-var(--home-nav-offset)-24px)] overflow-y-auto rounded-3xl border border-slate-200/90 bg-slate-200/80 shadow-lg shadow-slate-900/[0.08] ring-1 ring-slate-950/[0.04]">
         <div className="flex flex-col gap-px">
-          {solutionsMegaRows.map((row, rowIndex) => {
-            const first = row[0]?.type === "tile" ? row[0] : null;
-            const isEnterpriseRow = first?.title === "Enterprise Solution";
-            return (
-            <div
-              key={rowIndex}
-              className={`grid grid-cols-1 gap-px md:grid-cols-4 ${
-                first && (first.title === "Enterprise Solution" || first.title === "EWA (Earned Wage Access)")
-                  ? "bg-white"
-                  : "bg-slate-200/80"
-              } ${
-                first?.title === "EWA (Earned Wage Access)" ? "-mt-px" : ""
-              } ${isEnterpriseRow ? "border-b border-slate-200" : ""}`}
-            >
+          {rows.map((row, rowIndex) => (
+            <div key={rowIndex} className="grid grid-cols-1 gap-px md:grid-cols-4">
               {row.map((cell, colIndex) => (
                 <MegaCell key={`${rowIndex}-${colIndex}`} cell={cell} onNavigate={onNavigate} />
               ))}
             </div>
-            );
-          })}
+          ))}
         </div>
       </div>
     </motion.div>
   );
 }
 
-export function SolutionsMegaMenuMobile({ onNavigate }: { onNavigate: () => void }) {
+export function SolutionsMegaMenuMobile({ rows, onNavigate }: { rows: SolutionsMegaCell[][]; onNavigate: () => void }) {
   return (
     <div className="min-w-0 space-y-2 border-t border-gray-100 px-1 pb-3 pt-2">
-      {solutionsMegaRows.map((row, rowIndex) => (
+      {rows.map((row, rowIndex) => (
         <div
           key={rowIndex}
-          className={`min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white ${
-            row[0]?.type === "tile" && row[0].title === "Enterprise Solution" ? "border-b-2 border-b-slate-500" : ""
-          }`}
+          className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white"
         >
           <div className="divide-y divide-gray-100">
             {row
@@ -117,6 +105,7 @@ export function SolutionsMegaMenuMobile({ onNavigate }: { onNavigate: () => void
                   >
                     {cell.title}
                   </div>
+                  {cell.subtitle ? <div className={`mt-1 font-semibold ${inopsUi.typeSmall}`}>{cell.subtitle}</div> : null}
                   <p
                     className={`mt-2 transition-colors duration-200 group-hover:text-blue-700/90 ${inopsUi.typeSmall}`}
                   >
